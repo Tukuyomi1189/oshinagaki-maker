@@ -30,8 +30,9 @@ button.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:70
 header .fbtn{margin:0} /* label の既定の下余白で「開く」だけ上にずれていたのを直す */
 main{flex:1;display:flex;min-height:0}
 aside{width:390px;max-width:46vw;background:var(--pn);border-right:1px solid var(--ln);display:flex;flex-direction:column;min-height:0}
-nav{display:flex;border-bottom:1px solid var(--ln)}
-nav button{flex:1;border:0;border-radius:0;background:transparent;padding:10px 2px;white-space:nowrap;border-bottom:3px solid transparent;color:var(--sub)}
+nav{display:flex;border-bottom:1px solid var(--ln);overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav.more{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)} /* 右にまだタブがあるとき、右端を薄くして知らせる */
+nav button{flex:1 0 auto;border:0;border-radius:0;background:transparent;padding:10px 3px;font-size:13.5px;white-space:nowrap;border-bottom:3px solid transparent;color:var(--sub)}
 nav button[aria-selected=true]{color:var(--ink);font-weight:700;border-bottom-color:var(--ac)}
 .tab{display:none;padding:14px;overflow:auto;flex:1}
 .tab.on{display:block}
@@ -49,6 +50,22 @@ textarea{resize:vertical}
 .chk label{display:flex;align-items:center;gap:5px;margin:0;color:var(--ink);font-size:13px}
 h2{font-size:12px;margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--ln);letter-spacing:.1em;color:var(--ac2)}
 h2:first-child{margin-top:0}
+/* 折りたたみのまとまり（デザイン・レイアウトタブ）。見出しを押して開閉、開閉は覚えておく */
+details.sec{border-bottom:1px solid var(--ln)}details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:10px 2px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{flex:1;margin:0;padding:0;border:0;font-size:13px}
+details.sec>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .15s}
+details.sec[open]>summary::after{transform:rotate(-135deg);margin-bottom:-2px}
+details.sec>summary:hover h2{color:var(--ac)}details.sec>.sb{padding:2px 2px 14px}
+h3.sh{font-size:12px;margin:14px 0 6px;color:var(--ink)}h3.sh:first-child{margin-top:4px}
+/* 頒布物の詳細の中の小さな折りたたみ */
+details.isec{border:1px solid var(--ln);border-radius:8px;margin:8px 0;background:rgba(255,255,255,.5)}
+details.isec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--ink)}
+details.isec>summary::-webkit-details-marker{display:none}
+details.isec>summary i{font-style:normal;font-weight:400;color:var(--sub);margin-left:auto;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+details.isec>summary::after{content:"";flex:none;width:6px;height:6px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);margin:0 2px 3px 6px}
+details.isec[open]>summary::after{transform:rotate(-135deg);margin-bottom:-2px}
+details.isec>.ib{padding:2px 10px 10px}
 .it{border:1px solid var(--ln);border-radius:8px;background:#fff;margin-bottom:8px}
 .it summary{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;list-style:none}
 .it summary::-webkit-details-marker{display:none}
@@ -188,7 +205,7 @@ body.view #cv{touch-action:auto}
   #split::before{content:"";width:48px;height:5px;border-radius:3px;background:var(--sub);opacity:.45}
   #split.on::before,#split:focus-visible::before{background:var(--ac);opacity:1}
   #split:focus-visible{outline:none}
-  nav button{font-size:13px}
+  nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{font-size:13px;flex:1 0 auto;padding:10px 9px} /* タブが増えたので、狭い画面では横にスクロール */
   footer{flex-wrap:wrap;gap:4px 8px;padding:4px 8px}footer .pc,footer #stat{display:none}
   #hint{display:inline;color:var(--ac2);font-size:12px} /* 箱を選んでいないときの操作のヒント（スマホのみ） */
   /* プロパティパネルは画面下から出るシートにする（画面下のボタン列の上に重ねる。--fh＝画面下の高さ） */
@@ -240,6 +257,7 @@ body.view #cv{touch-action:auto}
     <button role="tab" data-t="t1" aria-selected="true">基本情報</button>
     <button role="tab" data-t="t2">頒布物</button>
     <button role="tab" data-t="t3">デザイン</button>
+    <button role="tab" data-t="t7">レイアウト</button>
     <button role="tab" data-t="t5">文字</button>
     <button role="tab" data-t="t6">レイヤー</button>
     <button role="tab" data-t="t4">書き出し</button>
@@ -276,63 +294,12 @@ body.view #cv{touch-action:auto}
   </div>
 
   <div class="tab" id="t3">
-    <h2>デザインの雰囲気</h2>
+    <details class="sec" data-sec="look"><summary><h2>雰囲気・配色</h2></summary><div class="sb">
     <label>雰囲気<select data-k="design.look" id="selLook"></select></label>
-    <p class="note">選ぶと、ヘッダー・見出し・背景・フッターの描き方と、配色・箱のデザイン・書体をまとめて切り替えます（あとから個別に変えられます。「今までどおり」に戻すと、選ぶ前の配色・箱・書体に戻ります）。<br>A 紙もの・印刷物／B 値札・POP／C レトロ・和風（縦書きの見出し）／D 手書き・ノート／E 新聞・雑誌</p>
+    <p class="note">選ぶと、ヘッダー・見出し・背景・フッターの描き方と、配色・箱のデザイン・書体をまとめて切り替えます（あとから個別に変えられます。「デフォルト」に戻すと、選ぶ前の配色・箱・書体に戻ります）。<br>A 紙もの・印刷物／B 値札・POP／C レトロ・和風（縦書きの見出し）／D 手書き・ノート／E 新聞・雑誌</p>
     <div class="chk"><label><input type="checkbox" data-k="design.webFont">見本の書体をネットから読み込む（Google Fonts）</label></div>
     <p class="note" id="fontNote" hidden></p>
-    <h2>用紙</h2>
-    <label>サイズ<select data-k="design.paper" id="selPaper"></select></label>
-    <h2>配置</h2>
-    <div class="row">
-      <label>最小列数（既刊ほか）<input type="number" min="1" max="6" data-k="design.cols"></label>
-      <label>最小列数（<span class="nk">新刊</span>）<input type="number" min="1" max="4" data-k="design.newCols"></label>
-    </div>
-    <label>段組（左右に分ける）<select data-k="design.panels"><option value="auto">自動（横長の用紙は2段）</option><option value="1">1段</option><option value="2">2段</option></select></label>
-    <label>箱の大きさ<select data-k="design.fit"><option value="eq">均等（同じ種別は同じ大きさ）</option><option value="fit">中身に合わせる</option><option value="many">表紙の多い箱を広く</option></select></label>
-    <p class="note"><b>中身に合わせる</b>：表紙の枚数と段数に合わせて箱の高さを変えます（表紙が多い箱は高く、横長の写真だけの箱は低く）。<b>表紙の多い箱を広く</b>：さらに、表紙の多い箱は何列か使って横にも広げます。どちらも用紙に収まるよう、ほかの箱の大きさを調整します</p>
-    <div class="chk">
-      <label><input type="checkbox" data-k="design.group">種別ごとに見出しで分ける</label>
-      <label><input type="checkbox" data-k="design.newBig"><span class="nk">新刊</span>を大きく</label>
-      <label><input type="checkbox" data-k="design.showDesc">説明文を表示</label>
-      <label><input type="checkbox" data-k="design.frame">ヘッダー下ライン</label>
-      <label><input type="checkbox" data-k="design.imgFix">表紙画像の大きさを変えても文字の大きさを変えない</label>
-      <label><input type="checkbox" data-k="design.cvb.on">表紙のまわりに枠を付ける</label>
-    </div>
-    <div class="row">
-      <label>表紙の枠の色<input type="color" data-k="design.cvb.c"></label>
-      <label>表紙の枠の太さ mm<input type="number" min="0.1" max="5" step="0.1" data-k="design.cvb.w"></label>
-    </div>
-    <div class="chk"><label><input type="checkbox" data-k="design.cvs.on">表紙に影を付ける（ドロップシャドウ）</label></div>
-    <div class="row">
-      <label>影の色<input type="color" data-k="design.cvs.c"></label>
-      <label>影の濃さ ％<input type="number" min="0" max="100" step="5" data-k="design.cvs.a"></label>
-    </div>
-    <div class="row">
-      <label title="右下へずらす量。0 なら真後ろ（まわりにぼんやり広がる）">影のずれ mm<input type="number" min="0" max="10" step="0.1" data-k="design.cvs.d"></label>
-      <label title="0 ならくっきりした影">影のぼかし mm<input type="number" min="0" max="10" step="0.1" data-k="design.cvs.b"></label>
-    </div>
-    <h2>種別</h2>
-    <div id="kinds"></div>
-    <div class="bar"><button type="button" id="bKindAdd">＋ 種別を追加</button><button type="button" id="bKindBack" hidden>消した初期の種別を戻す</button></div>
-    <p class="note">上から順に見出しが並びます（↑↓で入れ替え。頒布物タブで種別の見出しをドラッグしても入れ替えられます）。名前を変えると、見出し・バッジ・頒布物タブの選択肢・CSV に反映されます。<b>色</b>はその種別のバッジと見出しの色です（「戻」でテーマの色に戻す）。<br>初期の「新刊」は名前や色を変えても、強調表示（箱の枠）・「新刊を大きく」・新刊の列数がそのまま効きます。<br>種別を削除すると、その種別の頒布物は「既刊」に移ります。CSVで一覧に無い種別名を読み込むと、その名前の種別が自動で追加されます。</p>
-    <h2>種別ごとの並べ方</h2>
-    <div id="kindLay"></div>
-    <p class="note"><b>画像だけ</b>をオンにすると、その種別は表紙だけを並べ、価格は見出しの右の<b>まとめ価格</b>で示します（数字なら「ALL ¥500」、文字ならそのまま）。<b>タイトルも</b>で表紙の下に小さくタイトルを出します。表紙のない頒布物はタイトルの札になります。<br><b>上の種別の横に並べる</b>をオンにすると、その種別を1つ上の種別の右に並べます（見出しごと。続けてオンにすれば3つ以上も並びます）。幅は箱の数で分けるので、並んだ箱は同じ幅になります。点数の少ない種別をまとめたいときに。</p>
-    <h2>委託</h2>
-    <div class="chk"><label><input type="checkbox" data-k="design.csHead">委託元ごとに小見出しを付ける</label><label><input type="checkbox" data-k="design.csMark">委託の箱を目立たせる</label></div>
-    <p class="note">頒布物タブの<b>委託元</b>にサークル名・作家名を入れると、その種別の中で「委託：〇〇」の小見出しごとに分かれます。種別が「委託」の頒布物と、委託元が入っている頒布物を委託として扱い、<b>目立たせる</b>がオンなら種別の色の枠とうっすらした色にします（ほかの種別なら「委託」のバッジも付けます）。</p>
-    <h2>箱の手動調整</h2>
-    <p class="note">プレビュー上で箱を<b>ドラッグ</b>して移動、<b>辺や角</b>をドラッグして大きさ変更（上下左右の辺はその方向だけ、角は縦横同時）（中の文字も追従）。見出しも動かせます。<br>ドラッグ中は、ほかの箱の端・中心や用紙の中央・余白に吸着し、<b>ピンクの目安線</b>が出ます（<b>Alt</b>で無効）。<b>Shift</b>を押しながら辺や角をドラッグすると、中心を保ったまま大きさが変わります。箱を選ぶと画面下に揃えボタンが出ます。矢印キーで1mm移動、<b>Shift＋矢印</b>でサイズ変更、<b>Ctrl</b>併用で0.5mm。<br><b>ダブルクリック</b>か <b>Delete</b> でその箱だけ自動配置に戻ります。用紙サイズを変えると箱の手動配置はリセットされます（自由テキストは新しい用紙のほぼ同じ位置に移ります）。</p>
-    <div class="chk"><label><input type="checkbox" data-k="design.showProps">プロパティパネルを表示（選択中の箱の名前・位置・大きさ。数値入力可。スマホでは箱をタップすると自動で表示）</label></div>
-    <div class="chk"><label><input type="checkbox" data-k="design.showGuides">目安線（余白・中央）を常に表示　※書き出しには出ません</label></div>
-    <button type="button" id="bFree">すべて自動配置に戻す</button>
-    <h2>ページ分け</h2>
-    <div class="chk"><label><input type="checkbox" data-k="design.twoPage">2枚に分ける（種別ごとに載せるページを選ぶ）</label></div>
-    <div class="row" id="pgmap"></div>
-    <h2>表記</h2>
-    <label>価格表記<select data-k="design.yen"><option value="mark">¥500</option><option value="en">500円</option></select></label>
-    <h2>テーマ</h2>
+    <h3 class="sh">テーマ（配色）</h3>
     <div class="sw" id="themes"></div>
     <div class="chk"><label><input type="checkbox" data-k="design.override">色を上書きする</label></div>
     <div class="row">
@@ -345,7 +312,9 @@ body.view #cv{touch-action:auto}
       <label>枠線・区切り線の色<input type="color" data-k="design.box.line"></label>
     </div>
     <p class="note">新刊の箱の枠線はアクセント色です。箱を1つだけ変えたいときは、プロパティパネルを表示して箱を選び「箱」の色を指定します。</p>
-    <h2>箱のデザイン</h2>
+    <div class="chk"><label><input type="checkbox" data-k="design.frame">ヘッダー下ライン</label></div>
+    </div></details>
+    <details class="sec" data-sec="box"><summary><h2>箱のデザイン</h2></summary><div class="sb">
     <label>全体のデザイン<select data-k="design.bs" id="selBs"></select></label>
     <div class="cap">種別ごとに変える（「全体と同じ」以外を選ぶと、その種別だけ変わります）</div>
     <div class="row" id="bsKinds"></div>
@@ -368,7 +337,25 @@ body.view #cv{touch-action:auto}
       <label title="0 ならくっきりした影">箱の影のぼかし mm<input type="number" min="0" max="10" step="0.1" data-k="design.bsh.b"></label>
     </div>
     <p class="note">透過素材は、四隅の形を保ったまま辺と中央だけを伸ばして箱に合わせます（9スライス）。<b>素材の角の範囲</b>は、素材の短い辺のうち何％を角として扱うか、<b>角の大きさ</b>は箱に描く角の大きさ、<b>素材の濃さ</b>を下げると素材が淡くなります（Illustrator では不透明度として入るので、あとから変えられます）。透過を活かすには PNG を使ってください。Illustrator 用スクリプトでは、素材を箱の大きさに引き伸ばして配置します。<br>配布素材を使うときは、同人誌・お品書きでの使用や加工が利用規約で認められているか確認してください。</p>
-    <h2>背景のグラデーション</h2>
+    </div></details>
+    <details class="sec" data-sec="cover"><summary><h2>表紙の枠と影</h2></summary><div class="sb">
+    <div class="chk"><label><input type="checkbox" data-k="design.cvb.on">表紙のまわりに枠を付ける</label></div>
+    <div class="row">
+      <label>表紙の枠の色<input type="color" data-k="design.cvb.c"></label>
+      <label>表紙の枠の太さ mm<input type="number" min="0.1" max="5" step="0.1" data-k="design.cvb.w"></label>
+    </div>
+    <div class="chk"><label><input type="checkbox" data-k="design.cvs.on">表紙に影を付ける（ドロップシャドウ）</label></div>
+    <div class="row">
+      <label>影の色<input type="color" data-k="design.cvs.c"></label>
+      <label>影の濃さ ％<input type="number" min="0" max="100" step="5" data-k="design.cvs.a"></label>
+    </div>
+    <div class="row">
+      <label title="右下へずらす量。0 なら真後ろ（まわりにぼんやり広がる）">影のずれ mm<input type="number" min="0" max="10" step="0.1" data-k="design.cvs.d"></label>
+      <label title="0 ならくっきりした影">影のぼかし mm<input type="number" min="0" max="10" step="0.1" data-k="design.cvs.b"></label>
+    </div>
+    </div></details>
+    <details class="sec" data-sec="bg"><summary><h2>背景</h2></summary><div class="sb">
+    <h3 class="sh">背景のグラデーション</h3>
     <div class="chk"><label><input type="checkbox" data-k="design.grad.on">背景をグラデーションにする（書き出しタブの「動画」では動きます）</label></div>
     <div class="row">
       <label>動き方<select data-k="design.grad.type"><option value="flow">流れる</option><option value="blob">ゆらめく</option><option value="spin">回る</option></select></label>
@@ -383,7 +370,7 @@ body.view #cv{touch-action:auto}
       <span></span>
     </div>
     <p class="note">プレビュー・PNG・PSD は動き始めの絵（静止画）になります。動きは書き出しタブの「▶ 動きを確認」で見られ、「MP4を書き出す」で動画にできます（1周の秒数も書き出しタブで決めます）。<br><b>流れる</b>：色が向きに沿って流れる　<b>ゆらめく</b>：色のかたまりがゆっくり円を描く　<b>回る</b>：グラデーションの向きが1周する<br>グラデーションは帯と箱の後ろにあります。もっと見せたいときは、下の「背景画像」の<b>帯の濃さ・箱の濃さ</b>を下げます（背景画像がなくても効きます）。</p>
-    <h2>背景画像</h2>
+    <h3 class="sh">背景画像</h3>
     <div class="imgrow"><span class="nm" id="bgName">背景画像なし</span>
       <label class="fbtn">画像を選ぶ<input type="file" id="fBg" accept="image/*,.psd,.psb"></label><button type="button" id="bBgX">外す</button></div>
     <div class="row">
@@ -394,9 +381,52 @@ body.view #cv{touch-action:auto}
     <label title="動画（書き出しタブ）で、画像を並べて流します。静止画は今までどおり">動かし方（動画）<select data-k="design.bg.mv"><option value="">動かさない</option><option value="x">→ 横に流す</option><option value="y">↓ 縦に流す</option><option value="xy">↘ 斜めに流す（右下へ）</option><option value="xu">↗ 斜めに流す（右上へ）</option></select></label>
     <p class="note" id="bgTileMsg" hidden></p>
     <p class="note">画像は用紙全体に、はみ出す分を切り落として敷きます。<b>画像の濃さ</b>を下げると淡くなり、<b>帯・箱の濃さ</b>を下げると背景が透けて見えます。<br><b>動かし方</b>を選ぶと、動画では画像を並べて流します。縞・チェック・水玉など柄がくり返している画像は、くり返しの単位を自動で見つけて、つなぎ目が出ないように並べます（1周でくり返し1つ分進みます）。写真など、くり返しのない画像は画像ごと並べるので、境目が見えます。</p>
-    <h2>フォント</h2>
+    </div></details>
+    <details class="sec" data-sec="font"><summary><h2>フォント</h2></summary><div class="sb">
     <label>系統<select data-k="design.font" id="selFont"></select></label>
     <label>PC内のフォント名を指定（プレビュー / PNG用・任意）<input data-k="design.customFont" placeholder="例：源ノ角ゴシック JP"></label>
+    </div></details>
+  </div>
+
+  <div class="tab" id="t7">
+    <details class="sec" data-sec="paper"><summary><h2>用紙と配置</h2></summary><div class="sb">
+    <label>サイズ<select data-k="design.paper" id="selPaper"></select></label>
+    <div class="row">
+      <label>最小列数（既刊ほか）<input type="number" min="1" max="6" data-k="design.cols"></label>
+      <label>最小列数（<span class="nk">新刊</span>）<input type="number" min="1" max="4" data-k="design.newCols"></label>
+    </div>
+    <label>段組（左右に分ける）<select data-k="design.panels"><option value="auto">自動（横長の用紙は2段）</option><option value="1">1段</option><option value="2">2段</option></select></label>
+    <label>箱の大きさ<select data-k="design.fit"><option value="eq">均等（同じ種別は同じ大きさ）</option><option value="fit">中身に合わせる</option><option value="many">表紙の多い箱を広く</option></select></label>
+    <p class="note"><b>中身に合わせる</b>：表紙の枚数と段数に合わせて箱の高さを変えます（表紙が多い箱は高く、横長の写真だけの箱は低く）。<b>表紙の多い箱を広く</b>：さらに、表紙の多い箱は何列か使って横にも広げます。どちらも用紙に収まるよう、ほかの箱の大きさを調整します</p>
+    <div class="chk">
+      <label><input type="checkbox" data-k="design.group">種別ごとに見出しで分ける</label>
+      <label><input type="checkbox" data-k="design.newBig"><span class="nk">新刊</span>を大きく</label>
+      <label><input type="checkbox" data-k="design.showDesc">説明文を表示</label>
+      <label><input type="checkbox" data-k="design.imgFix">表紙画像の大きさを変えても文字の大きさを変えない</label>
+    </div>
+    <label>価格表記<select data-k="design.yen"><option value="mark">¥500</option><option value="en">500円</option></select></label>
+    </div></details>
+    <details class="sec" data-sec="kinds"><summary><h2>種別</h2></summary><div class="sb">
+    <div id="kinds"></div>
+    <div class="bar"><button type="button" id="bKindAdd">＋ 種別を追加</button><button type="button" id="bKindBack" hidden>消した初期の種別を戻す</button></div>
+    <p class="note">上から順に見出しが並びます（↑↓で入れ替え。頒布物タブで種別の見出しをドラッグしても入れ替えられます）。名前を変えると、見出し・バッジ・頒布物タブの選択肢・CSV に反映されます。<b>色</b>はその種別のバッジと見出しの色です（「戻」でテーマの色に戻す）。<br>初期の「新刊」は名前や色を変えても、強調表示（箱の枠）・「新刊を大きく」・新刊の列数がそのまま効きます。<br>種別を削除すると、その種別の頒布物は「既刊」に移ります。CSVで一覧に無い種別名を読み込むと、その名前の種別が自動で追加されます。</p>
+    <h3 class="sh">種別ごとの並べ方</h3>
+    <div id="kindLay"></div>
+    <p class="note"><b>画像だけ</b>をオンにすると、その種別は表紙だけを並べ、価格は見出しの右の<b>まとめ価格</b>で示します（数字なら「ALL ¥500」、文字ならそのまま）。<b>タイトルも</b>で表紙の下に小さくタイトルを出します。表紙のない頒布物はタイトルの札になります。<br><b>上の種別の横に並べる</b>をオンにすると、その種別を1つ上の種別の右に並べます（見出しごと。続けてオンにすれば3つ以上も並びます）。幅は箱の数で分けるので、並んだ箱は同じ幅になります。点数の少ない種別をまとめたいときに。</p>
+    <h3 class="sh">委託</h3>
+    <div class="chk"><label><input type="checkbox" data-k="design.csHead">委託元ごとに小見出しを付ける</label><label><input type="checkbox" data-k="design.csMark">委託の箱を目立たせる</label></div>
+    <p class="note">頒布物タブの<b>委託元</b>にサークル名・作家名を入れると、その種別の中で「委託：〇〇」の小見出しごとに分かれます。種別が「委託」の頒布物と、委託元が入っている頒布物を委託として扱い、<b>目立たせる</b>がオンなら種別の色の枠とうっすらした色にします（ほかの種別なら「委託」のバッジも付けます）。</p>
+    </div></details>
+    <details class="sec" data-sec="page"><summary><h2>ページ分け</h2></summary><div class="sb">
+    <div class="chk"><label><input type="checkbox" data-k="design.twoPage">2枚に分ける（種別ごとに載せるページを選ぶ）</label></div>
+    <div class="row" id="pgmap"></div>
+    </div></details>
+    <details class="sec" data-sec="manual"><summary><h2>箱の手動調整</h2></summary><div class="sb">
+    <p class="note">プレビュー上で箱を<b>ドラッグ</b>して移動、<b>辺や角</b>をドラッグして大きさ変更（上下左右の辺はその方向だけ、角は縦横同時）（中の文字も追従）。見出しも動かせます。<br>ドラッグ中は、ほかの箱の端・中心や用紙の中央・余白に吸着し、<b>ピンクの目安線</b>が出ます（<b>Alt</b>で無効）。<b>Shift</b>を押しながら辺や角をドラッグすると、中心を保ったまま大きさが変わります。箱を選ぶと画面下に揃えボタンが出ます。矢印キーで1mm移動、<b>Shift＋矢印</b>でサイズ変更、<b>Ctrl</b>併用で0.5mm。<br><b>ダブルクリック</b>か <b>Delete</b> でその箱だけ自動配置に戻ります。用紙サイズを変えると箱の手動配置はリセットされます（自由テキストは新しい用紙のほぼ同じ位置に移ります）。</p>
+    <div class="chk"><label><input type="checkbox" data-k="design.showProps">プロパティパネルを表示（選択中の箱の名前・位置・大きさ。数値入力可。スマホでは箱をタップすると自動で表示）</label></div>
+    <div class="chk"><label><input type="checkbox" data-k="design.showGuides">目安線（余白・中央）を常に表示　※書き出しには出ません</label></div>
+    <button type="button" id="bFree">すべて自動配置に戻す</button>
+    </div></details>
   </div>
 
   <div class="tab" id="t5">
@@ -520,13 +550,13 @@ body.view #cv{touch-action:auto}
 <dialog id="help" aria-labelledby="helpT">
 <div class="hh"><h2 id="helpT">お品書きメーカーの使い方</h2><button type="button" id="bHelpX">閉じる</button></div>
 <div class="hb">
-<div class="hn"><a href="#h-flow">基本の流れ</a><a href="#h-item">頒布物</a><a href="#h-box">箱の調整</a><a href="#h-layer">レイヤー</a><a href="#h-undo">元に戻す</a><a href="#h-text">文字</a><a href="#h-bg">背景</a><a href="#h-page">2枚に分ける</a><a href="#h-layout">レイアウト</a><a href="#h-bulk">まとめて登録</a><a href="#h-out">書き出し</a><a href="#h-save">保存</a><a href="#h-view">確認と調整・スマホ</a><a href="#h-faq">困ったとき</a><a href="#h-lic">利用規約</a></div>
+<div class="hn"><a href="#h-flow">基本の流れ</a><a href="#h-item">頒布物</a><a href="#h-box">箱の調整</a><a href="#h-layer">レイヤー</a><a href="#h-undo">元に戻す</a><a href="#h-text">文字</a><a href="#h-bg">背景</a><a href="#h-page">2枚に分ける</a><a href="#h-layout">デザイン・レイアウト</a><a href="#h-bulk">まとめて登録</a><a href="#h-out">書き出し</a><a href="#h-save">保存</a><a href="#h-view">確認と調整・スマホ</a><a href="#h-faq">困ったとき</a><a href="#h-lic">利用規約</a></div>
 
 <h3 id="h-flow">基本の流れ</h3>
 <ol>
 <li><b>基本情報</b>タブでサークル名・スペース番号・イベント名などを入力（空欄の項目は表示されません）</li>
 <li><b>頒布物</b>タブの「＋ 追加」で頒布物を登録（種別はボタンの下の「追加するときの種別」で選べます）</li>
-<li><b>デザイン</b>タブで用紙・テーマ・フォントを選ぶ</li>
+<li><b>デザイン</b>タブで雰囲気・テーマ・フォントを、<b>レイアウト</b>タブで用紙・並べ方を選ぶ</li>
 <li>プレビュー上で箱の位置や大きさを微調整</li>
 <li><b>文字</b>タブで文字の大きさ・色・濃さを調整し、必要なら自由テキストを追加</li>
 <li><b>書き出し</b>タブで PNG / PSD / Illustrator 用スクリプトを出力</li>
@@ -534,8 +564,9 @@ body.view #cv{touch-action:auto}
 <p>変更はすべてプレビュー（PC では右、スマホでは上）にすぐ反映されます。</p>
 
 <h3 id="h-item">頒布物の入力</h3>
+<p>開いた頒布物の詳細では、種別・価格・タイトル・仕様・説明・R18／残りわずか／完売をいつも表示し、<b>表紙画像・おまけ・添え書き／委託元／ページ・箱の見た目・文字サイズ</b>は折りたたみにまとめています（見出しの右に中身の要約。開閉はどの頒布物でも共通で覚えておきます）。</p>
 <table>
-<tr><th>種別</th><td>初期は 新刊 / 準新刊 / セット / 既刊 / 委託 / グッズ。デザインタブの「種別」で、追加・名前の変更・色・並べ替え・削除ができ、その並び順で見出しが区切られます</td></tr>
+<tr><th>種別</th><td>初期は 新刊 / 準新刊 / セット / 既刊 / 委託 / グッズ。レイアウトタブの「種別」で、追加・名前の変更・色・並べ替え・削除ができ、その並び順で見出しが区切られます</td></tr>
 <tr><th>価格</th><td>数字は「¥500」形式に整形。0 は「無料」。文字を入れるとそのまま表示（例：応相談）</td></tr>
 <tr><th>タイトル</th><td>改行できます（Enter）。改行した位置で折り返し、長い行は自動でも折り返します。ふつうは2行までですが、2行に収まらず箱の価格の上に余白があれば、その余白に入るだけ行を増やします（仕様の1行は残し、説明文より優先）。それでも入りきらない分は「…」で省略</td></tr>
 <tr><th>仕様・説明</th><td>箱に余白がある分だけ表示されます</td></tr>
@@ -543,8 +574,8 @@ body.view #cv{touch-action:auto}
 <tr><th>箱の画像</th><td>その頒布物の箱だけに使う画像。選ぶと、デザインタブの「箱のデザイン」（全体・種別ごと）に関係なく、その箱はこの画像を使います。<b>使い方</b>は2種類：<b>枠（9スライス）</b>は透過素材（PNG 推奨）の四隅の形を保ったまま辺と中央を伸ばして枠にします。<b>背景（箱いっぱいに敷く）</b>は縦横比を保ったまま箱いっぱいに広げ、はみ出した分は切ります（模様や写真向き。9スライスだと継ぎ目が出る画像はこちら）。<b>濃さ ％</b>はその箱の画像だけの濃さで、下げると淡くなり上の文字が読みやすくなります（Illustrator では不透明度）。「素材の下に箱の色を塗る」（枠のときは角の範囲・角の大きさも）はデザインタブの透過素材の設定を使います。✕ で外すと元のデザインに戻ります。画像だけで並べる種別の箱には使われません</td></tr>
 <tr><th>おまけ</th><td>セットの特典本など。<b>おまけの名前</b>か<b>おまけの表紙</b>を入れると、表紙の横に「＋おまけ」の札が付いた点線の枠で出します（表紙があれば表紙、なければ名前）。どの種別でも使えます</td></tr>
 <tr><th>添え書き</th><td>箱の中に目立つ札で出す短い文字（例：+特典！、+ペーパー）</td></tr>
-<tr><th>委託元</th><td>委託を受けた頒布物のサークル名・作家名。入れると「委託：〇〇」の小見出しで分かれ、委託の箱が目立ちます（デザインタブの「委託」で切り替え）</td></tr>
-<tr><th>画像</th><td>表紙画像（PNG / JPG / PSD・PSB）。1点につき100枚まで選べ、2枚以上は箱の中に並べます（並べ方は「横に並べる / 少し重ねる」）。<b>並べる枚数</b>が空欄（自動）なら箱に入るだけ並べ、数を入れるとその枚数だけ並べて、残りを「+6！」のような札で示します。<b>段数</b>は自動（表紙がいちばん大きくなる段数を1〜5段から選ぶ）か、1〜5段を指定します。画像が16枚以上になると一覧はたたまれ、「ほか N 枚も表示」で全部出せます。◀ で順番を前へ、✕ で外します。「表紙画像の大きさ ％」で、その箱の中での画像の大きさを 20〜200% で変えられます（プロパティパネルの「画」と同じ）。大きくできるのは箱に収まるところまでなので、もっと大きくしたいときは箱も広げてください。画像の大きさを変えたときに文字の大きさまで変わってほしくない場合は、デザインタブの「表紙画像の大きさを変えても文字の大きさを変えない」をオンにします</td></tr>
+<tr><th>委託元</th><td>委託を受けた頒布物のサークル名・作家名。入れると「委託：〇〇」の小見出しで分かれ、委託の箱が目立ちます（レイアウトタブの「委託」で切り替え）</td></tr>
+<tr><th>画像</th><td>表紙画像（PNG / JPG / PSD・PSB）。1点につき100枚まで選べ、2枚以上は箱の中に並べます（並べ方は「横に並べる / 少し重ねる」）。<b>並べる枚数</b>が空欄（自動）なら箱に入るだけ並べ、数を入れるとその枚数だけ並べて、残りを「+6！」のような札で示します。<b>段数</b>は自動（表紙がいちばん大きくなる段数を1〜5段から選ぶ）か、1〜5段を指定します。画像が16枚以上になると一覧はたたまれ、「ほか N 枚も表示」で全部出せます。◀ で順番を前へ、✕ で外します。「表紙画像の大きさ ％」で、その箱の中での画像の大きさを 20〜200% で変えられます（プロパティパネルの「画」と同じ）。大きくできるのは箱に収まるところまでなので、もっと大きくしたいときは箱も広げてください。画像の大きさを変えたときに文字の大きさまで変わってほしくない場合は、レイアウトタブの「表紙画像の大きさを変えても文字の大きさを変えない」をオンにします</td></tr>
 <tr><th>この頒布物の文字サイズ ％</th><td>その頒布物だけ、タイトル / 価格 / 仕様 / 説明 の大きさを別々に 50〜200% で変えられます（例：タイトル 120・価格 100・仕様 80）。文字タブの「文字サイズ（％）」との掛け算です。プロパティパネルの「題・価・仕・説」と同じ</td></tr>
 <tr><th>⋮⋮ をドラッグ</th><td>種別の見出しの ⋮⋮ で種別まるごと（お品書きの見出しの順番）、頒布物の ⋮⋮ でその種別の中を並べ替え。指でも操作できます</td></tr>
 <tr><th>↑ ↓ / 複製 / 削除</th><td>その種別の中で1つずつ移動、複製・削除。種別をまたいで動かすときは「種別」を変えます</td></tr>
@@ -571,9 +602,9 @@ body.view #cv{touch-action:auto}
 <li>箱が重なっているときは、選択中（青い点線）の箱が優先されます</li>
 <li>動かしていない箱は自動配置のまま。動かした箱は頒布物を増減しても位置が変わりません</li>
 <li>種別の中に動かした箱（大きさを変えた箱も含む）があると、見出し・小見出しの線はその種別の箱の右端までになります（箱を狭めても線だけ長く残りません）</li>
-<li>デザインタブの「すべて自動配置に戻す」で一括リセット。用紙サイズを変えたときも箱はリセットされます（自由テキストは位置を保ちます）</li>
-<li>デザインタブの「目安線を常に表示」で、余白と中央の線（水色）を出しっぱなしにできます。書き出しには出ません</li>
-<li>デザインタブの「プロパティパネルを表示」をオンにすると、選択中の箱の名前と X / Y / W / H（mm）が右上に出ます。数値を直接入力して位置や大きさを指定でき、箱の下にも大きさが表示されます。パネル右上の「×」で閉じられます（再表示はデザインタブから）。パネル右上の「▾」で折りたたむと、箱の名前だけの 1 行になります。パネルの「削除」で、選択中の頒布物・自由テキストを削除できます（文字や画像が入っているときは確認します。見出しは消せません）。スマホではこの設定に関係なく、箱をタップすると画面下からシートで表示されます。「×」で箱の選択を外して閉じます</li>
+<li>レイアウトタブの「すべて自動配置に戻す」で一括リセット。用紙サイズを変えたときも箱はリセットされます（自由テキストは位置を保ちます）</li>
+<li>レイアウトタブの「目安線を常に表示」で、余白と中央の線（水色）を出しっぱなしにできます。書き出しには出ません</li>
+<li>レイアウトタブの「プロパティパネルを表示」をオンにすると、選択中の箱の名前と X / Y / W / H（mm）が右上に出ます。数値を直接入力して位置や大きさを指定でき、箱の下にも大きさが表示されます。パネル右上の「×」で閉じられます（再表示はレイアウトタブから）。パネル右上の「▾」で折りたたむと、箱の名前だけの 1 行になります。パネルの「削除」で、選択中の頒布物・自由テキストを削除できます（文字や画像が入っているときは確認します。見出しは消せません）。スマホではこの設定に関係なく、箱をタップすると画面下からシートで表示されます。「×」で箱の選択を外して閉じます</li>
 <li>ヘッダーとフッターは固定です</li>
 </ul>
 
@@ -590,7 +621,7 @@ body.view #cv{touch-action:auto}
 </table>
 <ul>
 <li>上にあるものほど前面に描かれます（Adobe ツールのレイヤーパネルと同じ）。まとまりの行の目・鍵は、まとまり全体を切り替えます</li>
-<li>重なり順は、箱を手動で重ねたときに効きます。お品書き上の並びは、頒布物タブの ↑↓ とデザインタブの種別の順で変えます</li>
+<li>重なり順は、箱を手動で重ねたときに効きます。お品書き上の並びは、頒布物タブの ↑↓ とレイアウトタブの種別の順で変えます</li>
 <li>「すべて自動配置に戻す」では、ロックした箱はそのまま残ります</li>
 <li>Illustrator 用スクリプトでは、重なり順は同じレイヤー（背景 / 装飾 / 画像 / テキスト / 最前面）の中だけに反映されます</li>
 <li>2枚に分けているときは、表示中のページの箱だけが出ます。ヘッダー・フッター・背景は「固定」です</li>
@@ -639,30 +670,35 @@ body.view #cv{touch-action:auto}
 
 <h3 id="h-page">2枚に分ける</h3>
 <ol>
-<li>デザインタブの「2枚に分ける」をオン</li>
+<li>レイアウトタブの「2枚に分ける」をオン</li>
 <li>種別ごとに 1枚目 / 2枚目を選ぶ（初期値：新刊・準新刊・セットが1枚目、既刊・委託・グッズが2枚目。自分で追加した種別は1枚目）</li>
 <li>例外にしたい頒布物は、その項目の「載せるページ」で個別に指定</li>
 <li>画面左下の「1枚目 / 2枚目」でプレビューを切り替え</li>
 </ol>
 
-<h3 id="h-layout">レイアウトの設定</h3>
+<h3 id="h-layout">デザイン・レイアウトの設定</h3>
+<p>どちらのタブも、項目を折りたたみのまとまりに分けています。見出しを押すと開閉し、開閉の状態は覚えておきます。</p>
+<p><b>デザインタブ</b>（雰囲気・配色／箱のデザイン／表紙の枠と影／背景／フォント）</p>
+<table>
+<tr><th>デザインの雰囲気</th><td>A 紙もの・印刷物／B 値札・POP／C レトロ・和風／D 手書き・ノート／E 新聞・雑誌から選ぶと、ヘッダー・見出し・背景・フッターの描き方と、配色・箱のデザイン・書体をまとめて切り替えます（あとから個別に変更可。「デフォルト」に戻すと選ぶ前に戻ります）。B・D の書体が PC に無いときは代わりの書体で表示します。<b>見本の書体をネットから読み込む</b>をオンにすると Google Fonts から読み込みます（オフのときは外部に接続しません）</td></tr>
+<tr><th>色を上書きする</th><td>テーマの帯色とアクセント色を好きな色に変更</td></tr>
+<tr><th>箱の色を上書きする</th><td>すべての箱の色と、枠線・区切り線の色を変更（新刊の枠線はアクセント色）。箱を1つだけ変えるときは、プロパティパネルで箱を選んで「箱」の色を指定</td></tr>
+<tr><th>箱のデザイン</th><td>標準・角なし・影付き・二重線・見出し帯・左ライン・角飾り・点線・紙もの・値札・レトロ・ノート・新聞・透過素材から選択。「種別ごとに変える」でその種別の箱だけ変えられます。<b>1つの箱だけ</b>変えるときは、プロパティパネルの「デザイン」か頒布物タブの「この箱のデザイン」で選びます（箱ごと → 種別ごと → 全体の順に優先）。1つの箱だけ別の素材や背景画像にしたいときは、頒布物タブの「箱の画像」で選びます。<b>透過素材・箱の画像の箱に影を付ける</b>をオンにすると、透過素材や箱の画像を使っている箱に、箱の形のドロップシャドウを付けます（色・濃さ・右下へのずれ・ぼかしを指定。影は箱の外側にだけ出るので、素材の透けている所から影が見えることはありません。Illustrator ではぼかしの効果を付けた半透明の四角形として箱の下に入ります。「素材の下に箱の色を塗る」をオフにしていると、透けた所から影が見えるので、必要なら手で直してください）。透過素材は四隅の形を保ったまま伸ばして箱に合わせます（Illustrator では引き伸ばして配置。素材ファイルも表紙画像と同じフォルダへ）</td></tr>
+<tr><th>表紙のまわりに枠を付ける</th><td>すべての表紙画像のまわりに、<b>表紙の枠の色</b>・<b>太さ</b>（mm）の枠線を引きます。線は画像の外側に引くので、絵には掛かりません。白っぽい表紙が背景に溶け込むときにも便利です。画像だけで並べる種別の表紙にも付きます（おまけの表紙と「+N！」の札は除く）</td></tr>
+<tr><th>表紙に影を付ける</th><td>表紙の下にドロップシャドウを付けます。<b>影の色</b>・<b>濃さ</b>（％）、右下への<b>ずれ</b>（mm。0 なら真後ろで、まわりにぼんやり広がる）、<b>ぼかし</b>（mm。0 ならくっきり）を変えられます。枠を付けているときは枠ごと影になります。付く表紙は「表紙のまわりに枠を付ける」と同じです。Illustrator ではぼかし（ガウス）の効果を付けた半透明の四角形になります（効果を付けられない版では、ぼかし無しの影になるので、必要なら「効果」メニューから付けてください）</td></tr>
+<tr><th>PC内のフォント名</th><td>インストール済みフォントの名前を入れるとプレビューと PNG に使われます</td></tr>
+</table>
+<p><b>レイアウトタブ</b>（用紙と配置／種別／ページ分け／箱の手動調整）</p>
 <table>
 <tr><th>最小列数</th><td>1行に並べる箱の数の下限。窮屈なときは自動で列が増えます</td></tr>
 <tr><th>段組</th><td>本体を左右に分けるか。「自動」は横長の用紙で種別が3つ以上あると2段になります</td></tr>
+<tr><th>箱の大きさ</th><td><b>均等</b>：同じ種別の箱は同じ大きさ（今までどおり）。<b>中身に合わせる</b>：表紙の枚数と段数に合わせて箱の高さを変えます（表紙が多い箱は高く、横長の写真だけの箱は低く）。<b>表紙の多い箱を広く</b>：さらに、表紙の多い箱は何列か使って横にも広げます。どちらも用紙に収まるよう、ほかの箱の大きさを調整します</td></tr>
 <tr><th>種別ごとに見出しで分ける</th><td>オフにすると見出しなしで登録順に並びます</td></tr>
+<tr><th>新刊を大きく</th><td>新刊の行を約1.6倍の高さにします</td></tr>
+<tr><th>表紙画像の大きさを変えても文字の大きさを変えない</th><td>オフ（初期値）：表紙画像の大きさ（％）を変えると、残りの場所に収まるよう文字の大きさも自動で変わります。オン：文字は表紙が100％のときの大きさのまま、画像だけが大きく・小さくなります（文字の位置は画像に合わせて動きます）。入りきらない文字は省略されたり価格と重なったりするので、そのときは箱を広げてください</td></tr>
 <tr><th>種別</th><td>「＋ 種別を追加」で自分の種別（例：ペーパー、無料配布）を作れます。名前の欄で名前を変更、色の四角でバッジと見出しの色を変更（「戻」でテーマの色）、↑↓で見出しの順番を入れ替え、「削除」で削除（その種別の頒布物は「既刊」に移ります）。初期の6種類を消した場合は「消した初期の種別を戻す」で戻せます。初期の「新刊」は名前を変えても、箱の枠の強調・「新刊を大きく」・新刊の列数がそのまま効きます</td></tr>
 <tr><th>種別ごとの並べ方</th><td><b>画像だけ</b>をオンにすると、その種別は表紙だけを縦長のまま並べ、価格は見出しの右の<b>まとめ価格</b>で示します（数字なら「ALL ¥500」、文字ならそのまま）。<b>タイトルも</b>で表紙の下にタイトルを出せます。表紙のない頒布物はタイトルの札で並び、完売は表紙に重ねて表示します。<br><b>上の種別の横に並べる</b>をオンにすると、その種別を見出しごと1つ上の種別（このページに頒布物がある種別）の右に並べます。続けてオンにすると3つ以上も並びます。幅は箱の数で分けるので、並んだ箱は同じ幅になり、行の高さはいちばん高い種別に揃います。委託元ごとの小見出しも、その種別の列の中に入ります。段組を2段にしたときは、横に並べた種別は同じ段に入ります</td></tr>
 <tr><th>委託</th><td><b>委託元ごとに小見出しを付ける</b>：委託元を入れた頒布物を「委託：〇〇」ごとに分けます。<b>委託の箱を目立たせる</b>：種別が「委託」の頒布物と委託元が入っている頒布物を、委託の色で縁取ります（委託以外の種別では「委託」バッジも付きます）</td></tr>
-<tr><th>箱の大きさ</th><td><b>均等</b>：同じ種別の箱は同じ大きさ（今までどおり）。<b>中身に合わせる</b>：表紙の枚数と段数に合わせて箱の高さを変えます（表紙が多い箱は高く、横長の写真だけの箱は低く）。<b>表紙の多い箱を広く</b>：さらに、表紙の多い箱は何列か使って横にも広げます。どちらも用紙に収まるよう、ほかの箱の大きさを調整します</td></tr>
-<tr><th>新刊を大きく</th><td>新刊の行を約1.6倍の高さにします</td></tr>
-<tr><th>表紙のまわりに枠を付ける</th><td>すべての表紙画像のまわりに、<b>表紙の枠の色</b>・<b>太さ</b>（mm）の枠線を引きます。線は画像の外側に引くので、絵には掛かりません。白っぽい表紙が背景に溶け込むときにも便利です。画像だけで並べる種別の表紙にも付きます（おまけの表紙と「+N！」の札は除く）</td></tr>
-<tr><th>表紙に影を付ける</th><td>表紙の下にドロップシャドウを付けます。<b>影の色</b>・<b>濃さ</b>（％）、右下への<b>ずれ</b>（mm。0 なら真後ろで、まわりにぼんやり広がる）、<b>ぼかし</b>（mm。0 ならくっきり）を変えられます。枠を付けているときは枠ごと影になります。付く表紙は「表紙のまわりに枠を付ける」と同じです。Illustrator ではぼかし（ガウス）の効果を付けた半透明の四角形になります（効果を付けられない版では、ぼかし無しの影になるので、必要なら「効果」メニューから付けてください）</td></tr>
-<tr><th>表紙画像の大きさを変えても文字の大きさを変えない</th><td>オフ（初期値）：表紙画像の大きさ（％）を変えると、残りの場所に収まるよう文字の大きさも自動で変わります。オン：文字は表紙が100％のときの大きさのまま、画像だけが大きく・小さくなります（文字の位置は画像に合わせて動きます）。入りきらない文字は省略されたり価格と重なったりするので、そのときは箱を広げてください</td></tr>
-<tr><th>色を上書きする</th><td>テーマの帯色とアクセント色を好きな色に変更</td></tr>
-<tr><th>箱の色を上書きする</th><td>すべての箱の色と、枠線・区切り線の色を変更（新刊の枠線はアクセント色）。箱を1つだけ変えるときは、プロパティパネルで箱を選んで「箱」の色を指定</td></tr>
-<tr><th>デザインの雰囲気</th><td>A 紙もの・印刷物／B 値札・POP／C レトロ・和風／D 手書き・ノート／E 新聞・雑誌から選ぶと、ヘッダー・見出し・背景・フッターの描き方と、配色・箱のデザイン・書体をまとめて切り替えます（あとから個別に変更可。「今までどおり」に戻すと選ぶ前に戻ります）。B・D の書体が PC に無いときは代わりの書体で表示します。<b>見本の書体をネットから読み込む</b>をオンにすると Google Fonts から読み込みます（オフのときは外部に接続しません）</td></tr>
-<tr><th>箱のデザイン</th><td>標準・角なし・影付き・二重線・見出し帯・左ライン・角飾り・点線・紙もの・値札・レトロ・ノート・新聞・透過素材から選択。「種別ごとに変える」でその種別の箱だけ変えられます。<b>1つの箱だけ</b>変えるときは、プロパティパネルの「デザイン」か頒布物タブの「この箱のデザイン」で選びます（箱ごと → 種別ごと → 全体の順に優先）。1つの箱だけ別の素材や背景画像にしたいときは、頒布物タブの「箱の画像」で選びます。<b>透過素材・箱の画像の箱に影を付ける</b>をオンにすると、透過素材や箱の画像を使っている箱に、箱の形のドロップシャドウを付けます（色・濃さ・右下へのずれ・ぼかしを指定。影は箱の外側にだけ出るので、素材の透けている所から影が見えることはありません。Illustrator ではぼかしの効果を付けた半透明の四角形として箱の下に入ります。「素材の下に箱の色を塗る」をオフにしていると、透けた所から影が見えるので、必要なら手で直してください）。透過素材は四隅の形を保ったまま伸ばして箱に合わせます（Illustrator では引き伸ばして配置。素材ファイルも表紙画像と同じフォルダへ）</td></tr>
-<tr><th>PC内のフォント名</th><td>インストール済みフォントの名前を入れるとプレビューと PNG に使われます</td></tr>
 </table>
 
 <h3 id="h-bulk">まとめて登録</h3>
@@ -710,7 +746,7 @@ body.view #cv{touch-action:auto}
 <h3 id="h-faq">困ったとき</h3>
 <table>
 <tr><th>箱が小さい・窮屈</th><td>用紙を大きくする、2枚に分ける、段組を変える、説明文の表示をオフにする</td></tr>
-<tr><th>配置が崩れた</th><td>デザインタブの「すべて自動配置に戻す」</td></tr>
+<tr><th>配置が崩れた</th><td>レイアウトタブの「すべて自動配置に戻す」</td></tr>
 <tr><th>細部が見えない</th><td>画面右下の「表示倍率」で拡大</td></tr>
 <tr><th>PSDが読めない・真っ白</th><td>PSD は統合画像を読みます。Photoshop の「互換性を優先」をオンにして保存し直してください。対応は 8bit / 16bit の RGB・CMYK・グレースケールです（32bit、Lab などは不可）。CMYK は簡易変換のため色が少し変わります</td></tr>
 <tr><th>その他の画像が読めない</th><td>PNG / JPG に書き出してから読み込む（CLIP、AI などは不可）</td></tr>
@@ -872,7 +908,7 @@ const BGMV=['','x','y','xy','xu']; // 背景画像の動かし方（動画）：
 const animOn=()=>!!(S.design.grad.on||(S.design.bg.img&&S.design.bg.mv));
 let vidBusy=false,vidRaf=0; // 動画を書き出し中か / 動きの確認の再生（requestAnimationFrame の番号）
 const grCols=G=>[G.c1,G.c2,G.c3,G.c4].slice(0,Math.max(2,Math.min(4,Math.round(+G.n)||3)));
-// 種別：初期の6種類。実際に使う一覧（名前・並び順・色）は S.design.kinds にあり、デザインタブで追加・変更・削除できる
+// 種別：初期の6種類。実際に使う一覧（名前・並び順・色）は S.design.kinds にあり、レイアウトタブで追加・変更・削除できる
 // 「新刊」(id:new) は名前を変えても、強調表示・「新刊を大きく」・新刊の列数がそのまま効く
 const DEF_KINDS=[['new','新刊'],['semi','準新刊'],['set','セット'],['old','既刊'],['itaku','委託'],['goods','グッズ']];
 const mkKinds=()=>DEF_KINDS.map(([id,n])=>({id,n,c:'',bs:'',io:false,ap:'',it:false,side:false})); // io：画像だけで並べる、ap：まとめ価格、it：画像の下にタイトルも出す、side：上の種別の横に並べる
@@ -896,7 +932,7 @@ const THEMES={
   news:{n:'新聞（墨＋朱）',bg:'#f2efe8',band:'#141414',bandInk:'#f2efe8',ink:'#141414',sub:'#555555',accent:'#b8221a',card:'#f2efe8',line:'#141414'}
 };
 // デザインの雰囲気：ヘッダー・見出し・背景・フッターの描き方と、選んだときにまとめて切り替える配色（theme）・箱のデザイン（bs）・書体（font）
-const LOOKS=[['','今までどおり'],['print','A 紙もの・印刷物'],['pop','B 値札・POP'],['retro','C レトロ・和風'],['note','D 手書き・ノート'],['news','E 新聞・雑誌']];
+const LOOKS=[['','デフォルト'],['print','A 紙もの・印刷物'],['pop','B 値札・POP'],['retro','C レトロ・和風'],['note','D 手書き・ノート'],['news','E 新聞・雑誌']];
 const LOOKID=new Set(LOOKS.map(l=>l[0]).filter(Boolean));
 const LOOKSET={print:{theme:'print',bs:'print',font:'gothic'},pop:{theme:'tag',bs:'pop',font:'gothic'},retro:{theme:'retro',bs:'retro',font:'mincho'},
   note:{theme:'note',bs:'note',font:'maru'},news:{theme:'news',bs:'news',font:'mincho'}};
@@ -1078,7 +1114,7 @@ const tBox=(t,M)=>{const size=Math.max(1,+t.size||8),b=t.b?1:0,lines=String(t.s)
 function build(S,M,page){
   const d=S.design,I=S.info,P=PAPERS[d.paper],W=P.w,H=P.h,T=getTheme(d),u=Math.min(W,H)/210,ops=[];let warn='';
   const STEP=.45,DY=.06; // 表紙を「少し重ねる」ときのずらし幅（表紙幅比）と縦のずれ（高さ比）
-  const LK=LOOKID.has(d.look)?d.look:''; // デザインの雰囲気（空＝今までどおり）
+  const LK=LOOKID.has(d.look)?d.look:''; // デザインの雰囲気（空＝デフォルト）
   const items=S.items.filter(i=>pageOf(i,d)===(page||1));
   // 文字サイズ倍率（%）と文字色の上書き
   const pc=v=>Math.max(.3,Math.min(3,(+v||100)/100)),fs0=d.fs||{},FS={title:pc(fs0.title),price:pc(fs0.price),spec:pc(fs0.spec),desc:pc(fs0.desc),circle:pc(fs0.circle),sec:pc(fs0.sec)};
@@ -1716,7 +1752,8 @@ $('#themes').innerHTML=Object.keys(THEMES).map(k=>{const t=THEMES[k];
 $('#themes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.design.theme=b.dataset.th;
   if(!S.design.override){S.design.band=THEMES[b.dataset.th].band;S.design.accent=THEMES[b.dataset.th].accent;}
   if(!S.design.box.on){S.design.box.fill=THEMES[b.dataset.th].card;S.design.box.line=THEMES[b.dataset.th].line;}fillForm();schedule();});
-$$('nav button').forEach(b=>b.addEventListener('click',()=>{$$('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+{const nv=$('nav'),more=()=>nv.classList.toggle('more',nv.scrollLeft+nv.clientWidth<nv.scrollWidth-2);nv.addEventListener('scroll',more,{passive:true});addEventListener('resize',more);more();}
+$$('nav button').forEach(b=>b.addEventListener('click',()=>{$$('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));b.scrollIntoView({inline:'nearest',block:'nearest'});
   $$('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.t));if(b.dataset.t==='t6')renderLayers(true);}));
 /* ---------- 箱の手動配置（ドラッグ / リサイズ / キー操作） ---------- */
 const toMM=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/lastSc,y:(e.clientY-r.top)/lastSc};};
@@ -1806,7 +1843,7 @@ props.addEventListener('change',e=>{const k=e.target.dataset.p,h=selHit(),v=pars
 props.addEventListener('input',e=>{const k=e.target.dataset.i,it=sel&&S.items.find(i=>i.id===sel);if(!k||!it)return;
   if(PCT[k]){const v=+e.target.value;if(!v)return;it[k]=Math.max(PCT[k][0],Math.min(PCT[k][1],v));syncF(it,k);}
   else if(k==='ta'){if(e.target.value==='')return;it.ta=Math.max(0,Math.min(100,+e.target.value||0));}else it[k]=e.target.value;
-  if(k==='bs'){const e2=$(`details[data-id="${it.id}"] [data-f=bs]`,list);if(e2)e2.value=it.bs;}schedule();});
+  if(k==='bs'){const e2=$(`details[data-id="${it.id}"] [data-f=bs]`,list);if(e2)e2.value=it.bs;updIsec(it,$(`details.it[data-id="${it.id}"]`,list));}schedule();});
 // 頒布物タブ側の同じ欄（表紙画像の大きさ・文字サイズ）にも反映する
 const syncF=(it,f)=>{const e=$(`details[data-id="${it.id}"] [data-f=${f}]`,list);if(e)e.value=+it[f]||100;};
 $('#pTxt').addEventListener('click',()=>{const it=sel&&S.items.find(i=>i.id===sel);if(it){it.tcol='';it.ta=100;it.bcol='';['fs','is'].concat(FE).forEach(f=>{it[f]=100;syncF(it,f);});schedule();}});
@@ -1858,10 +1895,14 @@ if(window.ResizeObserver){new ResizeObserver(schedule).observe($('#stage'));
 /* ---------- 画面の使い方：確認モード／調整モード、スマホの境目の位置 ---------- */
 // 作品データとは別に、この端末の画面の好みとして保存する
 const UI_LS='oshinagaki-ui',AH_DEF=75; // 入力パネルの高さ％（初期値 75％＝プレビュー 1：入力パネル 3）
-const UI={view:false,ah:AH_DEF,pmin:false}; // pmin：プロパティパネルを折りたたんでいるか
-try{const j=JSON.parse(localStorage.getItem(UI_LS));if(j){UI.view=!!j.view;UI.pmin=!!j.pmin;if(isFinite(j.ah))UI.ah=+j.ah;}}catch(e){}
+const UI={view:false,ah:AH_DEF,pmin:false,sec:{},isec:{}}; // pmin：プロパティパネルを折りたたんでいるか。sec・isec：折りたたみのまとまりの開閉（タブ・頒布物の詳細）
+try{const j=JSON.parse(localStorage.getItem(UI_LS));if(j){UI.view=!!j.view;UI.pmin=!!j.pmin;if(isFinite(j.ah))UI.ah=+j.ah;['sec','isec'].forEach(k=>{if(j[k]&&typeof j[k]==='object')UI[k]=j[k];});}}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(UI_LS,JSON.stringify(UI));}catch(e){}};
 const mainEl=$('main'),split=$('#split');
+// 折りたたみのまとまり：初めは「雰囲気・配色」「用紙と配置」だけ開く。開閉は端末ごとに覚える
+const SEC_OPEN={look:1,paper:1},ISEC_OPEN={img:1};
+$$('details.sec').forEach(dt=>{const k=dt.dataset.sec;dt.open=k in UI.sec?!!UI.sec[k]:!!SEC_OPEN[k];dt.addEventListener('toggle',()=>{UI.sec[k]=dt.open;saveUI();});});
+const isecOpen=g=>g in UI.isec?!!UI.isec[g]:!!ISEC_OPEN[g];
 function applyUI(){document.body.classList.toggle('view',UI.view);mainEl.style.setProperty('--ah',UI.ah+'%');
   split.setAttribute('aria-valuenow',100-UI.ah);split.setAttribute('aria-valuetext','プレビュー '+(100-UI.ah)+'％');}
 const setAh=v=>{UI.ah=Math.round(Math.min(85,Math.max(15,v)));applyUI();};
@@ -1965,19 +2006,30 @@ const itemHtml=(it,isOpen)=>`<details class="it" data-id="${it.id}" ${isOpen?'op
 <label>価格（数字 / 自由記入）<input data-f="price" value="${esc(it.price)}" placeholder="500"></label></div>
 <label>タイトル（改行可・2行まで。箱に余白があればもっと）<textarea data-f="title" rows="2">${esc(it.title)}</textarea></label>
 <label>仕様<input data-f="spec" value="${esc(it.spec)}" placeholder="B5 / 36P / 全年齢"></label>
-<div class="row"><label title="箱の中で目立つ札として出します">添え書き<input data-f="ex" value="${esc(it.ex||'')}" placeholder="+特典！"></label>
-<label title="委託を受けた頒布物のサークル名・作家名">委託元（委託のとき）<input data-f="cs" value="${esc(it.cs||'')}" placeholder="サークル名・作家名"></label></div>
 <label>説明<textarea data-f="desc" rows="2">${esc(it.desc)}</textarea></label>
 <div class="chk"><label><input type="checkbox" data-f="r18" ${it.r18?'checked':''}>R18</label>
 <label><input type="checkbox" data-f="few" ${it.few?'checked':''}>残りわずか</label>
 <label><input type="checkbox" data-f="sold" ${it.sold?'checked':''}>完売</label></div>
-<label>載せるページ（2枚に分けるとき）<select data-f="pg"><option value="">種別の設定に従う</option><option value="1" ${it.pg==1?'selected':''}>1枚目</option><option value="2" ${it.pg==2?'selected':''}>2枚目</option></select></label>
-${imgsHtml(it)}
-<div class="cap">この頒布物の文字サイズ ％（文字タブの％との掛け算）</div>
-<div class="row">${[['fsT','タイトル'],['fsP','価格'],['fsS','仕様'],['fsD','説明']].map(([f,n])=>`<label>${n}<input type="number" min="50" max="200" step="5" data-f="${f}" value="${+it[f]||100}"></label>`).join('')}</div>
+${isec(it,'img','表紙画像',imgsHtml(it))}
+${isec(it,'om','おまけ',omHtml(it))}
+${isec(it,'etc','添え書き・委託元・ページ',`<div class="row"><label title="箱の中で目立つ札として出します">添え書き<input data-f="ex" value="${esc(it.ex||'')}" placeholder="+特典！"></label>
+<label title="委託を受けた頒布物のサークル名・作家名">委託元（委託のとき）<input data-f="cs" value="${esc(it.cs||'')}" placeholder="サークル名・作家名"></label></div>
+<label>載せるページ（2枚に分けるとき）<select data-f="pg"><option value="">種別の設定に従う</option><option value="1" ${it.pg==1?'selected':''}>1枚目</option><option value="2" ${it.pg==2?'selected':''}>2枚目</option></select></label>`)}
+${isec(it,'box','箱の見た目（デザイン・箱の画像）',frHtml(it))}
+${isec(it,'fs','文字サイズ',`<div class="cap">この頒布物の文字サイズ ％（文字タブの％との掛け算）</div>
+<div class="row">${[['fsT','タイトル'],['fsP','価格'],['fsS','仕様'],['fsD','説明']].map(([f,n])=>`<label>${n}<input type="number" min="50" max="200" step="5" data-f="${f}" value="${+it[f]||100}"></label>`).join('')}</div>`)}
 <div class="acts"><button type="button" data-a="up" aria-label="上へ">↑</button><button type="button" data-a="down" aria-label="下へ">↓</button>
 <button type="button" data-a="dup">複製</button><button type="button" data-a="del">削除</button></div>
 </div></details>`;
+// 頒布物の詳細の折りたたみ（g：まとまりの名前。開閉はまとまりごとに覚え、どの頒布物でも同じ）。見出しの右に中身の要約を出す
+const isecInfo=(it,g)=>{if(g==='img'){const n=imgsOf(it).length;return n?n+'枚':'なし';}
+  if(g==='om'){const t=String(it.om||'').trim();return t||(it.omImg?'表紙あり':'なし');}
+  if(g==='etc'){const a=[String(it.ex||'').trim(),String(it.cs||'').trim()&&'委託：'+String(it.cs).trim(),it.pg?it.pg+'枚目':''].filter(Boolean);return a.join('・')||'なし';}
+  if(g==='box'){const b=BOX_STYLES.find(x=>x[0]===it.bs);return [b?b[1]:'種別・全体と同じ',it.frImg?'箱の画像あり':''].filter(Boolean).join('・');}
+  if(g==='fs'){const a=[['fsT','題'],['fsP','価'],['fsS','仕'],['fsD','説']].filter(([f])=>(+it[f]||100)!==100).map(([f,n])=>n+(+it[f])+'％');return a.join(' ')||'100％';}
+  return'';};
+const isec=(it,g,t,html)=>`<details class="isec" data-g="${g}" ${isecOpen(g)?'open':''}><summary>${t}<i>${esc(isecInfo(it,g))}</i></summary><div class="ib">${html}</div></details>`;
+const updIsec=(it,d)=>{if(d)$$('details.isec',d).forEach(x=>{const i=$('summary i',x),v=isecInfo(it,x.dataset.g);if(i&&i.textContent!==v)i.textContent=v;});};
 // 表紙画像の欄：画像の一覧（◀ で前へ、✕ で外す）、追加、大きさ、2枚以上なら並べ方
 const imsAll=new Set(); // 表紙が多い頒布物で「すべて表示」にしているもの（画面の状態だけ。保存しない）
 const IMS_FOLD=15,IMS_SHOW=12;
@@ -1985,7 +2037,7 @@ const srcOf=v=>isRef(v)?'data:image/gif;base64,R0lGODlhAQABAAAAACw=':v; // 読�
 const imgsHtml=it=>{const ims=imgsOf(it),mx=IMG_MAX,fold=ims.length>IMS_FOLD,all=!fold||imsAll.has(it.id);return `<div class="cap">表紙画像（${mx}枚まで。2枚以上は箱の中に並べ、並べきれない分は「+N！」で示します）</div><div class="ims${ims.length>8?' many':''}">`+(all?ims:ims.slice(0,IMS_SHOW)).map((m,k)=>`<div class="imc"><img src="${srcOf(m.img)}" alt=""><span class="nm" title="${esc(m.name)}">${esc(m.name)||'（名前なし）'}</span><span class="imb">${k?`<button type="button" data-a="imL" data-n="${k}" title="前へ" aria-label="${k+1}枚目を前へ">◀</button>`:''}<button type="button" data-a="imX" data-n="${k}" title="外す" aria-label="${k+1}枚目を外す">✕</button></span></div>`).join('')+
     (fold?`<button type="button" class="imall" data-a="imAll">${all?'たたむ':'ほか '+(ims.length-IMS_SHOW)+' 枚も表示'}</button>`:'')+
     (ims.length<mx?`<label class="fbtn imadd">${ims.length?'＋ 画像を追加':'画像を選ぶ'}<input type="file" accept="image/*,.psd,.psb" data-f="img" multiple></label>`:'')+'</div>'+
-    (ims.length?`<div class="row imrow"><label title="20〜200％">表紙画像の大きさ ％<input type="number" min="20" max="200" step="5" data-f="is" value="${+it.is||100}"></label>${ims.length>1?`<label>並べ方<select data-f="iarr"><option value="row" ${it.iarr!=='fan'?'selected':''}>横に並べる</option><option value="fan" ${it.iarr==='fan'?'selected':''}>少し重ねる</option></select></label>`:''}</div>${ims.length>1?`<div class="row imrow"><label title="空欄＝自動（箱に入るだけ並べる）。数を入れると、その枚数だけ並べて残りを「+N！」にします">並べる枚数<input type="number" min="1" max="${mx}" data-f="nv" value="${+it.nv||''}" placeholder="自動"></label><label title="自動＝表紙がいちばん大きくなる段数">段数<select data-f="ir"><option value="0">自動</option>${[1,2,3,4,5].map(r=>`<option value="${r}" ${+it.ir===r?'selected':''}>${r}段</option>`).join('')}</select></label></div>`:''}<span class="isn" data-id="${it.id}"></span>`:'')+omHtml(it)+frHtml(it);};
+    (ims.length?`<div class="row imrow"><label title="20〜200％">表紙画像の大きさ ％<input type="number" min="20" max="200" step="5" data-f="is" value="${+it.is||100}"></label>${ims.length>1?`<label>並べ方<select data-f="iarr"><option value="row" ${it.iarr!=='fan'?'selected':''}>横に並べる</option><option value="fan" ${it.iarr==='fan'?'selected':''}>少し重ねる</option></select></label>`:''}</div>${ims.length>1?`<div class="row imrow"><label title="空欄＝自動（箱に入るだけ並べる）。数を入れると、その枚数だけ並べて残りを「+N！」にします">並べる枚数<input type="number" min="1" max="${mx}" data-f="nv" value="${+it.nv||''}" placeholder="自動"></label><label title="自動＝表紙がいちばん大きくなる段数">段数<select data-f="ir"><option value="0">自動</option>${[1,2,3,4,5].map(r=>`<option value="${r}" ${+it.ir===r?'selected':''}>${r}段</option>`).join('')}</select></label></div>`:''}<span class="isn" data-id="${it.id}"></span>`:'');};
 // おまけの欄：名前と表紙（どちらか片方でよい）
 const omHtml=it=>`<div class="cap">おまけ（セットの特典本など。表紙を入れると表紙を、入れなければ名前を、点線の枠で表紙の横に出します）</div>
 <div class="row omr"><label>おまけの名前<input data-f="om" value="${esc(it.om||'')}" placeholder="おまけ本"></label>
@@ -1995,7 +2047,7 @@ const frHtml=it=>`<label>この箱のデザイン<select data-f="bs">${bsOpts(it
 <div class="ims">${it.frImg?`<div class="imc"><img src="${srcOf(it.frImg)}" alt=""><span class="nm" title="${esc(it.frName||'')}">${esc(it.frName||'')||'（名前なし）'}</span><span class="imb"><button type="button" data-a="frX" title="外す" aria-label="この箱の画像を外す">✕</button></span></div>`:`<label class="fbtn imadd">箱の画像を選ぶ<input type="file" accept="image/png,image/*,.psd,.psb" data-f="frImg"></label>`}</div>
 ${it.frImg?`<div class="row imrow"><label>使い方<select data-f="frFit"><option value="nine" ${it.frFit!=='cover'?'selected':''}>枠（9スライス）</option><option value="cover" ${it.frFit==='cover'?'selected':''}>背景（箱いっぱいに敷く）</option></select></label>
 <label title="0〜100％。下げると画像が淡くなり、上の文字が読みやすくなります">濃さ ％<input type="number" min="0" max="100" step="5" data-f="frA" value="${it.frA===''||it.frA==null?100:+it.frA}"></label></div>`:''}`;
-const itemOf=el=>{const d=el.closest('details');return d&&S.items.find(i=>i.id===d.dataset.id);};
+const itemOf=el=>{const d=el.closest('details.it');return d&&S.items.find(i=>i.id===d.dataset.id);};
 // 一覧の行の ✕・プロパティパネルの「削除」：中身（文字・画像）が入っていれば確かめる。追加したばかりの空の頒布物はすぐ消す（どちらも「戻す」で戻せる）
 const filled=it=>['title','price','spec','desc','ex','cs','om'].some(f=>String(it[f]||'').trim())||!!(imgsOf(it).length||it.omImg||it.frImg);
 const okDel=it=>!filled(it)||confirm(`「${String(it.title||'').trim().split('\n')[0]||'（無題）'}」を削除しますか？\n間違えたときは「戻す」（Ctrl+Z）で元に戻せます。`);
@@ -2014,7 +2066,7 @@ list.addEventListener('input',async e=>{const f=e.target.dataset.f,it=itemOf(e.t
   if(f==='ir'){it.ir=Math.max(0,Math.min(5,+e.target.value||0));schedule();return;} // 段数（0＝自動）
   if(PCT[f]){const v=+e.target.value;if(v)it[f]=Math.max(PCT[f][0],Math.min(PCT[f][1],v));schedule();return;} // 表紙画像の大きさ・文字サイズ（％）
   it[f]=e.target.type==='checkbox'?e.target.checked:e.target.value;
-  const d=e.target.closest('details');
+  const d=e.target.closest('details.it');updIsec(it,d);
   if(f==='kind'){if(S.design.group){renderList();schedule();return;}paintChip($('summary .kd',d),it.kind);}
   if(f==='title')$('.st',d).textContent=String(it.title||'').trim()||'（無題）';
   if(f==='price')$('.sp',d).textContent=priceStr(it.price,S.design);
@@ -2030,9 +2082,10 @@ list.addEventListener('click',e=>{const a=e.target.dataset.a,it=itemOf(e.target)
   if(a==='imAll'){if(imsAll.has(it.id))imsAll.delete(it.id);else imsAll.add(it.id);renderList();return;} // 表示だけの切り替え（元に戻すの対象外）
   if(a==='imX'||a==='imL'){const n=+e.target.dataset.n,m=imgsOf(it);if(a==='imX')m.splice(n,1);else if(n>0)m.splice(n-1,0,m.splice(n,1)[0]);setImgs(it,m);}
   renderList();schedule();});
-// ⋮⋮ のドラッグで並べ替え：種別の見出し → 種別の順番（デザインタブの種別の順）、頒布物 → その種別の中の順
+// ⋮⋮ のドラッグで並べ替え：種別の見出し → 種別の順番（レイアウトタブの種別の順）、頒布物 → その種別の中の順
 list.addEventListener('click',e=>{if(e.target.closest('.dh,.xdel'))e.preventDefault();},true); // つまみ・行の ✕ を押しても開閉しない
-dragSort(list,dh=>{const g=dh.closest('.igh');return g?{el:g.closest('.ig'),els:$$('.ig',list),isG:true}:{el:dh.closest('details'),els:$$('details.it',dh.closest('.ig'))};},
+list.addEventListener('toggle',e=>{const x=e.target;if(x.classList&&x.classList.contains('isec')){UI.isec[x.dataset.g]=x.open;saveUI();}},true); // 頒布物の詳細の折りたたみの開閉を覚える
+dragSort(list,dh=>{const g=dh.closest('.igh');return g?{el:g.closest('.ig'),els:$$('.ig',list),isG:true}:{el:dh.closest('details.it'),els:$$('details.it',dh.closest('.ig'))};},
   (d,order)=>{if(d.isG){S.design.kinds=refill(S.design.kinds,k=>k.id,order.map(x=>x.dataset.kind));kindsChanged(true);}
     else{S.items=refill(S.items,i=>i.id,order.map(x=>x.dataset.id));renderList();schedule();}});
 const newItem=o=>Object.assign({id:uid(),kind:S.design.kinds.some(k=>k.id==='new')?'new':S.design.kinds[0].id,title:'',price:'',spec:'',desc:'',r18:false,sold:false,few:false,pg:'',img:'',imgName:'',more:[],iarr:'row',cs:'',ex:'',nv:0,ir:0,om:'',omImg:'',omName:'',frImg:'',frName:'',frFit:'nine',frA:100},o);
