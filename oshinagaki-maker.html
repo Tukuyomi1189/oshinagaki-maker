@@ -76,6 +76,7 @@ h2:first-child{margin-top:0}
 #tsgrid{display:grid;grid-template-columns:1fr 54px 64px 34px;gap:5px 6px;align-items:center;margin-bottom:10px;font-size:12px}
 #tsgrid input{margin:0}#tsgrid input[type=color]{height:28px}#tsgrid button{padding:2px 0;font-size:11px}#tsgrid .hd{color:var(--sub);font-size:11px}
 #tlist .body{padding:10px}
+#h-ai{display:block;scroll-margin-top:14px;margin-top:14px}@media (max-width:760px){#h-ai{scroll-margin-top:60px}}
 #props .pbs{display:flex;align-items:center;gap:6px;margin:0 0 8px;font-size:12px}#props label.pbs b{width:auto;flex:none;white-space:nowrap}#props .pbs select{flex:1;margin:0;padding:4px 6px;font-size:12px}
 #pgmap{flex-wrap:wrap}#pgmap label{flex:1 0 28%}#bsKinds{flex-wrap:wrap}#bsKinds label{flex:1 0 40%}
 /* レイヤー一覧 */
@@ -466,6 +467,7 @@ body.view #cv{touch-action:auto}
       <li>「背景 / 装飾 / 画像 / テキスト / 最前面」のレイヤーに分かれた新規ドキュメントができます。文字はすべて生きたテキストなので、そのまま調整して PDF 入稿や Photoshop での加工に回せます</li>
     </ol>
     <p class="note">フォント名を空欄にすると、系統に合わせて源ノ角・小塚・游・ヒラギノなどを順に探し、見つからなければ Illustrator の既定フォントになります。字幅が変わるので、はみ出しは Illustrator 側で微調整してください。</p>
+    <p class="note"><b>書き出す前に</b>：① 画像（表紙・おまけ・箱の画像・透過素材・背景）は<b>元のファイル名のまま1つのフォルダ</b>に ② 書体は <b>Illustrator 側にも</b>必要（デザインの雰囲気の書体を含む） ③ 網点の多いデザイン（値札・POP、ZINE）は実行に時間がかかります ④ 入稿前に「パッケージ」か画像の埋め込みを。<a href="#" id="aiHelp">詳しい注意（ヘルプ）</a></p>
   </div>
 </aside>
 <div id="props" hidden role="group" aria-labelledby="pT">
@@ -678,9 +680,15 @@ body.view #cv{touch-action:auto}
 <tr><th>Illustrator用 .jsx</th><td>Illustrator の「ファイル ＞ スクリプト ＞ その他のスクリプト…」で実行 → 表紙画像のフォルダを選択 → レイヤー分けされた編集可能なドキュメントができます</td></tr>
 </table>
 <ul>
-<li>Illustrator では表紙画像を<b>元ファイル名</b>で探してリンク配置します。画像は1つのフォルダにまとめ、名前を変えないでください</li>
-<li>フォントを確実に指定したいときは、書き出しタブで PostScript 名を入力します</li>
-<li>ブラウザと Illustrator では字幅が少し変わります。はみ出しは Illustrator 側で微調整してください</li>
+</ul>
+<p><b id="h-ai">Illustrator で書き出すときの注意</b></p>
+<ul>
+<li><b>画像は元のファイル名のまま、1つのフォルダにまとめる</b>：表紙画像・おまけの表紙・箱の画像・透過素材・背景画像は、登録したときのファイル名で探してリンク配置します。見つからない画像は灰色の枠になり、最後に一覧が出ます。フォルダを選ぶ画面でキャンセルしても枠だけになります</li>
+<li><b>書体は Illustrator 側にも必要</b>：無いと別の書体になります。確実にするには書き出しタブで PostScript 名を指定します。デザインの雰囲気の書体（Dela Gothic One・Klee One・Noto Serif JP）も PC へのインストールが必要です（Google Fonts から無料で入手可）。無いときは全体の書体で代わりに入れ、最後のメッセージで知らせます</li>
+<li>網点の柄（B 値札・POP の背景、F ZINE の新刊の箱やスペース）は小さな円を数千個作るため、実行に時間がかかります（1か所で8000個を超えると柄を省いて地の色だけ）</li>
+<li>ブラウザとの違い：字幅が少し変わる（はみ出しは微調整）／重なり順は同じレイヤーの中だけ／回転した文字・図形（スタンプ・たすき・テープなど）は位置が少しずれることがある／透過素材は引き伸ばして配置／影はぼかし効果付きの半透明の四角形／背景のグラデーションは線形／動画の動きは入らない／「濃さ」は不透明度</li>
+<li>仕上げ：画像はリンク配置なので、入稿前に「ファイル ＞ パッケージ」でまとめるか画像を埋め込む。印刷所の指定があれば文字をアウトライン化。塗り足し・トンボは付かないので、必要なら印刷所のテンプレートに合わせる</li>
+<li>実機の Illustrator では未検証です（模擬実行のみ）。初回はエラーが出ないか確認してください</li>
 </ul>
 
 <h3 id="h-save">保存と読込</h3>
@@ -746,8 +754,8 @@ function font(list){
   for(var i=0;i<list.length;i++){if(!list[i])continue;try{return app.textFonts.getByName(list[i]);}catch(e){}}
   return null;
 }
-var FB=font(D.fb),FR=font(D.fr),FF={};
-for(var fk in D.ff){FF[fk]=[font(D.ff[fk][1])||FR,font(D.ff[fk][0])||FB];} // 文字ごとの書体（明朝・極太・手書き）。無ければ全体の書体
+var FB=font(D.fb),FR=font(D.fr),FF={},FFmiss={};
+for(var fk in D.ff){FF[fk]=[font(D.ff[fk][1])||FR,font(D.ff[fk][0])||FB];if(!font(D.ffp[fk])){FFmiss[fk]=1;}} // FFmiss：見本の書体そのものが無い（代わりの書体で入れた） // 文字ごとの書体（明朝・極太・手書き）。無ければ全体の書体
 // 図形の中の柄（網点・方眼・斜線）。点が多すぎるときは省く（地の色だけ）
 function pat(ly,o){var P=o.pat,s=Math.max(.3,P.s||2),z=Math.max(.05,P.z||.2),g=ly.groupItems.add(),c=col(P.c),x0=o.x,y0=o.y,x1=o.x+o.w,y1=o.y+o.h,i,x,y,q;
   try{g.name='柄';}catch(e){}
@@ -772,8 +780,11 @@ for(var n=0;n<D.ops.length;n++){
     if(o.a<1){p.opacity=o.a*100;}
     if(o.blur>0){try{p.applyEffect('<LiveEffect name="Adobe PSL Gaussian Blur"><Dict data="R blur '+(o.blur*MM)+' "/></LiveEffect>');}catch(e){}} // 表紙の影のぼかし（使えない版ではぼかし無しの半透明の影のまま）
     if(o.g){try{p.name=o.g;}catch(e){}}
-    if(o.pat){var pg=pat(ly,o);if(pg){var pgr=ly.groupItems.add();try{pgr.name=o.g||'柄';}catch(e){}p.move(pgr,ElementPlacement.PLACEATEND);pg.move(pgr,ElementPlacement.PLACEATBEGINNING);
-        if(o.t=='rect'&&!o.r&&!o.rot){var pc=pgr.pathItems.rectangle(Y(o.y),X(o.x),o.w*MM,o.h*MM);pc.filled=false;pc.stroked=false;pc.move(pgr,ElementPlacement.PLACEATBEGINNING);pc.clipping=true;pgr.clipped=true;}
+    // 柄：塗り（下）→ 図形と同じ形で切り抜いた柄 → 枠線（上）の順にまとめる（角丸・多角形・円も形どおりに切り抜く）
+    if(o.pat){var pg=pat(ly,o);if(pg){var pgr=ly.groupItems.add();try{pgr.name=o.g||'柄';}catch(e){}p.move(pgr,ElementPlacement.PLACEATEND);
+        var cg=pgr.groupItems.add();pg.move(cg,ElementPlacement.PLACEATBEGINNING);
+        try{var cp=p.duplicate(cg,ElementPlacement.PLACEATBEGINNING);cp.filled=false;cp.stroked=false;cp.clipping=true;cg.clipped=true;}catch(e){}
+        if(o.stroke){try{var sp=p.duplicate(pgr,ElementPlacement.PLACEATBEGINNING);sp.filled=false;p.stroked=false;}catch(e){}}
         rot(pgr,o);p=null;}}
     if(p){rot(p,o);}
     if(o.gr){var gq=null;try{ // 背景のグラデーション：静止画と同じ向きの線形グラデーションを重ねる（「ゆらめく」も線形で近似）。うまく作れない版では背景色のまま
@@ -834,6 +845,8 @@ for(var n=0;n<D.ops.length;n++){
 }
 var msg='お品書きを作成しました。';
 if(!FB||!FR){msg+='\n\n指定フォントが見つからなかったため既定フォントを使っています。';}
+{var used={},fm=[],FN={serif:'明朝（Noto Serif JP・源ノ明朝など）',dela:'Dela Gothic One',hand:'Klee One'};for(var ui=0;ui<D.ops.length;ui++){if(D.ops[ui].ff){used[D.ops[ui].ff]=1;}}
+  for(var uk in used){if(FFmiss[uk]){fm.push(FN[uk]||uk);}}if(fm.length){msg+='\n\nデザインの雰囲気の書体が見つからなかったため、全体の書体で代わりに入れています：\n'+fm.join('\n');}}
 if(miss.length){msg+='\n\n未配置の画像（枠のみ）:\n'+miss.join('\n');}
 alert(msg);
 })();
@@ -2261,7 +2274,8 @@ function genJSX(){const d=S.design,F=FONTS[d.font],rd=n=>Math.round(n*1000)/1000
   for(let p=1;p<=n;p++){const B=build(S,mkMeasure(d),p);W=B.W;H=B.H;
     drawOrder(B.ops).forEach(o=>{const c={P:p-1};for(const k in o){if(k==='id'||k==='k'||k==='z')continue;c[k]=typeof o[k]==='number'?rd(o[k]):o[k];}ops.push(c);});}
   const ff={};for(const k in FAMS){const A=FAMS[k],G=A.fb?FONTS[A.fb]:null;ff[k]=[A.jb.concat(G?G.fb:[]),A.jr.concat(G?G.fr:[])];} // 文字ごとの書体の候補（無ければ代わりの系統）
-  const D={W,H,n,cmyk:!!d.cmyk,hasImg:ops.some(o=>o.t==='img'),fb:[d.psBold.trim()].concat(F.fb),fr:[d.psReg.trim()].concat(F.fr),ff,ops};
+  const ffp={};for(const k in FAMS)ffp[k]=FAMS[k].jb.concat(FAMS[k].jr); // 見本の書体そのもの（無いときに知らせる）
+  const D={W,H,n,cmyk:!!d.cmyk,hasImg:ops.some(o=>o.t==='img'),fb:[d.psBold.trim()].concat(F.fb),fr:[d.psReg.trim()].concat(F.fr),ff,ffp,ops};
   return $('#jsxT').textContent.replace('/*DATA*/',()=>JSON.stringify(D)).replace(/[\u0080-￿]/g,c=>'\\u'+('000'+c.charCodeAt(0).toString(16)).slice(-4));}
 $('#bJsx').addEventListener('click',()=>download(baseName()+'.jsx',genJSX(),'application/javascript'));
 
@@ -2453,6 +2467,7 @@ $('#bHelpX').addEventListener('click',()=>help.close());
 help.addEventListener('click',e=>{if(e.target===help)help.close();
   const a=e.target.closest('.hn a');if(a){e.preventDefault();$(a.getAttribute('href'),help).scrollIntoView({block:'start'});}});
 document.addEventListener('keydown',e=>{if(e.key==='F1'){e.preventDefault();if(!help.open)help.showModal();}});
+$('#aiHelp').addEventListener('click',e=>{e.preventDefault();help.showModal();const t=$('#h-ai',help);if(t)t.scrollIntoView({block:'start'});}); // 書き出しタブから、ヘルプの Illustrator の注意へ
 // ヘルプの目次：いま読んでいる節のリンクを目立たせ、目次が横スクロールのとき（スマホ）は見える位置に寄せる
 {const hb=$('.hb',help),hn=$('.hn',help),links=[...hn.querySelectorAll('a')],secs=links.map(a=>$(a.getAttribute('href'),help));let cur=-1;
   const mark=()=>{const top=hb.getBoundingClientRect().top+hn.offsetHeight+24;let i=0;secs.forEach((h,k)=>{if(h&&h.getBoundingClientRect().top<=top)i=k;});
