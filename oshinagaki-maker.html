@@ -278,7 +278,7 @@ body.view #cv{touch-action:auto}
   <div class="tab" id="t3">
     <h2>デザインの雰囲気</h2>
     <label>雰囲気<select data-k="design.look" id="selLook"></select></label>
-    <p class="note">選ぶと、ヘッダー・見出し・背景・フッターの描き方と、配色・箱のデザイン・書体をまとめて切り替えます（あとから個別に変えられます。「今までどおり」に戻すと、選ぶ前の配色・箱・書体に戻ります）。<br>A 紙もの・印刷物／B 値札・POP／C レトロ・和風（縦書きの見出し）／D 手書き・ノート／E 新聞・雑誌／F ZINE・コピー本</p>
+    <p class="note">選ぶと、ヘッダー・見出し・背景・フッターの描き方と、配色・箱のデザイン・書体をまとめて切り替えます（あとから個別に変えられます。「今までどおり」に戻すと、選ぶ前の配色・箱・書体に戻ります）。<br>A 紙もの・印刷物／B 値札・POP／C レトロ・和風（縦書きの見出し）／D 手書き・ノート／E 新聞・雑誌</p>
     <div class="chk"><label><input type="checkbox" data-k="design.webFont">見本の書体をネットから読み込む（Google Fonts）</label></div>
     <p class="note" id="fontNote" hidden></p>
     <h2>用紙</h2>
@@ -467,7 +467,7 @@ body.view #cv{touch-action:auto}
       <li>「背景 / 装飾 / 画像 / テキスト / 最前面」のレイヤーに分かれた新規ドキュメントができます。文字はすべて生きたテキストなので、そのまま調整して PDF 入稿や Photoshop での加工に回せます</li>
     </ol>
     <p class="note">フォント名を空欄にすると、系統に合わせて源ノ角・小塚・游・ヒラギノなどを順に探し、見つからなければ Illustrator の既定フォントになります。字幅が変わるので、はみ出しは Illustrator 側で微調整してください。</p>
-    <p class="note"><b>書き出す前に</b>：① 画像（表紙・おまけ・箱の画像・透過素材・背景）は<b>元のファイル名のまま1つのフォルダ</b>に ② 書体は <b>Illustrator 側にも</b>必要（デザインの雰囲気の書体を含む） ③ 網点の多いデザイン（値札・POP、ZINE）は実行に時間がかかります ④ 入稿前に「パッケージ」か画像の埋め込みを。<a href="#" id="aiHelp">詳しい注意（ヘルプ）</a></p>
+    <p class="note"><b>書き出す前に</b>：① 画像（表紙・おまけ・箱の画像・透過素材・背景）は<b>元のファイル名のまま1つのフォルダ</b>に ② 書体は <b>Illustrator 側にも</b>必要（デザインの雰囲気の書体を含む） ③ 網点の多いデザイン（値札・POP）は実行に時間がかかります ④ 入稿前に「パッケージ」か画像の埋め込みを。<a href="#" id="aiHelp">詳しい注意（ヘルプ）</a></p>
   </div>
 </aside>
 <div id="props" hidden role="group" aria-labelledby="pT">
@@ -660,8 +660,8 @@ body.view #cv{touch-action:auto}
 <tr><th>表紙画像の大きさを変えても文字の大きさを変えない</th><td>オフ（初期値）：表紙画像の大きさ（％）を変えると、残りの場所に収まるよう文字の大きさも自動で変わります。オン：文字は表紙が100％のときの大きさのまま、画像だけが大きく・小さくなります（文字の位置は画像に合わせて動きます）。入りきらない文字は省略されたり価格と重なったりするので、そのときは箱を広げてください</td></tr>
 <tr><th>色を上書きする</th><td>テーマの帯色とアクセント色を好きな色に変更</td></tr>
 <tr><th>箱の色を上書きする</th><td>すべての箱の色と、枠線・区切り線の色を変更（新刊の枠線はアクセント色）。箱を1つだけ変えるときは、プロパティパネルで箱を選んで「箱」の色を指定</td></tr>
-<tr><th>デザインの雰囲気</th><td>A 紙もの・印刷物／B 値札・POP／C レトロ・和風／D 手書き・ノート／E 新聞・雑誌／F ZINE・コピー本から選ぶと、ヘッダー・見出し・背景・フッターの描き方と、配色・箱のデザイン・書体をまとめて切り替えます（あとから個別に変更可。「今までどおり」に戻すと選ぶ前に戻ります）。B・D・F の書体が PC に無いときは代わりの書体で表示します。<b>見本の書体をネットから読み込む</b>をオンにすると Google Fonts から読み込みます（オフのときは外部に接続しません）</td></tr>
-<tr><th>箱のデザイン</th><td>標準・角なし・影付き・二重線・見出し帯・左ライン・角飾り・点線・紙もの・値札・レトロ・ノート・新聞・ZINE・透過素材から選択。「種別ごとに変える」でその種別の箱だけ変えられます。<b>1つの箱だけ</b>変えるときは、プロパティパネルの「デザイン」か頒布物タブの「この箱のデザイン」で選びます（箱ごと → 種別ごと → 全体の順に優先）。1つの箱だけ別の素材や背景画像にしたいときは、頒布物タブの「箱の画像」で選びます。<b>透過素材・箱の画像の箱に影を付ける</b>をオンにすると、透過素材や箱の画像を使っている箱に、箱の形のドロップシャドウを付けます（色・濃さ・右下へのずれ・ぼかしを指定。影は箱の外側にだけ出るので、素材の透けている所から影が見えることはありません。Illustrator ではぼかしの効果を付けた半透明の四角形として箱の下に入ります。「素材の下に箱の色を塗る」をオフにしていると、透けた所から影が見えるので、必要なら手で直してください）。透過素材は四隅の形を保ったまま伸ばして箱に合わせます（Illustrator では引き伸ばして配置。素材ファイルも表紙画像と同じフォルダへ）</td></tr>
+<tr><th>デザインの雰囲気</th><td>A 紙もの・印刷物／B 値札・POP／C レトロ・和風／D 手書き・ノート／E 新聞・雑誌から選ぶと、ヘッダー・見出し・背景・フッターの描き方と、配色・箱のデザイン・書体をまとめて切り替えます（あとから個別に変更可。「今までどおり」に戻すと選ぶ前に戻ります）。B・D の書体が PC に無いときは代わりの書体で表示します。<b>見本の書体をネットから読み込む</b>をオンにすると Google Fonts から読み込みます（オフのときは外部に接続しません）</td></tr>
+<tr><th>箱のデザイン</th><td>標準・角なし・影付き・二重線・見出し帯・左ライン・角飾り・点線・紙もの・値札・レトロ・ノート・新聞・透過素材から選択。「種別ごとに変える」でその種別の箱だけ変えられます。<b>1つの箱だけ</b>変えるときは、プロパティパネルの「デザイン」か頒布物タブの「この箱のデザイン」で選びます（箱ごと → 種別ごと → 全体の順に優先）。1つの箱だけ別の素材や背景画像にしたいときは、頒布物タブの「箱の画像」で選びます。<b>透過素材・箱の画像の箱に影を付ける</b>をオンにすると、透過素材や箱の画像を使っている箱に、箱の形のドロップシャドウを付けます（色・濃さ・右下へのずれ・ぼかしを指定。影は箱の外側にだけ出るので、素材の透けている所から影が見えることはありません。Illustrator ではぼかしの効果を付けた半透明の四角形として箱の下に入ります。「素材の下に箱の色を塗る」をオフにしていると、透けた所から影が見えるので、必要なら手で直してください）。透過素材は四隅の形を保ったまま伸ばして箱に合わせます（Illustrator では引き伸ばして配置。素材ファイルも表紙画像と同じフォルダへ）</td></tr>
 <tr><th>PC内のフォント名</th><td>インストール済みフォントの名前を入れるとプレビューと PNG に使われます</td></tr>
 </table>
 
@@ -685,7 +685,7 @@ body.view #cv{touch-action:auto}
 <ul>
 <li><b>画像は元のファイル名のまま、1つのフォルダにまとめる</b>：表紙画像・おまけの表紙・箱の画像・透過素材・背景画像は、登録したときのファイル名で探してリンク配置します。見つからない画像は灰色の枠になり、最後に一覧が出ます。フォルダを選ぶ画面でキャンセルしても枠だけになります</li>
 <li><b>書体は Illustrator 側にも必要</b>：無いと別の書体になります。確実にするには書き出しタブで PostScript 名を指定します。デザインの雰囲気の書体（Dela Gothic One・Klee One・Noto Serif JP）も PC へのインストールが必要です（Google Fonts から無料で入手可）。無いときは全体の書体で代わりに入れ、最後のメッセージで知らせます</li>
-<li>網点の柄（B 値札・POP の背景、F ZINE の新刊の箱やスペース）は小さな円を数千個作るため、実行に時間がかかります（1か所で8000個を超えると柄を省いて地の色だけ）</li>
+<li>網点の柄（B 値札・POP の背景）は小さな円を数千個作るため、実行に時間がかかります（1か所で8000個を超えると柄を省いて地の色だけ）</li>
 <li>ブラウザとの違い：字幅が少し変わる（はみ出しは微調整）／重なり順は同じレイヤーの中だけ／回転した文字・図形（スタンプ・たすき・テープなど）は位置が少しずれることがある／透過素材は引き伸ばして配置／影はぼかし効果付きの半透明の四角形／背景のグラデーションは線形／動画の動きは入らない／「濃さ」は不透明度</li>
 <li>仕上げ：画像はリンク配置なので、入稿前に「ファイル ＞ パッケージ」でまとめるか画像を埋め込む。印刷所の指定があれば文字をアウトライン化。塗り足し・トンボは付かないので、必要なら印刷所のテンプレートに合わせる</li>
 <li>実機の Illustrator では未検証です（模擬実行のみ）。初回はエラーが出ないか確認してください</li>
@@ -893,15 +893,14 @@ const THEMES={
   tag:{n:'値札（からし＋赤）',bg:'#f3e3b0',band:'#1b1a17',bandInk:'#f3e3b0',ink:'#1b1a17',sub:'#6b6250',accent:'#d7301f',card:'#fffaf0',line:'#1b1a17'},
   retro:{n:'レトロ（藍＋朱）',bg:'#efe6d2',band:'#2b3a67',bandInk:'#efe6d2',ink:'#2b2a3a',sub:'#5d5a66',accent:'#b23a2a',card:'#f7f1e3',line:'#2b2a3a'},
   note:{n:'ノート（方眼＋赤ペン）',bg:'#fbfaf5',band:'#2c3a4a',bandInk:'#fbfaf5',ink:'#2c3a4a',sub:'#6d7a88',accent:'#d1493a',card:'#ffffff',line:'#9fb6cc'},
-  news:{n:'新聞（墨＋朱）',bg:'#f2efe8',band:'#141414',bandInk:'#f2efe8',ink:'#141414',sub:'#555555',accent:'#b8221a',card:'#f2efe8',line:'#141414'},
-  zine:{n:'ZINE（墨＋蛍光ピンク）',bg:'#f4f1ea',band:'#111111',bandInk:'#f4f1ea',ink:'#111111',sub:'#333333',accent:'#ff3d8b',card:'#f4f1ea',line:'#111111'}
+  news:{n:'新聞（墨＋朱）',bg:'#f2efe8',band:'#141414',bandInk:'#f2efe8',ink:'#141414',sub:'#555555',accent:'#b8221a',card:'#f2efe8',line:'#141414'}
 };
 // デザインの雰囲気：ヘッダー・見出し・背景・フッターの描き方と、選んだときにまとめて切り替える配色（theme）・箱のデザイン（bs）・書体（font）
-const LOOKS=[['','今までどおり'],['print','A 紙もの・印刷物'],['pop','B 値札・POP'],['retro','C レトロ・和風'],['note','D 手書き・ノート'],['news','E 新聞・雑誌'],['zine','F ZINE・コピー本']];
+const LOOKS=[['','今までどおり'],['print','A 紙もの・印刷物'],['pop','B 値札・POP'],['retro','C レトロ・和風'],['note','D 手書き・ノート'],['news','E 新聞・雑誌']];
 const LOOKID=new Set(LOOKS.map(l=>l[0]).filter(Boolean));
 const LOOKSET={print:{theme:'print',bs:'print',font:'gothic'},pop:{theme:'tag',bs:'pop',font:'gothic'},retro:{theme:'retro',bs:'retro',font:'mincho'},
-  note:{theme:'note',bs:'note',font:'maru'},news:{theme:'news',bs:'news',font:'mincho'},zine:{theme:'zine',bs:'zine',font:'gothic'}};
-const LOOKFF={note:'hand',pop:'dela',zine:'dela'}; // 雰囲気ごとに使う、PC に無いことが多い書体（「見本の書体をネットから読み込む」の対象）
+  note:{theme:'note',bs:'note',font:'maru'},news:{theme:'news',bs:'news',font:'mincho'}};
+const LOOKFF={note:'hand',pop:'dela'}; // 雰囲気ごとに使う、PC に無いことが多い書体（「見本の書体をネットから読み込む」の対象）
 const FONTS={
   gothic:{n:'ゴシック',css:'"Noto Sans JP","Noto Sans CJK JP","Yu Gothic","YuGothic","Hiragino Sans","Meiryo",sans-serif',
     fb:['SourceHanSansJP-Bold','SourceHanSans-Bold','NotoSansJP-Bold','NotoSansCJKjp-Bold','KozGoPr6N-Bold','YuGothic-Bold','HiraginoSans-W6','Meiryo-Bold'],
@@ -930,14 +929,14 @@ const famOf=(ff,b,base)=>{const F2=FAMS[ff];if(!F2)return[b?700:400,base];
 const LS='oshinagaki-maker-v1';
 // 箱のデザイン（すべてプログラムで描く図形。外部の素材は使わない）。frame は利用者が読み込む透過素材
 const BOX_STYLES=[['std','標準（角丸）'],['sq','角なし'],['shadow','影付き（ポップ）'],['double','二重線'],['band','見出し帯'],['left','左ライン'],['corner','角飾り（和風）'],['dash','点線（チケット風）'],
-  ['print','紙もの（四角・墨線）'],['pop','値札（切り欠き）'],['retro','レトロ（角飾り・判子）'],['note','ノート（マスキングテープ）'],['news','新聞（罫線だけ）'],['zine','ZINE（太枠・網点）'],['frame','透過素材']];
+  ['print','紙もの（四角・墨線）'],['pop','値札（切り欠き）'],['retro','レトロ（角飾り・判子）'],['note','ノート（マスキングテープ）'],['news','新聞（罫線だけ）'],['frame','透過素材']];
 const BSID=new Set(BOX_STYLES.map(b=>b[0]));
 const bsOpts=v=>`<option value="">種別・全体と同じ</option>`+BOX_STYLES.map(b=>`<option value="${b[0]}" ${v===b[0]?'selected':''}>${b[1]}</option>`).join(''); // 箱ごとのデザインの選択肢
-// 6種類の箱の中身の描き方。bd＝バッジ（outline 枠だけ／tag 傾いた札／dia ◆＋文字／text 文字だけ／kicker 小見出し風／uline 下線）、
+// 5種類の箱の中身の描き方。bd＝バッジ（outline 枠だけ／tag 傾いた札／dia ◆＋文字／text 文字だけ／kicker 小見出し風）、
 // tf・sf・pf＝タイトル・仕様と説明・価格の書体、pc＝価格の色（ink＝墨。無ければアクセント色）、so＝完売の描き方、lead＝価格までリーダー罫
 const BOXLOOK={print:{bd:'outline',tf:'serif',pf:'serif',pc:'ink',so:'stamp'},pop:{bd:'tag',pf:'dela',so:'band'},
   retro:{bd:'dia',tf:'serif',sf:'serif',pf:'serif',pc:'ink',so:'seal'},note:{bd:'text',tf:'hand',sf:'hand',pf:'hand',so:'circle'},
-  news:{bd:'kicker',tf:'serif',sf:'serif',pf:'serif',pc:'ink',so:'strike',lead:1},zine:{bd:'uline',pf:'dela',pc:'ink',so:'band2'}};
+  news:{bd:'kicker',tf:'serif',sf:'serif',pf:'serif',pc:'ink',so:'strike',lead:1}};
 // 箱ごとの指定 → 種別の指定 → 全体の指定。透過素材が未設定なら標準で描く
 const boxStyleOf=(d,K,it)=>{const v=(it&&BSID.has(it.bs)?it.bs:'')||(K&&BSID.has(K.bs)?K.bs:'')||d.bs||'std';return v==='frame'&&!(d.bframe&&d.bframe.img)?'std':v;};
 let uidN=Date.now();const uid=()=>'i'+(uidN++).toString(36);
@@ -978,6 +977,7 @@ function norm(j){const b=blank();
   if(!s.design.free||typeof s.design.free!=='object')s.design.free={};
   if(!['eq','fit','many'].includes(s.design.fit))s.design.fit='eq';
   if(!LOOKID.has(s.design.look))s.design.look='';s.design.webFont=!!s.design.webFont;
+  {const P2=s.design.lookPrev;if(P2&&typeof P2==='object'){if(!THEMES[P2.theme])P2.theme='wa';if(!BSID.has(P2.bs))P2.bs='std';if(!FONTS[P2.font])P2.font='gothic';}else delete s.design.lookPrev;}
   s.items.forEach(i=>{i.bs=BSID.has(i.bs)?i.bs:'';}); // 箱ごとのデザイン（空＝種別・全体と同じ）
   // レイヤー：重なり順（lo.g＝まとまりの順、lo.i＝まとまりの中の順。どちらも前面→背面）、非表示、ロック
   {const lo=s.design.lo&&typeof s.design.lo==='object'?s.design.lo:{};s.design.lo={g:Array.isArray(lo.g)?lo.g:[],i:lo.i&&typeof lo.i==='object'?lo.i:{}};
@@ -1138,7 +1138,7 @@ function build(S,M,page){
     lines.forEach(l=>{X(l[0],m,fy+fs*.95,fit(l[0],flw,fs,l[1]),T.bandInk,{b:l[1],cat:'foot'});fy+=lh;});}
   }else lookPage();
   // デザインの雰囲気（LK）ごとの背景の柄・ヘッダー・フッター。どれも帯は敷かず、紙の上に直接組む
-  function lookPage(){const ink=T.ink,ev=[I.event,I.date].filter(Boolean).join('　'),ff=LK==='note'?'hand':LK==='retro'||LK==='news'?'serif':null,cf=LK==='pop'||LK==='zine'?'dela':LK==='note'?'hand':'serif';
+  function lookPage(){const ink=T.ink,ev=[I.event,I.date].filter(Boolean).join('　'),ff=LK==='note'?'hand':LK==='retro'||LK==='news'?'serif':null,cf=LK==='pop'?'dela':LK==='note'?'hand':'serif';
     if(LK==='note')R(0,0,W,H,null,{L:0,pat:{k:'grid',c:'#c9d9e8',s:5*u,z:.18*u},g:'背景の方眼'});
     if(LK==='pop')R(0,0,W,H,null,{L:0,pat:{k:'dot',c:'#d9c27e',s:3.4*u,z:.28*u,a:.7},g:'背景の網点'});
     if(LK==='retro')R(0,0,W,H,null,{L:0,pat:{k:'grid',c:'#ffffff',s:2.2*u,z:.15*u,a:.25},g:'背景の地紋'});
@@ -1154,9 +1154,6 @@ function build(S,M,page){
         X('配　置',bx+bw/2+1*u,hH*.4,3.2*u,T.sub,{al:'c',ff:'serif',cat:'space'});const z=fit(I.space,bw-3*u,hH*.24,1,'serif');X(I.space,bx+bw/2+1*u,hH*.72,z,ink,{al:'c',ff:'serif',cat:'space'});lw-=bw+6*u;}
       else if(LK==='note'){const bw=Math.min(W*.24,46*u),bh=hH*.56,bx=W-m-bw,by=hH*.24;HB(bx,by,bw,bh,'#ffffff',{rot:3,g:'スペースの紙'});HB(bx+bw/2-7*u,by-2*u,14*u,4*u,'#e88c78',{a:.55,rot:-4,g:'スペースのテープ'});
         X('スペース',bx+bw/2,by+bh*.32,3.2*u,T.sub,{al:'c',rot:3,ff:'hand',cat:'space'});const z=fit(I.space,bw-5*u,bh*.42,1,'hand');X(I.space,bx+bw/2,by+bh*.78,z,ink,{al:'c',rot:3,ff:'hand',cat:'space'});lw-=bw+4*u;}
-      else if(LK==='zine'){const r=Math.min(hH*.44,24*u),c0=W-m-r,c1=hH*.52;HB(c0-r,c1-r,2*r,2*r,T.accent,{r,pat:{k:'dot',c:'#000000',s:1.8*u,z:.3*u,a:.9},g:'スペース枠'});
-        const z=fit(I.space,r*1.5,r*.38,1,'dela'),tw2=M(I.space,z,1,'dela')+2*u;HB(c0-tw2/2,c1-z*.55,tw2,z*1.35,T.bg,{g:'スペース枠'});X(I.space,c0,c1+z*.5,z,ink,{al:'c',ff:'dela',cat:'space'});
-        const lz=2.8*u,lw2=M('スペース',lz,1)+2*u;HB(c0-lw2/2,c1-z*.55-lz*1.7,lw2,lz*1.4,ink,{g:'スペース枠'});X('スペース',c0,c1-z*.55-lz*.6,lz,T.bg,{al:'c',cat:'space'});lw-=r*2+4*u;}
       else if(LK==='news'){} // 新聞は題字の下の行に出す
     }
     // 罫・枠
@@ -1166,13 +1163,12 @@ function build(S,M,page){
       cx=W/2;cal='c';cy0=hH*.12;cy1=hH*.68;lw=W-2*m;
       const mz=3.6*u,my=hH*.7+(hH*.3-2*u)/2+mz*.36;if(ev)X(ev,m,my,fit(ev,(W-2*m)*.6,mz,0,'serif'),ink,{b:0,ff:'serif',cat:'event'});if(I.space)X(I.space,W-m,my,fit(I.space,(W-2*m)*.35,mz*1.15,1),ink,{al:'r',cat:'space'});}
     // イベント名・日付
-    if(ev&&LK!=='news'){const es=fit(ev,lw,(LK==='zine'?3.6:4.2)*u,1,ff);
+    if(ev&&LK!=='news'){const es=fit(ev,lw,4.2*u,1,ff);
       if(LK==='pop'){const tw2=M(ev,es,1)+3*u,yy=hH*.14;HB(m,yy,tw2,es*1.5,ink,{rot:-2,g:'イベント名の札'});X(ev,m+tw2/2,yy+es*1.08,es,T.bg,{al:'c',rot:-2,cat:'event'});}
-      else X(ev,LK==='retro'?m+2*u:m,mid(hH*.1,hH*.22,es),es,ink,{b:LK==='zine'?1:0,ff,cat:'event'});}
-    // サークル名（ZINE は版ずれ風にピンクを少しずらして重ねる。ノートは蛍光ペンの下線）
+      else X(ev,LK==='retro'?m+2*u:m,mid(hH*.1,hH*.22,es),es,ink,{b:0,ff,cat:'event'});}
+    // サークル名（ノートは蛍光ペンの下線）
     const ccx=LK==='retro'?m+2*u:cx,cs=fit(I.circle||' ',lw-(LK==='retro'?4*u:0),(ev||I.pen?(LK==='news'?15:13):17)*u*FS.circle,1,cf),cyy=I.pen&&LK!=='news'?cy1-hH*.18:cy1,base=mid(cy0,cyy-cy0,cs);
     if(LK==='note'&&I.circle){const tw2=M(I.circle,cs,1,'hand');HB(ccx-1*u,base-cs*.32,tw2+2*u,cs*.32,'#ffe27a',{g:'サークル名の下線'});}
-    if(LK==='zine'&&I.circle)X(I.circle,ccx+.9*u,base+.9*u,cs,T.accent,{al:cal,ff:'dela',a:.9,cat:'circle',g:'サークル名（版ずれ）'});
     X(I.circle,ccx,base,cs,ink,{al:cal,ff:cf,cat:'circle'});
     if(I.pen&&LK!=='news')X(I.pen,ccx,mid(cyy,hH*.16,3.8*u),3.8*u,T.sub,{b:0,ff,cat:'pen'});
     // フッター
@@ -1180,7 +1176,7 @@ function build(S,M,page){
       if(band)HB(m,y0+fH*.18,W-2*m,fH*.64,T.band,{g:'フッター帯'});
       else if(LK==='retro'||LK==='news'){HB(m,y0+1*u,W-2*m,.25*u,ink,{g:'フッターの罫'});HB(m,y0+1.8*u,W-2*m,.25*u,ink,{g:'フッターの罫'});}
       else if(LK==='note')HB(m,y0+1*u,W-2*m,0,null,{stroke:'#9fb6cc',sw:.4*u,dash:[1.2*u,.9*u],g:'フッターの罫'});
-      else HB(m,y0+1*u,W-2*m,LK==='zine'?1*u:.5*u,ink,{g:'フッターの罫'});
+      else HB(m,y0+1*u,W-2*m,.5*u,ink,{g:'フッターの罫'});
       if(I.sns){const s5=fit(I.sns,W*.4,4.6*u,1);X(I.sns,W-fx,mid(y0,fH,s5),s5,fc,{al:'r',cat:'sns'});flw-=M(I.sns,s5,1)+6*u;}
       const fs=3.6*u,lh=fs*1.42,lines=[];if(I.pay)lines.push(['お支払い：'+I.pay,1]);
       wrap(I.note,flw,fs,Math.max(0,Math.floor((fH-3*u)/lh)-lines.length),0,ff).forEach(l=>lines.push([l,0]));
@@ -1271,14 +1267,14 @@ function build(S,M,page){
         vb={k:s.k,key,hit:hits[hits.length-1],i:ops.length,x:q.x,y:q.y,y0:y,y1:y,ap:!ap?'':/^[\d,，]+$/.test(ap)?'ALL '+priceStr(ap,d):ap};BK=null;}
       if(s.hh&&s.sub){const key='sub:'+s.k+':'+s.sub,lab='委託：'+s.sub,ls=3.6*u*FS.sec,ph=4.2*u*FS.sec;BK=key; // 委託元ごとの小見出し
         const q=place(key,bx,y,bw,ph,0),tw=M(lab,ls,1);
-        X(lab,q.x+u,mid(q.y,ph,ls),ls,pc,{ff:LK==='note'?'hand':LK==='retro'||LK==='news'?'serif':LK==='pop'||LK==='zine'?'dela':null,cat:'sec',g:'小見出し：'+lab});
+        X(lab,q.x+u,mid(q.y,ph,ls),ls,pc,{ff:LK==='note'?'hand':LK==='retro'||LK==='news'?'serif':LK==='pop'?'dela':null,cat:'sec',g:'小見出し：'+lab});
         ln={i:ops.length,k:key,x:q.x+tw+3*u,y:q.y+ph/2-.15*u,w:bw-tw-3*u,e:q.x+bw,t:.3*u,g:'小見出し：'+lab};y+=s.hh;BK=null;}
       else if(s.hh){BK='sec:'+s.k;const lab=kName(K),ls=4.6*u*FS.sec,ph=6.4*u*FS.sec,pw=M(lab,ls,1)+7*u;
         const q=place('sec:'+s.k,bx,y,bw,ph,0);
         // 画像だけの種別のまとめ価格（数字なら「ALL ¥500」）は、見出しの線の右端に
         const ap=s.io?String(K.ap||'').trim():'',aps=ls*1.25,apStr=!ap?'':/^[\d,，]+$/.test(ap)?'ALL '+priceStr(ap,d):ap;
-        let lx=q.x+pw+2*u,lst='';const G2='見出し：'+lab; // lst：見出しの線の描き方（''＝細い線、no＝なし、hatch＝斜線の帯、full＝下に太い罫）
-        if(LK==='print'||LK==='zine'){const ff=LK==='zine'?'dela':null,z=LK==='zine'?ls*1.05:ls,pw2=M(lab,z,1,ff)+6*u;R(q.x,q.y,pw2,ph,pc,{g:G2});X(lab,q.x+pw2/2,mid(q.y,ph,z),z,on(pc),{al:'c',ff,cat:'sec',g:G2});lx=q.x+pw2+2*u;if(LK==='zine')lst='hatch';}
+        let lx=q.x+pw+2*u,lst='';const G2='見出し：'+lab; // lst：見出しの線の描き方（''＝細い線、no＝なし、full＝下に太い罫）
+        if(LK==='print'){const pw2=M(lab,ls,1)+6*u;R(q.x,q.y,pw2,ph,pc,{g:G2});X(lab,q.x+pw2/2,mid(q.y,ph,ls),ls,on(pc),{al:'c',cat:'sec',g:G2});lx=q.x+pw2+2*u;}
         else if(LK==='pop'){const dm=ph*.55,c0=q.x+dm*.6,c1=q.y+ph/2,z=ls*1.15;PG([[c0,c1-dm/2],[c0+dm/2,c1],[c0,c1+dm/2],[c0-dm/2,c1]],T.accent,{g:G2});X(lab,q.x+dm*1.3,mid(q.y,ph,z),z,pc===T.accent?T.accent:T.ink,{ff:'dela',cat:'sec',g:G2});lst='no';}
         else if(LK==='note'){const z=ls*1.15,tw2=M(lab,z,1,'hand');R(q.x,q.y+ph-1.1*u,tw2+3*u,1*u,'#5f8fc0',{r:.5*u,g:G2});X(lab,q.x+1.5*u,mid(q.y,ph,z)-.4*u,z,pc===T.accent?T.accent:T.ink,{ff:'hand',cat:'sec',g:G2});lst='no';}
         else if(LK==='news'){X(lab,q.x,mid(q.y,ph,ls)-.3*u,ls,pc===T.accent?T.accent:T.ink,{cat:'sec',g:G2});lx=q.x;lst='full';}
@@ -1304,7 +1300,6 @@ function build(S,M,page){
       if(its.some(it=>F[it.id])){const ids=new Set(its.map(it=>it.id));let r=-Infinity;hits.forEach(h=>{if(ids.has(h.key))r=Math.max(r,h.x+h.w);});if(r>-Infinity){ln.e=Math.min(W,r);ln.w=ln.e-ln.x;}}
       const n0=ops.length,a=ln.ap,aw=a?a.w:0;BK=ln.k;
       if(ln.st==='full')R(ln.x,ln.y,ln.w,ln.t,T.ink,{g:ln.g});
-      else if(ln.st==='hatch'){if(ln.w-aw>0)R(ln.x,ln.y-1.3*u,ln.w-aw,2.8*u,null,{pat:{k:'hatch',c:T.ink,s:1.3*u,z:.45*u},g:ln.g});}
       else if(ln.st!=='no'&&ln.w-aw>0)R(ln.x,ln.y,ln.w-aw,ln.t,T.line,{g:ln.g});
       if(a)X(a.s,Math.max(ln.e,ln.x+aw),a.y,a.size,T.accent,{al:'r',cat:'price',g:a.g});
       BK=null;ops.splice(ln.i,0,...ops.splice(n0));}});
@@ -1381,7 +1376,7 @@ function build(S,M,page){
     if(it.sold){R(A.x,A.y,A.w,A.h,'#000000',{r:1*u,a:.55,L:4,g:'完売：'+nm});const s3=Math.min(A.w/2.6,A.h/3,22*u);X('完売',A.x+A.w/2,mid(A.y,A.h,s3),s3,'#ffffff',{al:'c',L:4,g:'完売：'+nm});}
     BK=null;}
   // 箱を描く。戻り値 r：角の丸み、ins：中身を内側へ寄せる量 [左,上,右,下]。fr：その箱だけの画像 {id,name,fit}（無ければデザインタブの透過素材）
-  function boxDraw(st,x,y,w,h,bc,kc,isNew,G,fr,nw){ // isNew：強調する（新刊・委託）、nw：本当の新刊（ZINE の網点の地はこちらだけ）
+  function boxDraw(st,x,y,w,h,bc,kc,isNew,G,fr){ // isNew：強調する（新刊・委託）
     const lc=isNew?kc:T.line,lw=(isNew?.8:.35)*u,ins=[0,0,0,0];
     const box=(rad,stroke,sw,o)=>{ // 塗りと枠線。箱の濃さを下げているときは、枠線は薄くしない
       if(cardA<1||!stroke){R(x,y,w,h,bc,Object.assign({r:rad,a:cardA,g:G},o));if(stroke)R(x,y,w,h,null,{r:rad,stroke,sw,g:G});}
@@ -1396,7 +1391,7 @@ function build(S,M,page){
         R(sx>0?cx:cx-L,sy>0?cy:cy-t,L,t,kc,{r:0,g:G});R(sx>0?cx:cx-t,sy>0?cy:cy-L,t,L,kc,{r:0,g:G});});
       ins.fill(t);return{r:0,ins};}
     if(st==='dash'){const rad=2.5*u;box(rad,null,0);R(x,y,w,h,null,{r:rad,stroke:isNew?kc:T.sub,sw:(isNew?.6:.4)*u,dash:[1.6*u,1.1*u],g:G});return{r:rad,ins};}
-    // デザインの雰囲気と同じ6種類の箱（中のバッジ・価格・完売の描き方は card が BOXLOOK で変える）
+    // デザインの雰囲気と同じ5種類の箱（中のバッジ・価格・完売の描き方は card が BOXLOOK で変える）
     if(st==='print'){if(isNew)R(x+1.3*u,y+1.3*u,w,h,T.ink,{g:G});box(0,T.ink,.5*u);return{r:0,ins};} // 紙もの：四角・墨の線。新刊はベタの影
     if(st==='pop'){const n=Math.min(5*u,w*.14,h*.25),hr=.9*u; // 値札：右上を切り欠き、穴をあけ、下に太い線
       PG([[x,y],[x+w-n,y],[x+w,y+n],[x+w,y+h],[x,y+h]],bc,{a:cardA,g:G});R(x,y+h-1*u,w,1*u,T.ink,{g:G});
@@ -1407,7 +1402,6 @@ function build(S,M,page){
       const tc=['#78aad2','#f0c85a','#e88c78'][[...G].reduce((a,c)=>a+c.charCodeAt(0),0)%3],tw2=Math.min(14*u,w*.32);
       R(x+Math.min(4*u,w*.08),y-1.7*u,tw2,3.6*u,tc,{a:.55,rot:-5,g:G.replace(/^箱：/,'テープ：')});ins[1]=.8*u;return{r:0,ins};}
     if(st==='news'){if(isNew)R(x,y,w,.6*u,T.ink,{g:G});R(x,y+h-.15*u,w,.3*u,T.ink,{a:.4,g:G});return{r:0,ins};} // 新聞：箱は描かず、下に細い罫（新刊は上にも太い罫）
-    if(st==='zine'){if(nw)R(x,y,w,h,kc,{a:cardA,pat:{k:'dot',c:'#000000',s:1.6*u,z:.22*u,a:.18},stroke:T.ink,sw:.8*u,g:G});else box(0,T.ink,.8*u);return{r:0,ins};} // ZINE：太枠。新刊は蛍光色＋網点
     if(st==='frame'){const Fr=d.bframe,cm=Math.max(.5,+Fr.cm||5)*u,D=d.bsh;
       // 箱の影（デザインタブ「透過素材・箱の画像の箱に影を付ける」）：箱の形の影を右下へずらしてぼかし、箱の外側にだけ出す
       if(D&&D.on){const off=Math.max(0,Math.min(10,+D.d||0))*u;R(x+off,y+off,w,h,D.c||'#000000',{a:alp(D.a),blur:Math.max(0,Math.min(10,+D.b||0))*u,ko:[x,y,w,h],g:G.replace(/^箱：/,'箱の影：')});}
@@ -1425,7 +1419,7 @@ function build(S,M,page){
     // この箱だけの画像（frImg）があれば、全体・種別のデザインに関係なくその画像を使う（frFit：nine＝枠として9スライス、cover＝背景として敷く。frA：濃さ ％）
     const fr=it.frImg?{id:imgId(it,'fr'),name:it.frName||'',fit:it.frFit==='cover'?'cover':'nine',a:alp(it.frA)}:null;
     const st=fr?'frame':boxStyleOf(d,K,it),BL=BOXLOOK[st]||{};
-    const r=boxDraw(st,x,y,w,h,cons&&!it.bcol?mix(bc,kc,.1):bc,kc,isNew||cons,'箱：'+nm,fr,isNew),ins=r.ins;
+    const r=boxDraw(st,x,y,w,h,cons&&!it.bcol?mix(bc,kc,.1):bc,kc,isNew||cons,'箱：'+nm,fr),ins=r.ins;
     const p=Math.min(w,h)*.06+1.2*u;let tx=x+p+ins[0],ty=y+p+ins[1],tw=w-2*p-ins[0]-ins[2],th=h-2*p-ins[1]-ins[3],kw=0,kh=0; // kw/kh：表紙が100％のときの文字の場所（文字サイズ固定モード用）
     const ims=imgsOf(it),omx=omEx(it);
     if(ims.length>1||omx){
@@ -1454,15 +1448,15 @@ function build(S,M,page){
       if(bst==='pill'){const pw=M(lab,bs,1)+bh2*.9;R(cx,cy,pw,bh2,c,{r:bh2/2,g:G3});X(lab,cx+pw/2,mid(cy,bh2,bs),bs,on(c),{al:'c',cat:'badge',ia,g:G3});cx+=pw+u*k;return;}
       if(bst==='outline'||bst==='tag'||dk){const pw=M(lab,bs,1)+bh2*.7,fl=bst==='tag'||dk?T.ink:null,rot=bst==='tag'?-3:0;
         R(cx,cy,pw,bh2,fl,{stroke:fl?null:c,sw:.3*u*k,rot,g:G3});X(lab,cx+pw/2,mid(cy,bh2,bs),bs,dk?T.bg:fl?'#ffe066':c,{al:'c',rot,cat:'badge',keep:1,ia,g:G3});cx+=pw+(rot?1.6:1)*u*k;return;}
-      // 文字だけのバッジ（◆＋文字／★＋文字／小見出し風／下線）
-      const t=bst==='dia'?'◆ '+lab:bst==='text'&&dk===0?'★'+lab:lab,ff=bst==='dia'?'serif':bst==='text'?'hand':null,z=bs*1.08,col=bst==='uline'?T.ink:T.accent,tw2=M(t,z,1,ff);
-      X(t,cx,mid(cy,bh2,z),z,col,{ff,cat:'badge',keep:1,ia,g:G3});if(bst==='uline')R(cx,cy+bh2*.95,tw2,.45*u*k,T.ink,{g:G3});cx+=tw2+2*u*k;};
+      // 文字だけのバッジ（◆＋文字／★＋文字／小見出し風）
+      const t=bst==='dia'?'◆ '+lab:bst==='text'&&dk===0?'★'+lab:lab,ff=bst==='dia'?'serif':bst==='text'?'hand':null,z=bs*1.08,col=T.accent,tw2=M(t,z,1,ff);
+      X(t,cx,mid(cy,bh2,z),z,col,{ff,cat:'badge',keep:1,ia,g:G3});cx+=tw2+2*u*k;};
     if(it.sold&&BL.so==='strike')badge('完売',T.ink,1);
     if(!(st==='pop'&&isNew))badge(kName(K),kc,isNew?0:undefined); // 値札の新刊は、バッジの代わりに左上のたすき
     if(cons&&K.id!=='itaku')badge('委託',itakuC());
     if(String(it.ex||'').trim())badge(String(it.ex).trim(),T.accent); // 添え書き（例：+特典！）
     if(it.r18)badge('R18','#d6002a');
-    if(it.few&&!it.sold&&st!=='zine')badge('残りわずか','#f08a00'); // ZINE はステッカー
+    if(it.few&&!it.sold)badge('残りわずか','#f08a00');
     cy+=bh2+1.6*u*k;
     // 文字の大きさ＝基準 × 文字タブの種類ごとの％ × 箱の「字」（その箱の文字全体）× 箱の要素ごとの％（fsT/fsP/fsS/fsD）
     const ifs=pc(it.fs),tcol=it.tcol||T.ink;
@@ -1481,17 +1475,15 @@ function build(S,M,page){
       if(BL.lead&&tw-pw2-1.5*u>3*u)R(tx,pyb-s2*.28,tw-pw2-1.5*u,0,null,{stroke:T.ink,sw:.35*u,dash:[.3*u,.8*u],L:3,g:'リーダー罫：'+nm}); // 新聞：価格まで点線
       X(pstr,tx+tw,pyb,s2,strike?T.sub:BL.pc==='ink'?T.ink:T.accent,{al:'r',ff:pf,cat:'price',ia,g:'価格：'+nm});
       if(strike)R(tx+tw-pw2,pyb-s2*.34,pw2,.4*u,T.ink,{L:3,g:'完売：'+nm});}
-    // 値札の新刊：左上のたすき。ZINE の新刊・残りわずか：右上のステッカー
+    // 値札の新刊：左上のたすき
     if(st==='pop'&&isNew){const a=4.5*u,b=Math.min(14*u,w*.34,h*.5),lab=kName(K),z=fit(lab,(b-a)*1.3,(b-a)*.45,1,'dela');
       PG([[x+a,y],[x+b,y],[x,y+b],[x,y+a]],kc,{L:3,g:'たすき：'+nm});X(lab,x+(a+b)/4,y+(a+b)/4+z*.36,z,on(kc),{al:'c',rot:-45,ff:'dela',L:3,g:'たすき：'+nm});}
-    if(st==='zine'&&(isNew||(it.few&&!it.sold))){const lab=isNew?kName(K)+'!!':'残りわずか',z=Math.min(3.2*u*k,h*.12),pw=M(lab,z,1)+z*1.2,ph=z*1.7,sx=x+w-pw+1.5*u,sy=y-ph*.45;
-      R(sx,sy,pw,ph,isNew?'#fff200':T.accent,{stroke:T.ink,sw:.35*u,rot:8,L:3,g:'ステッカー：'+nm});X(lab,sx+pw/2,sy+ph/2+z*.36,z,T.ink,{al:'c',rot:8,L:3,g:'ステッカー：'+nm});}
     if(it.sold){const so=BL.so,G4='完売：'+nm,s3=Math.min(w/4.4,h/3,13*u);
       if(!so){R(x,y,w,h,'#000000',{r:r.r,a:.55,L:4,g:G4});const s4=Math.min(w/3.2,h/2.6,22*u);X('完売',x+w/2,mid(y,h,s4),s4,'#ffffff',{al:'c',L:4,g:G4});}
       else if(so==='stamp'){R(x,y,w,h,bc,{a:.45,L:4,g:G4});const c0=x+w*.62,c1=y+h*.45,tw2=M('完売',s3,1)+s3*.9; // 紙もの：朱の枠のスタンプ
         R(c0-tw2/2,c1-s3*.78,tw2,s3*1.56,null,{stroke:T.accent,sw:s3*.09,rot:-12,L:4,g:G4});X('完売',c0,c1+s3*.36,s3,T.accent,{al:'c',rot:-12,L:4,g:G4});}
-      else if(so==='band'||so==='band2'){R(x,y,w,h,so==='band'?'#8a8270':T.bg,{a:so==='band'?.28:.45,L:4,g:G4});const bh3=s3*1.55,rot=so==='band'?-4:-6; // 値札・ZINE：黒い帯
-        R(x-1*u,y+h/2-bh3/2,w+2*u,bh3,T.ink,{rot,L:4,g:G4});X('完売',x+w/2,y+h/2+s3*.36,s3,so==='band'?'#ffe066':T.accent,{al:'c',rot,ff:'dela',L:4,g:G4});}
+      else if(so==='band'){R(x,y,w,h,'#8a8270',{a:.28,L:4,g:G4});const bh3=s3*1.55,rot=-4; // 値札：黒い帯
+        R(x-1*u,y+h/2-bh3/2,w+2*u,bh3,T.ink,{rot,L:4,g:G4});X('完売',x+w/2,y+h/2+s3*.36,s3,'#ffe066',{al:'c',rot,ff:'dela',L:4,g:G4});}
       else if(so==='seal'){R(x,y,w,h,bc,{a:.45,L:4,g:G4});const z=Math.min(w*.3,h*.6,18*u),c0=x+w-z/2-2.5*u,c1=y+z/2+2*u,th2=8*Math.PI/180,fz=z*.36; // レトロ：四角い判子
         R(c0-z/2,c1-z/2,z,z,bc,{a:.75,stroke:T.accent,sw:z*.07,r:z*.06,rot:8,L:4,g:G4});
         [['完',-1],['売',1]].forEach(([c,sg])=>{const oy=sg*z*.21;X(c,c0-Math.sin(th2)*oy,c1+Math.cos(th2)*oy+fz*.35,fz,T.accent,{al:'c',rot:8,ff:'serif',L:4,g:G4});});}
