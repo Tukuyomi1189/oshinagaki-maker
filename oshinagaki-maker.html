@@ -1345,9 +1345,13 @@ function build(S,M,page){
     if(c){if(c.c&&!op.keep)op.color=c.c;op.a*=alp(c.a);}if(op.ia!=null)op.a*=op.ia;op.g=op.g||CATL[op.cat]||'文字';delete op.cat;delete op.keep;delete op.ia;put(op);};
   const fit=(s,mw,size,b,ff)=>{const w=M(s,size,b,ff);return w<=mw?size:Math.max(size*.4,size*mw/w);};
   const mid=(top,h,size)=>top+h/2+size*.36;
-  const wrap=(s,mw,size,max,b,ff)=>{if(max<1)return[];const out=[];
+  // 行頭に置けない文字（NOHEAD）は、1文字だけ行の右へ出してよい（hg：出してよい幅。句読点は右半分が空いているので半文字ぶんで数える）。それより続くとき（「………」「！！！」など）は、手前の文字から次の行へ送る。送っても1行に入りきらないほど長く続くなら、端まで詰めて改行する
+  const wrap=(s,mw,size,max,b,ff,hg=1e9)=>{if(max<1)return[];const out=[],over=l=>M(l,size,b,ff)>mw,hang=(l,ch)=>NOHEAD.includes(ch)&&!over(l)&&M(l+ch,size,b,ff)-mw-('、。，．'.includes(ch)?size*.5:0)<=hg;
     for(const para of String(s).split('\n')){let line='';
-      for(const ch of Array.from(para)){if(line&&M(line+ch,size,b,ff)>mw&&!NOHEAD.includes(ch)){out.push(line);line=ch;}else line+=ch;}
+      const A=Array.from(para);for(let i=0;i<A.length;i++){const ch=A[i];
+        if(!line||!over(line+ch)||hang(line,ch)){line+=ch;continue;}
+        let next=ch;if(NOHEAD.includes(ch)){const a=Array.from(line);let j=a.length-1;while(j>0&&NOHEAD.includes(a[j]))j--;let e=i;while(e+1<A.length&&NOHEAD.includes(A[e+1]))e++;if(j>0&&!over(a.slice(j).join('')+A.slice(i,e+1).join(''))){line=a.slice(0,j).join('');next=a.slice(j).join('')+ch;}}
+        out.push(line);line=next;}
       if(line)out.push(line);}
     if(out.length>max){out.length=max;let l=out[max-1];while(l&&M(l+'…',size,b,ff)>mw)l=l.slice(0,-1);out[max-1]=l+'…';}
     return out;};
@@ -1433,13 +1437,14 @@ function build(S,M,page){
     if(I.pen&&LK!=='news')X(I.pen,ccx,mid(cyy,hH*.16,3.8*u),3.8*u,T.sub,{b:0,ff,cat:'pen'});
     // フッター
     if(hasF){const y0=H-fH,band=LK==='pop',fc=band?T.bandInk:ink,fx=m+(band?3*u:0);let flw=W-2*m-(band?6*u:0);
-      if(band)HB(m,y0+fH*.18,W-2*m,fH*.64,T.band,{g:'フッター帯'});
+      const s5=I.sns?fit(I.sns,W*.4,4.6*u,1):0;if(s5)flw-=M(I.sns,s5,1)+6*u;
+      const fs=3.6*u,lh=fs*1.42,lines=[];if(I.pay)lines.push(['お支払い：'+I.pay,1]);
+      wrap(I.note,flw,fs,Math.max(0,Math.floor((fH-3*u)/lh)-lines.length),0,ff).forEach(l=>lines.push([l,0]));
+      if(band){const bh=Math.max(fH*.64,lines.length*lh+1.6*u);HB(m,y0+(fH-bh)/2,W-2*m,bh,T.band,{g:'フッター帯'});} // 3行のときは、文字が収まるように帯を広げる
       else if(LK==='retro'||LK==='news'){HB(m,y0+1*u,W-2*m,.25*u,ink,{g:'フッターの罫'});HB(m,y0+1.8*u,W-2*m,.25*u,ink,{g:'フッターの罫'});}
       else if(LK==='note')HB(m,y0+1*u,W-2*m,0,null,{stroke:'#9fb6cc',sw:.4*u,dash:[1.2*u,.9*u],g:'フッターの罫'});
       else HB(m,y0+1*u,W-2*m,.5*u,ink,{g:'フッターの罫'});
-      if(I.sns){const s5=fit(I.sns,W*.4,4.6*u,1);X(I.sns,W-fx,mid(y0,fH,s5),s5,fc,{al:'r',cat:'sns'});flw-=M(I.sns,s5,1)+6*u;}
-      const fs=3.6*u,lh=fs*1.42,lines=[];if(I.pay)lines.push(['お支払い：'+I.pay,1]);
-      wrap(I.note,flw,fs,Math.max(0,Math.floor((fH-3*u)/lh)-lines.length),0,ff).forEach(l=>lines.push([l,0]));
+      if(s5)X(I.sns,W-fx,mid(y0,fH,s5),s5,fc,{al:'r',cat:'sns'});
       let fy=y0+(fH-lines.length*lh)/2;lines.forEach(l=>{X(l[0],fx,fy+fs*.95,fit(l[0],flw,fs,l[1],ff),fc,{b:l[1],ff,cat:'foot'});fy+=lh;});}
   }
   // 本体
@@ -1664,7 +1669,7 @@ function build(S,M,page){
     R(x+pd,y+pd+lh*.1,pw,ph,T.accent,{r:ph/2,L:2,g});X(lab,x+pd+pw/2,mid(y+pd+lh*.1,ph,fs),fs,on(T.accent),{al:'c',cat:'badge',ia,g});
     const cy=y+pd+lh,ch=h-lh-2*pd,cw=w-2*pd;
     if(o.img){put({t:'img',x:x+pd,y:cy,w:cw,h:ch,id:imgId(it,'om'),name:o.name,L:2,g});return;}
-    let fz=Math.min(h*.12,cw/3),ls=wrap(o.t,cw,fz,4,1);while(ls.length*fz*1.25>ch&&fz>h*.05){fz*=.88;ls=wrap(o.t,cw,fz,4,1);}
+    let fz=Math.min(h*.12,cw/3),ls=wrap(o.t,cw,fz,4,1,null,1.6*pd);while(ls.length*fz*1.25>ch&&fz>h*.05){fz*=.88;ls=wrap(o.t,cw,fz,4,1,null,1.6*pd);}
     ls.forEach((l,i)=>X(l,x+w/2,cy+ch/2+(i-(ls.length-1)/2)*fz*1.25+fz*.35,fz,it.tcol||T.ink,{al:'c',cat:'title',keep:!!it.tcol,ia,g}));}
   // coverFit の結果を (x0,y0) から描く。g0＝レイヤー名の頭
   function drawCovers(it,ims,L,fan,x0,y0,gap,g0,nm){const dy=fan?DY:0,n=ims.length,xs=x0,K=L.k||L.a.length||1,ph=L.hh*(1+dy*(K-1))+gap; // ph＝段の間隔
@@ -1697,11 +1702,11 @@ function build(S,M,page){
       A={x:x+(w-L.bw)/2,y:y+(ah-L.bh)/2,w:L.bw,h:L.bh};drawCovers(it,ims,L,fan,A.x,A.y,gap,'表紙：'+nm,nm);}
     else{const bc=it.bcol||T.card,fz=Math.min(4*u*FS.title*pc(it.fs)*pc(it.fsT),w/6.5);
       R(x,y,w,ah,cons&&!it.bcol?mix(bc,K.c||T.sub,.1):bc,{r:1.5*u,stroke:cons?(K.c||T.sub):T.line,sw:(cons?.6:.3)*u,a:cardA,g:'箱：'+nm});
-      const ls=wrap(tt,w-3*u,fz,4,1);ls.forEach((l,i)=>X(l,x+w/2,y+ah/2+(i-(ls.length-1)/2)*fz*1.24+fz*.35,fz,it.tcol||T.ink,{al:'c',cat:'title',keep:!!it.tcol,ia,g:'タイトル：'+nm}));}
+      const ls=wrap(tt,w-3*u,fz,4,1,null,2*u);ls.forEach((l,i)=>X(l,x+w/2,y+ah/2+(i-(ls.length-1)/2)*fz*1.24+fz*.35,fz,it.tcol||T.ink,{al:'c',cat:'title',keep:!!it.tcol,ia,g:'タイトル：'+nm}));}
     // バッジ（R18・残りわずか・委託）は表紙の左上に重ねる
     let bx2=A.x+.8*u;const by2=A.y+.8*u,bh2=3.4*u,bs2=2.3*u,bd=(lab,c)=>{const pw=M(lab,bs2,1)+bh2*.9;R(bx2,by2,pw,bh2,c,{r:bh2/2,L:3,g:'バッジ：'+lab+'／'+nm});X(lab,bx2+pw/2,mid(by2,bh2,bs2),bs2,on(c),{al:'c',cat:'badge',ia,g:'バッジ：'+lab+'／'+nm});bx2+=pw+.6*u;};
     if(cons&&K.id!=='itaku')bd('委託',itakuC());if(String(it.ex||'').trim())bd(String(it.ex).trim(),T.accent);if(!n&&omOf(it))bd('＋おまけ',T.accent);if(it.r18)bd('R18','#d6002a');if(it.few&&!it.sold)bd('残りわずか','#f08a00');
-    if(tH){const ts=3.2*u*FS.title*pc(it.fs)*pc(it.fsT);wrap(tt,w,ts,2,1).forEach((l,i)=>X(l,x+w/2,y+ah+ts*1.15+i*ts*1.22,ts,it.tcol||T.ink,{al:'c',cat:'title',keep:!!it.tcol,ia,g:'タイトル：'+nm}));}
+    if(tH){const ts=3.2*u*FS.title*pc(it.fs)*pc(it.fsT);wrap(tt,w,ts,2,1,null,2*u).forEach((l,i)=>X(l,x+w/2,y+ah+ts*1.15+i*ts*1.22,ts,it.tcol||T.ink,{al:'c',cat:'title',keep:!!it.tcol,ia,g:'タイトル：'+nm}));}
     if(it.sold){R(A.x,A.y,A.w,A.h,'#000000',{r:1*u,a:.55,L:4,g:'完売：'+nm});const s3=Math.min(A.w/2.6,A.h/3,22*u);X('完売',A.x+A.w/2,mid(A.y,A.h,s3),s3,'#ffffff',{al:'c',L:4,g:'完売：'+nm});}
     BK=null;}
   // 箱を描く。戻り値 r：角の丸み、ins：中身を内側へ寄せる量 [左,上,右,下]。fr：その箱だけの画像 {id,name,fit}（無ければデザインタブの透過素材）
@@ -1793,15 +1798,18 @@ function build(S,M,page){
     const ifs=pc(it.fs),tcol=it.tcol||T.ink;
     const ps=9.5*u*k*FS.price*ifs*pc(it.fsP),pstr=priceStr(it.price,d),limit=ty+th-(pstr&&!wide?ps*1.05:0);
     const txw=wide&&pstr?tw-M(pstr,ps,1)-3*u:tw; // 横長カードは価格を右に並べる
-    const ts=6.2*u*k*FS.title*ifs*pc(it.fsT),ss=3.5*u*k*FS.spec*ifs*pc(it.fsS);
+    let ts=6.2*u*k*FS.title*ifs*pc(it.fsT);const ss=3.5*u*k*FS.spec*ifs*pc(it.fsS);
     // 改行した位置で折り返し、さらに長い行は自動で折り返す。ふつうは2行までで、2行に収まらず箱に余白があれば、
     // 価格の上（仕様の1行は残す）に入るだけ行を増やす（説明文より優先）
     const tmax=Math.max(2,Math.floor((limit-cy-.6*u*k-(it.spec?ss:0)+.1)/(ts*1.24)));
-    wrap(tt,txw,ts,tmax,1,BL.tf).forEach(l=>{X(l,tx,cy+ts*.88,ts,tcol,{ff:BL.tf,cat:'title',keep:!!it.tcol,ia,g:'タイトル：'+nm});cy+=ts*1.24;});
+    const hg=(wide&&pstr?2.4*u:p-.3*u); // 行の右へ出してよい幅：箱の余白（価格が右にあるときは、価格との間）に収まる分まで
+    // 余白に収めるために行が増えるときは、字を1割まで縮めて行の数を保つ（仕様や説明が押し出されないように）
+    let tl=wrap(tt,txw,ts,tmax,1,BL.tf,hg);const tn=wrap(tt,txw,ts,tmax,1,BL.tf).length;for(let z=ts*.98;tl.length>tn&&z>ts*.9;z*=.98){const q=wrap(tt,txw,z,tmax,1,BL.tf,hg);if(q.length<=tn){tl=q;ts=z;break;}}
+    tl.forEach(l=>{X(l,tx,cy+ts*.88,ts,tcol,{ff:BL.tf,cat:'title',keep:!!it.tcol,ia,g:'タイトル：'+nm});cy+=ts*1.24;});
     cy+=.6*u*k;
     if(it.spec&&cy+ss<=limit+.1){X(it.spec,tx,cy+ss*.9,fit(it.spec,txw,ss,0,BL.sf),it.tcol?tcol:T.sub,{b:0,ff:BL.sf,cat:'spec',keep:!!it.tcol,ia,g:'仕様：'+nm});cy+=ss*1.55;}
     if(d.showDesc&&it.desc){const ds=3.3*u*k*FS.desc*ifs*pc(it.fsD),lh=ds*1.45;
-      wrap(it.desc,txw,ds,Math.floor((limit-cy)/lh),0,BL.sf).forEach(l=>{X(l,tx,cy+ds*.92,ds,tcol,{b:0,ff:BL.sf,cat:'desc',keep:!!it.tcol,ia,g:'説明：'+nm});cy+=lh;});}
+      wrap(it.desc,txw,ds,Math.floor((limit-cy)/lh),0,BL.sf,hg).forEach(l=>{X(l,tx,cy+ds*.92,ds,tcol,{b:0,ff:BL.sf,cat:'desc',keep:!!it.tcol,ia,g:'説明：'+nm});cy+=lh;});}
     if(pstr){const pf=BL.pf,s2=fit(pstr,tw,ps,1,pf),pyb=ty+th-s2*.1,pw2=M(pstr,s2,1,pf),strike=it.sold&&BL.so==='strike';
       if(BL.lead&&tw-pw2-1.5*u>3*u)R(tx,pyb-s2*.28,tw-pw2-1.5*u,0,null,{stroke:T.ink,sw:.35*u,dash:[.3*u,.8*u],L:3,g:'リーダー罫：'+nm}); // 新聞：価格まで点線
       X(pstr,tx+tw,pyb,s2,strike?T.sub:BL.pc==='ink'?T.ink:T.accent,{al:'r',ff:pf,cat:'price',ia,g:'価格：'+nm});
