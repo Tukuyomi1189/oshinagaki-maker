@@ -50,12 +50,14 @@ textarea{resize:vertical}
 .chk label{display:flex;align-items:center;gap:5px;margin:0;color:var(--ink);font-size:13px}
 h2{font-size:12px;margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--ln);letter-spacing:.1em;color:var(--ac2)}
 h2:first-child{margin-top:0}
-/* 折りたたみのまとまり（デザイン・レイアウトタブ）。見出しを押して開閉、開閉は覚えておく */
-details.sec{border-bottom:1px solid var(--ln)}details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:10px 2px}
+/* 一括で閉じる・開く */
+#foldBar{display:flex;justify-content:flex-end;gap:6px;padding:5px 14px;border-bottom:1px solid var(--ln)}#foldBar button{padding:2px 10px;font-size:12px}#foldBar button:disabled{opacity:.4;cursor:default}
+/* 折りたたみのまとまり。開いているあいだは見出しが上に残るので、長い項目の途中でも閉じられる。見出しを押して開閉、開閉は覚えておく */
+details.sec{border-bottom:1px solid var(--ln)}details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 2px}details.sec[open]>summary,.it[open]>summary{position:sticky;top:-14px;z-index:3;background:var(--pn)}.it[open]>summary{background:#fff;border-radius:8px 8px 0 0}
 details.sec>summary::-webkit-details-marker{display:none}
 details.sec>summary h2{flex:1;margin:0;padding:0;border:0;font-size:13px}
-details.sec>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .15s}
-details.sec[open]>summary::after{transform:rotate(-135deg);margin-bottom:-2px}
+details.sec>summary::after,.igh .ft{content:"▾ 開く";flex:none;font-size:11px;line-height:1.5;color:var(--sub);background:#fff;border:1px solid var(--ln);border-radius:6px;padding:1px 8px}
+details.sec[open]>summary::after{content:"▴ 閉じる"}details.sec>summary:hover::after{border-color:var(--ac2);color:var(--ink)}.ig.fold .it{display:none}.ig.fold{margin-bottom:4px}
 details.sec>summary:hover h2{color:var(--ac)}details.sec>.sb{padding:2px 2px 14px}
 /* バーと数値の組（大きさ・長さの調整） */
 .sl{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:12px;color:var(--ink)}.sl span{flex:0 0 92px}.sl input[type=range]{flex:1;min-width:0;margin:0;accent-color:var(--ac)}.sl input[type=number]{width:64px;flex:none;margin:0;padding:3px 5px;text-align:right}
@@ -274,32 +276,38 @@ body.view #cv{touch-action:auto}
     <button role="tab" data-t="t6">レイヤー</button>
     <button role="tab" data-t="t4">書き出し</button>
   </nav>
+  <div id="foldBar" role="group" aria-label="このタブの項目の開閉"><button type="button" id="foldC">すべて閉じる</button><button type="button" id="foldO">すべて開く</button></div>
 
   <div class="tab on" id="t1">
-    <h2>作るもの</h2>
+    <details class="sec" data-sec="mode"><summary><h2>作るもの</h2></summary><div class="sb">
     <label>種類<select data-k="design.mode" id="selMode"><option value="menu">お品書き</option><option value="poster">ポスター（全面に画像を敷いて、文字をのせる）</option></select></label>
+    </div></details>
     <div id="poP" hidden>
-    <h3 class="sh">ポスターの画像</h3>
+    <details class="sec" data-sec="poimg"><summary><h2>ポスターの画像</h2></summary><div class="sb">
     <div class="imgrow"><span class="nm" id="poName">画像なし</span>
       <label class="fbtn">画像を選ぶ<input type="file" id="fPo" accept="image/*,.psd,.psb"></label><button type="button" id="bPoX">外す</button></div>
     <label>画像の入れ方<select data-k="design.po.fit"><option value="cover">用紙いっぱいに敷く（はみ出す分は切る）</option><option value="contain">画像全体を見せる（余白は背景色）</option></select></label>
     <div id="poF"><label class="sl"><span>見せる位置 横</span><input type="range" min="0" max="100" step="1" data-k="design.po.fx" aria-label="画像の見せる位置（左右）"></label>
     <label class="sl"><span>見せる位置 縦</span><input type="range" min="0" max="100" step="1" data-k="design.po.fy" aria-label="画像の見せる位置（上下）"></label></div>
-    <h3 class="sh">文字の配置</h3>
+    </div></details>
+    <details class="sec" data-sec="popos"><summary><h2>文字の配置</h2></summary><div class="sb">
     <div class="poG" id="poG" role="group" aria-label="文字を置く場所"><button type="button" data-pos="tl">↖ 左上</button><button type="button" data-pos="tc">↑ 上中央</button><button type="button" data-pos="tr">↗ 右上</button><button type="button" data-pos="bl">↙ 左下</button><button type="button" data-pos="bc">↓ 下中央</button><button type="button" data-pos="br">↘ 右下</button></div>
     <p class="note">選んだ場所に文字がまとまって並びます。そこから<b>プレビューでドラッグ</b>すると、1つずつ好きな位置に動かせます。場所のボタンを押すと、動かした文字も並べ直します。</p>
-    <h3 class="sh">のせる文字</h3>
+    </div></details>
+    <details class="sec" data-sec="poln"><summary><h2>のせる文字</h2></summary><div class="sb">
     <div class="pls"><div class="pl"><label><input type="checkbox" data-k="design.po.ln.logo.on">サークルロゴ</label><label title="ロゴの大きさ"><span class="pc">大きさ </span>％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.logo.sz" aria-label="サークルロゴの大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.event.on">イベント名・日付</label><input type="color" data-k="design.po.ln.event.c" title="この文字だけの色" aria-label="イベント名・日付の色"><button type="button" data-pcx="event" title="色を「文字の色」に戻す" aria-label="イベント名・日付の色を戻す">戻</button><label title="この文字の大きさ"><span class="pc">大きさ </span>％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.event.sz" aria-label="イベント名・日付の大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.circle.on">サークル名</label><input type="color" data-k="design.po.ln.circle.c" title="この文字だけの色" aria-label="サークル名の色"><button type="button" data-pcx="circle" title="色を「文字の色」に戻す" aria-label="サークル名の色を戻す">戻</button><label title="この文字の大きさ"><span class="pc">大きさ </span>％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.circle.sz" aria-label="サークル名の大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.pen.on">ペンネーム</label><input type="color" data-k="design.po.ln.pen.c" title="この文字だけの色" aria-label="ペンネームの色"><button type="button" data-pcx="pen" title="色を「文字の色」に戻す" aria-label="ペンネームの色を戻す">戻</button><label title="この文字の大きさ"><span class="pc">大きさ </span>％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.pen.sz" aria-label="ペンネームの大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.space.on">スペース番号</label><input type="color" data-k="design.po.ln.space.c" title="この文字だけの色" aria-label="スペース番号の色"><button type="button" data-pcx="space" title="色を「文字の色」に戻す" aria-label="スペース番号の色を戻す">戻</button><label title="この文字の大きさ"><span class="pc">大きさ </span>％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.space.sz" aria-label="スペース番号の大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.items.on">頒布物（タイトルと価格）</label><input type="color" data-k="design.po.ln.items.c" title="この文字だけの色" aria-label="頒布物（タイトルと価格）の色"><button type="button" data-pcx="items" title="色を「文字の色」に戻す" aria-label="頒布物（タイトルと価格）の色を戻す">戻</button><label title="この文字の大きさ"><span class="pc">大きさ </span>％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.items.sz" aria-label="頒布物（タイトルと価格）の大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.sns.on">SNS / 連絡先</label><input type="color" data-k="design.po.ln.sns.c" title="この文字だけの色" aria-label="SNS / 連絡先の色"><button type="button" data-pcx="sns" title="色を「文字の色」に戻す" aria-label="SNS / 連絡先の色を戻す">戻</button><label title="この文字の大きさ"><span class="pc">大きさ </span>％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.sns.sz" aria-label="SNS / 連絡先の大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.note.on">お知らせ</label><input type="color" data-k="design.po.ln.note.c" title="この文字だけの色" aria-label="お知らせの色"><button type="button" data-pcx="note" title="色を「文字の色」に戻す" aria-label="お知らせの色を戻す">戻</button><label title="この文字の大きさ"><span class="pc">大きさ </span>％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.note.sz" aria-label="お知らせの大きさ ％"></label></div></div>
     <label>のせる頒布物<select data-k="design.po.it"><option value="new">新刊だけ</option><option value="all">すべて</option></select></label>
     <p class="note">色は文字ごとに変えられます。選んでいない文字は、下の「文字の色」に従います（「戻」で戻せます）。文字の内容は、下の入力欄と頒布物タブのものを使います。ほかの文字は、文字タブの「自由テキスト」で足せます。</p>
-    <h3 class="sh">文字の見た目</h3>
+    </div></details>
+    <details class="sec" data-sec="polook"><summary><h2>ポスターの文字の見た目</h2></summary><div class="sb">
     <div class="row"><label>全体の大きさ ％<input type="number" min="30" max="300" step="5" data-k="design.po.sz"></label><label title="上の「のせる文字」で色を選んだ文字は、そちらが優先です">文字の色（全体）<input type="color" data-k="design.po.c"></label></div>
     <div class="chk"><label><input type="checkbox" data-k="design.po.ol">文字に縁取りを付ける</label></div>
     <div class="row"><label>縁取りの色<input type="color" data-k="design.po.oc"></label><label>縁取りの太さ<input type="number" min="0.1" max="5" step="0.1" data-k="design.po.ow"></label></div>
     <div class="chk"><label><input type="checkbox" data-k="design.po.bk">文字の後ろに下地を敷く</label></div>
     <div class="row"><label>下地の色<input type="color" data-k="design.po.bc"></label><label>下地の濃さ ％<input type="number" min="0" max="100" step="5" data-k="design.po.ba"></label></div>
+    </div></details>
     </div>
-    <h2>サークル</h2>
+    <details class="sec" data-sec="circle"><summary><h2>サークル</h2></summary><div class="sb">
     <label>サークル名<input data-k="info.circle"></label>
     <div class="imgrow lgr"><span class="nm" id="lgName">サークルロゴなし</span>
       <label class="fbtn">ロゴ画像を選ぶ<input type="file" id="fLogo" accept="image/*,.psd,.psb"></label><button type="button" id="bLogoX">外す</button></div>
@@ -313,16 +321,19 @@ body.view #cv{touch-action:auto}
       <label>スペース番号<input data-k="info.space" placeholder="東A-01a"></label>
       <label>ペンネーム<input data-k="info.pen"></label>
     </div>
-    <h2>イベント</h2>
+    </div></details>
+    <details class="sec" data-sec="event"><summary><h2>イベント</h2></summary><div class="sb">
     <div class="row">
       <label>イベント名<input data-k="info.event"></label>
       <label>日付<input data-k="info.date" placeholder="2026.12.31（木）"></label>
     </div>
-    <h2>フッター</h2>
+    </div></details>
+    <details class="sec" data-sec="foot"><summary><h2>フッター</h2></summary><div class="sb">
     <div class="chk"><label title="オフにすると、用紙の下の帯ごと消して、その分だけ頒布物の場所を広げます"><input type="checkbox" data-k="design.foot">フッターを表示する（オフにすると、その分だけ頒布物が大きくなります）</label></div>
     <label>お支払い方法<input data-k="info.pay" placeholder="現金のみ"></label>
     <label>SNS / 連絡先<input data-k="info.sns" placeholder="@your_id"></label>
     <label>お知らせ（改行可）<textarea data-k="info.note" rows="3"></textarea></label>
+    </div></details>
   </div>
 
   <div class="tab" id="t2">
@@ -512,11 +523,13 @@ body.view #cv{touch-action:auto}
   </div>
 
   <div class="tab" id="t5">
-    <h2>自由テキスト（好きな場所に置く文字）</h2>
+    <details class="sec" data-sec="txt"><summary><h2>自由テキスト（好きな場所に置く文字）</h2></summary><div class="sb">
     <div class="bar"><button id="bTxtAdd" class="pri">＋ 文字を追加</button></div>
     <div id="tlist"></div>
     <p class="note">追加した文字は用紙の中央あたりに出ます。プレビュー上で<b>ドラッグ</b>して好きな場所へ。矢印キー・目安線・揃えボタンも使えます。<b>ダブルクリック</b>で初期位置に戻ります。</p>
-    <h2>文字サイズ（％）</h2>
+    </div></details>
+    <p class="note" id="tsPo" hidden>ポスターの文字の色と大きさは、基本情報タブの<b>「のせる文字」</b>と<b>「ポスターの文字の見た目」</b>で変えられます。お品書き用の「文字サイズ」「文字の色と濃さ」は、ポスターには効かないため隠しています。</p>
+    <details class="sec" data-sec="fs"><summary><h2>文字サイズ（％）</h2></summary><div class="sb">
     <div class="row">
       <label>タイトル<input type="number" min="50" max="200" step="5" data-k="design.fs.title"></label>
       <label>価格<input type="number" min="50" max="200" step="5" data-k="design.fs.price"></label>
@@ -529,10 +542,12 @@ body.view #cv{touch-action:auto}
     </div>
     <button type="button" id="bFs">文字サイズをすべて100%に戻す</button>
     <p class="note">ここでの設定は<b>すべての頒布物</b>に効きます（例：タイトル 120・価格 100・仕様 80）。1つの頒布物だけ変えたいときは、頒布物タブの各項目の「この頒布物の文字サイズ」か、プロパティパネルで指定します（ここの％との掛け算）。</p>
-    <h2>文字の色と濃さ（種類ごと）</h2>
+    </div></details>
+    <details class="sec" data-sec="ts"><summary><h2>文字の色と濃さ（種類ごと）</h2></summary><div class="sb">
     <div id="tsgrid"></div>
     <button type="button" id="bTs">色と濃さをすべて初期値に戻す</button>
     <p class="note"><b>濃さ</b>は 100％で通常、下げると薄く（半透明に）なります。色を変えていない項目はテーマの色に従います。「戻」で色だけテーマ色に戻せます。<br>箱ごとに変えたいときは、プロパティパネルを表示して箱を選ぶと、その箱だけの文字サイズ（全体・要素ごと）・色・濃さ・表紙画像の大きさを指定できます。</p>
+    </div></details>
   </div>
 
   <div class="tab" id="t6">
@@ -544,29 +559,33 @@ body.view #cv{touch-action:auto}
     <div id="layers"></div>
   </div>
   <div class="tab" id="t4">
-    <h2>塗り足し（印刷用）</h2>
+    <details class="sec" data-sec="bleed"><summary><h2>塗り足し（印刷用）</h2></summary><div class="sb">
     <div class="chk"><label><input type="checkbox" data-k="design.bleed">塗り足しを付ける</label></div>
     <label>塗り足しの幅 mm（上下左右それぞれ）<input type="number" min="1" max="20" step="0.5" data-k="design.bleedW" id="bleedW"></label>
     <p class="note">印刷したあと端を裁つときに、白い縁が出ないようにする余白です（ふつうは 3mm）。背景・背景画像・ヘッダーとフッターの帯を、用紙の外まで広げて書き出します。印刷用の PNG・PDF・PSD・Illustrator に効き、「Web / SNS用」の画像と動画には付きません。プレビューは仕上がりの大きさのままです。</p>
-    <h2>PNG</h2>
+    </div></details>
+    <details class="sec" data-sec="png"><summary><h2>PNG</h2></summary><div class="sb">
     <label>解像度<select id="selRes">
       <option value="350">印刷用 350dpi</option><option value="300">印刷用 300dpi</option>
       <option value="200">大判ポスター用 200dpi</option><option value="150">大判ポスター用 150dpi（軽い）</option>
       <option value="web" selected>Web / SNS用（長辺2048px）</option></select></label>
     <button id="bPng" class="pri">PNGを書き出す</button>
     <p class="note"><span id="resPng"></span><br>A2 以上は、離れて見るものなので 150〜200dpi でもきれいに見えます。</p>
-    <h2>PDF（印刷用）</h2>
+    </div></details>
+    <details class="sec" data-sec="pdf"><summary><h2>PDF（印刷用）</h2></summary><div class="sb">
     <label>PDFの細かさ<select id="selPdf"><option value="350" selected>350dpi（きれい）</option><option value="300">300dpi</option><option value="200">200dpi（大判向け）</option><option value="150">150dpi（軽い）</option></select></label>
     <button type="button" id="bPdf" class="pri">PDFを書き出す</button>
     <p class="note"><span id="resPdf"></span><br>用紙と同じ大きさ（A4 なら 210×297mm）の PDF を書き出します。2枚構成のときは、1つのファイルに2ページ入ります。<br>画面と同じ見た目になるよう、全体を1枚の画像として入れます。文字の選択・検索や、あとからの編集はできません（編集するなら下の Illustrator 用を使います）。色は RGB で、トンボは付きません。塗り足しを付けると、PDF に仕上がりと裁ち落としの範囲も入ります。</p>
-    <h2>動画（SNS告知用・MP4）</h2>
+    </div></details>
+    <details class="sec" data-sec="mp4"><summary><h2>動画（SNS告知用・MP4）</h2></summary><div class="sb">
     <label>大きさ<select id="selVid"><option value="1080" selected>短辺1080px（SNS用）</option><option value="720">短辺720px（軽い）</option></select></label>
     <label title="動きが1周する秒数（2〜30）。動画の長さもこの秒数です">1周の秒数（動画の長さ）<input type="number" min="2" max="30" step="1" data-k="design.grad.sec"></label>
     <div class="bar"><button type="button" id="bVidPlay">▶ 動きを確認</button><button type="button" id="bVid" class="pri">MP4を書き出す</button></div>
     <p class="note" id="vidOff" style="color:var(--ac)">デザインタブで「背景のグラデーション」をオンにするか、背景画像の「動かし方」を選ぶと使えます。</p>
     <p class="note" id="vidPo" style="color:var(--ac)" hidden>ポスターの画像を用紙いっぱいに敷いているので、背景の動きは隠れて見えません（画像に透明な部分があれば、そこだけ見えます）。</p>
     <p class="note">背景（グラデーション・背景画像）が動く動画（MP4・30fps・音声なし）を書き出します。長さは上の「1周の秒数」です。最後の絵が最初の絵につながるので、繰り返し再生してもつなぎ目が出ません。2枚構成のときは1枚ずつ書き出します。<br>Chrome・Edge で書き出せます（動画を作れないブラウザでは、その旨を表示します）。</p>
-    <h2>PSD（Photoshop）</h2>
+    </div></details>
+    <details class="sec" data-sec="psd"><summary><h2>PSD（Photoshop）</h2></summary><div class="sb">
     <label style="margin-bottom:4px">要素ごとに別レイヤーにするもの</label>
     <div class="chk">
       <label><input type="checkbox" id="psdText" checked>文字</label>
@@ -576,7 +595,8 @@ body.view #cv{touch-action:auto}
     </div>
     <button id="bPsd" class="pri">PSDを書き出す</button>
     <p class="note">上の「解像度」の設定で、レイヤー分けした PSD を書き出します。チェックを入れた種類は<b>要素ごと</b>に1レイヤーになり、レイヤー名で見分けられます。<br><b>文字</b>：サークル名、見出し、頒布物ごとのタイトル・仕様・説明・価格・バッジ、自由テキストなど　<b>箱・図形</b>：頒布物の箱、バッジの地、見出しの飾り、スペース枠、完売の幕　<b>表紙画像</b>：表紙ごと　<b>背景・帯</b>：背景色（またはグラデーション）、背景画像、ヘッダー帯、フッター帯、ライン<br>チェックを外した種類は「背景 / 装飾 / 画像 / テキスト / 最前面」にまとめます。文字は画像化（ラスター）されるので、移動や表示切替・色調整はできますが、打ち直すことはできません。<br>A3・350dpi など大きいサイズは数十秒かかることがあります。</p>
-    <h2>Illustrator（編集可能データ）</h2>
+    </div></details>
+    <details class="sec" data-sec="ai"><summary><h2>Illustrator（編集可能データ）</h2></summary><div class="sb">
     <div class="chk"><label><input type="checkbox" data-k="design.cmyk">CMYKドキュメントで作る（印刷向け）</label></div>
     <div class="row">
       <label>太字 PostScript名（任意）<input data-k="design.psBold" placeholder="SourceHanSansJP-Bold"></label>
@@ -591,6 +611,7 @@ body.view #cv{touch-action:auto}
     </ol>
     <p class="note">フォント名を空欄にすると、系統に合わせて源ノ角・小塚・游・ヒラギノなどを順に探し、見つからなければ Illustrator の既定フォントになります。字幅が変わるので、はみ出しは Illustrator 側で微調整してください。</p>
     <p class="note"><b>書き出す前に</b>：① 画像（表紙・おまけ・箱の画像・透過素材・背景）は<b>元のファイル名のまま1つのフォルダ</b>に ② 書体は <b>Illustrator 側にも</b>必要（デザインの雰囲気の書体を含む） ③ 網点の多いデザイン（値札・POP）は実行に時間がかかります ④ 入稿前に「パッケージ」か画像の埋め込みを。<a href="#" id="aiHelp">詳しい注意（ヘルプ）</a></p>
+    </div></details>
   </div>
 </aside>
 <div id="props" hidden role="group" aria-labelledby="pT">
@@ -820,7 +841,7 @@ body.view #cv{touch-action:auto}
 </ol>
 
 <h3 id="h-layout">デザイン・レイアウトの設定</h3>
-<p>どちらのタブも、項目を折りたたみのまとまりに分けています。見出しを押すと開閉し、開閉の状態は覚えておきます。</p>
+<p>どのタブも、項目を折りたたみのまとまりに分けています。見出しを押すと開閉し、開閉の状態は覚えておきます。長い項目の途中でも、上に残る見出しの「閉じる」で閉じられます。タブのすぐ下の<b>すべて閉じる</b>・<b>すべて開く</b>で、そのタブをまとめて開閉できます（頒布物タブでは、開いている頒布物を閉じ、もう一度押すと種別ごとにたたみます）。</p>
 <p><b>デザインタブ</b>（雰囲気・配色／箱のデザイン／表紙の枠と影／背景／フォント）</p>
 <table>
 <tr><th>デザインの雰囲気</th><td>A 紙もの・印刷物／B 値札・POP／C レトロ・和風／D 手書き・ノート／E 新聞・雑誌から選ぶと、ヘッダー・見出し・背景・フッターの描き方と、配色・箱のデザイン・書体をまとめて切り替えます（あとから個別に変更可。「デフォルト」に戻すと選ぶ前に戻ります）。B・D の書体が PC に無いときは代わりの書体で表示します。<b>見本の書体をネットから読み込む</b>をオンにすると Google Fonts から読み込みます（オフのときは外部に接続しません）</td></tr>
@@ -2007,7 +2028,7 @@ function draw(){
   if(arDrag)arPaint(fitSc*dpr,dpr);
   fillUI(B);arUI(B);resUI();poUI();
   $('#stat').textContent=paperOf(S.design).n+(S.design.bleed?'＋塗り足し'+S.design.bleedW+'mm':'')+(isPo(S.design)?'　ポスター':'　頒布物 '+S.items.length+' 点');
-  $('#warn').textContent=imgErr||B.warn;persist();checkpoint();renderLayers();
+  $('#warn').textContent=imgErr||B.warn;persist();checkpoint();renderLayers();foldUI();
 }
 
 /* ---------- 入力バインド ---------- */
@@ -2027,7 +2048,7 @@ $('#bLogoX').addEventListener('click',logoOff);
 // ポスター：設定欄の表示と、選んでいる場所
 function poUI(){const d=S.design,P=d.po,on=isPo(d);
   {const L=d.logo;$('#lgName').textContent=L.img?(L.name||'サークルロゴあり'):'サークルロゴなし';$('#bLogoX').hidden=!L.img;$('#lgP').hidden=!L.img;$('#lgM').hidden=on;$('[data-k="design.logo.bc"]').disabled=!L.bk;$('[data-k="design.po.ln.logo.on"]').disabled=$('[data-k="design.po.ln.logo.sz"]').disabled=!L.img;
-    const t=on?'ポスターに出すかどうかと大きさは、上の「のせる文字」で変えられます。':'プレビューで<b>ドラッグ</b>して動かしたり、辺や角をつかんで大きさを変えたりできます（縦横の比は保たれます）。2枚に分けるときは、両方に同じ位置で出ます。';if($('#lgN').dataset.t!==String(on)){$('#lgN').dataset.t=on;$('#lgN').innerHTML=t+'背景が透明なロゴは PNG で用意してください。';}}$('#vidPo').hidden=!(on&&P.img&&P.fit==='cover'&&animOn());$('#poP').hidden=!on;if(!on)return;$('#poName').textContent=P.img?(P.name||'画像あり'):'画像なし';$('#bPoX').hidden=!P.img;$('#poF').hidden=P.fit!=='cover';
+    const t=on?'ポスターに出すかどうかと大きさは、上の「のせる文字」で変えられます。':'プレビューで<b>ドラッグ</b>して動かしたり、辺や角をつかんで大きさを変えたりできます（縦横の比は保たれます）。2枚に分けるときは、両方に同じ位置で出ます。';if($('#lgN').dataset.t!==String(on)){$('#lgN').dataset.t=on;$('#lgN').innerHTML=t+'背景が透明なロゴは PNG で用意してください。';}}$('#vidPo').hidden=!(on&&P.img&&P.fit==='cover'&&animOn());$('#poP').hidden=!on;$('#tsPo').hidden=!on;['fs','ts'].forEach(k=>{$(`details[data-sec=${k}]`).hidden=on;});if(!on)return;$('#poName').textContent=P.img?(P.name||'画像あり'):'画像なし';$('#bPoX').hidden=!P.img;$('#poF').hidden=P.fit!=='cover';
   for(const k in P.ln){const e=$(`[data-k="design.po.ln.${k}.c"]`);if(!e)continue;const c=P.ln[k].c;if(document.activeElement!==e||!c)e.value=c||P.c;$(`[data-pcx="${k}"]`).disabled=!c;}
   $$('#poG button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pos===P.pos));
   $$('[data-k="design.po.oc"],[data-k="design.po.ow"]').forEach(e=>{e.disabled=!P.ol;});$$('[data-k="design.po.bc"],[data-k="design.po.ba"]').forEach(e=>{e.disabled=!P.bk;});}
@@ -2096,7 +2117,7 @@ $('#themes').addEventListener('click',e=>{const b=e.target.closest('button');if(
   if(!S.design.box.on){S.design.box.fill=THEMES[b.dataset.th].card;S.design.box.line=THEMES[b.dataset.th].line;}fillForm();schedule();});
 {const nv=$('nav'),more=()=>nv.classList.toggle('more',nv.scrollLeft+nv.clientWidth<nv.scrollWidth-2);nv.addEventListener('scroll',more,{passive:true});addEventListener('resize',more);more();}
 $$('nav button').forEach(b=>b.addEventListener('click',()=>{$$('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));b.scrollIntoView({inline:'nearest',block:'nearest'});
-  $$('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.t));if(b.dataset.t==='t6')renderLayers(true);}));
+  $$('.tab').forEach(t=>t.classList.toggle('on',t.id===b.dataset.t));if(b.dataset.t==='t6')renderLayers(true);foldUI();}));
 /* ---------- 箱の手動配置（ドラッグ / リサイズ / キー操作） ---------- */
 const toMM=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/lastSc,y:(e.clientY-r.top)/lastSc};};
 // 非表示・ロックの箱は画面では選べない（その下の箱を選べる）。重なっているときは選択中の箱、次に前面（z の大きい）箱を優先
@@ -2389,13 +2410,27 @@ if(window.ResizeObserver){new ResizeObserver(schedule).observe($('#stage'));
 /* ---------- 画面の使い方：確認モード／調整モード、スマホの境目の位置 ---------- */
 // 作品データとは別に、この端末の画面の好みとして保存する
 const UI_LS='oshinagaki-ui',AH_DEF=75; // 入力パネルの高さ％（初期値 75％＝プレビュー 1：入力パネル 3）
-const UI={view:false,ah:AH_DEF,pmin:false,sec:{},isec:{}}; // pmin：プロパティパネルを折りたたんでいるか。sec・isec：折りたたみのまとまりの開閉（タブ・頒布物の詳細）
-try{const j=JSON.parse(localStorage.getItem(UI_LS));if(j){UI.view=!!j.view;UI.pmin=!!j.pmin;if(isFinite(j.ah))UI.ah=+j.ah;['sec','isec'].forEach(k=>{if(j[k]&&typeof j[k]==='object')UI[k]=j[k];});}}catch(e){}
+const UI={view:false,ah:AH_DEF,pmin:false,sec:{},isec:{},ig:{}}; // pmin：プロパティパネルを折りたたんでいるか。sec・isec・ig：折りたたみのまとまりの開閉（タブ・頒布物の詳細・頒布物の種別）
+try{const j=JSON.parse(localStorage.getItem(UI_LS));if(j){UI.view=!!j.view;UI.pmin=!!j.pmin;if(isFinite(j.ah))UI.ah=+j.ah;['sec','isec','ig'].forEach(k=>{if(j[k]&&typeof j[k]==='object')UI[k]=j[k];});}}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(UI_LS,JSON.stringify(UI));}catch(e){}};
 const mainEl=$('main'),split=$('#split');
-// 折りたたみのまとまり：初めは「雰囲気・配色」「用紙と配置」だけ開く。開閉は端末ごとに覚える
-const SEC_OPEN={look:1,paper:1},ISEC_OPEN={img:1};
+// 折りたたみのまとまり：初めに開いておくもの（SEC_OPEN）。開閉は端末ごとに覚える
+const SEC_OPEN={look:1,paper:1,mode:1,poimg:1,popos:1,poln:1,circle:1,event:1,foot:1,txt:1,png:1,pdf:1},ISEC_OPEN={img:1};
 $$('details.sec').forEach(dt=>{const k=dt.dataset.sec;dt.open=k in UI.sec?!!UI.sec[k]:!!SEC_OPEN[k];dt.addEventListener('toggle',()=>{UI.sec[k]=dt.open;saveUI();});});
+// 一括で閉じる・開く（表示中のタブ）。頒布物タブでは、開いている頒布物を閉じ、もう一度押すと種別ごとにたたむ
+function foldSt(){const t=$('.tab.on').id;
+  if(t==='t2'){const it=$$('details.it[open]',list),g=$$('.ig[data-kind]',list).filter(x=>x.dataset.kind),f=g.filter(x=>x.classList.contains('fold'));
+    return{c:it.length>0||f.length<g.length,o:f.length>0,ct:it.length||!g.length?'すべて閉じる':'種別ごとにたたむ',
+      set:on=>{if(on)g.forEach(x=>foldKind(x,false));else if(it.length)it.forEach(x=>{x.open=false;});else g.forEach(x=>foldKind(x,true));}};}
+  if(t==='t6'){const g=((lastB&&lastB.groups)||[]).map(x=>x.id),n=g.filter(x=>lyClosed.has(x)).length;return{c:n<g.length,o:n>0,set:on=>{g.forEach(x=>on?lyClosed.delete(x):lyClosed.add(x));renderLayers(true);}};}
+  const d=$$('.tab.on details.sec').filter(x=>!x.closest('[hidden]')),n=d.filter(x=>x.open).length;return{c:n>0,o:n<d.length,set:on=>d.forEach(x=>{x.open=on;})};}
+function foldUI(){const f=foldSt(),c=$('#foldC'),t=f.ct||'すべて閉じる';c.disabled=!f.c;$('#foldO').disabled=!f.o;if(c.textContent!==t)c.textContent=t;}
+const foldAll=on=>{foldSt().set(on);$('.tab.on').scrollTop=0;foldUI();};
+$('#foldC').addEventListener('click',()=>foldAll(false));$('#foldO').addEventListener('click',()=>foldAll(true));
+// 種別ごとにたたむ（頒布物の一覧）。開閉は端末ごとに覚える
+function foldKind(g,on){g.classList.toggle('fold',on);UI.ig[g.dataset.kind]=on;const b=$('.ft',g);if(b){b.textContent=on?'▾ 開く':'▴ 閉じる';b.setAttribute('aria-expanded',!on);}saveUI();}
+// 長い項目を途中で閉じたときは、その見出しが見える位置まで戻す
+$('aside').addEventListener('toggle',e=>{const d=e.target,t=d.closest('.tab');if(!d.open&&t&&d.matches('.sec,.it')){const y=d.getBoundingClientRect().top-t.getBoundingClientRect().top;if(y<0)t.scrollTop+=y-8;}foldUI();},true);
 const isecOpen=g=>g in UI.isec?!!UI.isec[g]:!!ISEC_OPEN[g];
 function applyUI(){document.body.classList.toggle('view',UI.view);mainEl.style.setProperty('--ah',UI.ah+'%');
   split.setAttribute('aria-valuenow',100-UI.ah);split.setAttribute('aria-valuetext','プレビュー '+(100-UI.ah)+'％');}
@@ -2491,8 +2526,9 @@ function listGroups(){const d=S.design;if(!d.group)return[{K:null,its:S.items.sl
   return d.kinds.map(K=>({K,its:S.items.filter(i=>kOf(d,i.kind).id===K.id)})).filter(g=>g.its.length);}
 function renderList(openId){
   const open=new Set($$('details[open]',list).map(d=>d.dataset.id));if(openId)open.add(openId);
-  const gs=listGroups();
-  list.innerHTML=gs.map(g=>`<section class="ig" data-kind="${g.K?esc(g.K.id):''}">`+(g.K?`<div class="igh"><span class="dh" title="ドラッグで種別の順番を変更" aria-hidden="true">⋮⋮</span><span class="kd k-${g.K.id}" style="${chipCss(g.K.id)}">${esc(kName(g.K))}</span><span class="sp">${g.its.length}点</span></div>`:'')+
+  const gs=listGroups(),fold=g=>!!g.K&&!!UI.ig[g.K.id];
+  if(openId){const g=gs.find(g=>g.K&&g.its.some(i=>i.id===openId));if(g&&UI.ig[g.K.id]){UI.ig[g.K.id]=false;saveUI();}} // 追加した頒布物の種別がたたんであれば開く
+  list.innerHTML=gs.map(g=>`<section class="ig${fold(g)?' fold':''}" data-kind="${g.K?esc(g.K.id):''}">`+(g.K?`<div class="igh"><span class="dh" title="ドラッグで種別の順番を変更" aria-hidden="true">⋮⋮</span><span class="kd k-${g.K.id}" style="${chipCss(g.K.id)}">${esc(kName(g.K))}</span><span class="sp">${g.its.length}点</span><button type="button" class="ft" aria-expanded="${!fold(g)}" aria-label="${esc(kName(g.K))}の一覧の開閉">${fold(g)?'▾ 開く':'▴ 閉じる'}</button></div>`:'')+
     g.its.map(it=>itemHtml(it,open.has(it.id))).join('')+'</section>').join('')+'<div class="dropInd" hidden></div>';}
 const itemHtml=(it,isOpen)=>`<details class="it" data-id="${it.id}" ${isOpen?'open':''}>
 <summary><span class="dh" title="ドラッグで並べ替え" aria-hidden="true">⋮⋮</span><span class="kd k-${kOf(S.design,it.kind).id}" style="${chipCss(it.kind)}">${esc(kName(kOf(S.design,it.kind)))}</span><b class="st">${esc(String(it.title||'').trim())||'（無題）'}</b><span class="sp">${esc(priceStr(it.price,S.design))}</span><button type="button" class="xdel" data-a="del" data-q="1" title="削除" aria-label="この頒布物を削除">✕</button></summary>
@@ -2514,7 +2550,7 @@ ${isec(it,'box','箱の大きさ・見た目（デザイン・箱の画像）',f
 ${isec(it,'fs','文字サイズ',`<div class="cap">この頒布物の文字サイズ ％（文字タブの％との掛け算）</div>
 <div class="row">${[['fsT','タイトル'],['fsP','価格'],['fsS','仕様'],['fsD','説明']].map(([f,n])=>`<label>${n}<input type="number" min="50" max="200" step="5" data-f="${f}" value="${+it[f]||100}"></label>`).join('')}</div>`)}
 <div class="acts"><button type="button" data-a="up" aria-label="上へ">↑</button><button type="button" data-a="down" aria-label="下へ">↓</button>
-<button type="button" data-a="dup">複製</button><button type="button" data-a="del">削除</button></div>
+<button type="button" data-a="dup">複製</button><button type="button" data-a="del">削除</button><button type="button" data-a="close">▴ 閉じる</button></div>
 </div></details>`;
 // 頒布物の詳細の折りたたみ（g：まとまりの名前。開閉はまとまりごとに覚え、どの頒布物でも同じ）。見出しの右に中身の要約を出す
 const isecInfo=(it,g)=>{if(g==='img'){const n=imgsOf(it).length;return n?n+'枚':'なし';}
@@ -2566,7 +2602,8 @@ list.addEventListener('input',async e=>{const f=e.target.dataset.f,it=itemOf(e.t
   if(f==='title')$('.st',d).textContent=String(it.title||'').trim()||'（無題）';
   if(f==='price')$('.sp',d).textContent=priceStr(it.price,S.design);
   schedule();});
-list.addEventListener('click',e=>{const a=e.target.dataset.a,it=itemOf(e.target);if(!a||!it)return;
+list.addEventListener('click',e=>{const ft=e.target.closest('.ft');if(ft){const g=ft.closest('.ig');foldKind(g,!g.classList.contains('fold'));foldUI();return;}
+  const a=e.target.dataset.a,it=itemOf(e.target);if(!a||!it)return;if(a==='close'){e.target.closest('details.it').open=false;return;}
   const i=S.items.indexOf(it);
   if(a==='del'){if(e.target.dataset.q&&!okDel(it))return;S.items.splice(i,1);forgetBox(it.id);}
   if(a==='dup')S.items.splice(i+1,0,Object.assign({},it,{id:uid(),more:(it.more||[]).map(m=>Object.assign({},m))}));
