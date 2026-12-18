@@ -45,6 +45,7 @@ textarea{resize:vertical}
 .kr input[type=color]{width:34px;height:30px;padding:2px;margin:0;flex:none}
 .kr input[data-kf=n]{flex:1;width:auto;min-width:0;margin:0}
 .kr .kn{font-size:11px;color:var(--sub);white-space:nowrap;min-width:28px;text-align:right}
+.lnr{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:12px}.lnr .kd,.lnr .lnn{flex:1;min-width:0}.lnr .kd{flex:0 1 auto;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lnr input[type=color]{width:40px;height:30px;padding:2px;margin:0;flex:none}.lnr input[type=number]{width:72px;margin:0;flex:none;text-align:right}.lnr button{padding:3px 8px;font-size:12px;flex:none}.lnr button:disabled{opacity:.4;cursor:default}
 .kr button{padding:3px 7px;font-size:12px;flex:none}.kr button:disabled{opacity:.4;cursor:default}
 .chk{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:9px}
 .chk label{display:flex;align-items:center;gap:5px;margin:0;color:var(--ink);font-size:13px}
@@ -366,7 +367,7 @@ body.view #cv{touch-action:auto}
       <label>箱の色<input type="color" data-k="design.box.fill"></label>
       <label>枠線・区切り線の色<input type="color" data-k="design.box.line"></label>
     </div>
-    <p class="note">新刊の箱の枠線はアクセント色です。箱を1つだけ変えたいときは、プロパティパネルを表示して箱を選び「箱」の色を指定します。</p>
+    <p class="note">新刊の箱の枠線はアクセント色です。種別ごとの枠線の色は、下の「箱のデザイン」で変えられます。箱を1つだけ変えたいときは、プロパティパネルを表示して箱を選び「箱」の色を指定します。</p>
     <div class="chk"><label><input type="checkbox" data-k="design.frame">ヘッダー下ライン</label></div>
     </div></details>
     <details class="sec" data-sec="box"><summary><h2>箱のデザイン</h2></summary><div class="sb">
@@ -374,7 +375,10 @@ body.view #cv{touch-action:auto}
     <div class="cap">種別ごとに変える（「全体と同じ」以外を選ぶと、その種別だけ変わります）</div>
     <div class="row" id="bsKinds"></div>
     <label class="sl" title="すべての箱の枠線の太さ。100 で今までどおり、0 で枠線なし"><span>枠線の太さ ％</span><input type="range" min="0" max="500" step="10" data-k="design.blw" aria-label="箱の枠線の太さ ％"><input type="number" min="0" max="500" step="10" data-k="design.blw"></label>
-    <p class="note">すべての箱に効きます。0 で枠線なし、100 でふつうの太さです（標準の箱は A4 で、新刊と委託が 0.8mm、ほかが 0.35mm）。太くした分は箱の内側へ伸びるので、中の文字と画像は少し小さくなります。枠線のない「ノート」と「透過素材」の箱では変わりません。色は上の「箱の色を上書きする」で変えられます。</p>
+    <p class="note">すべての箱に効きます。0 で枠線なし、100 でふつうの太さです（標準の箱は A4 で、新刊と委託が 0.8mm、ほかが 0.35mm）。太くした分は箱の内側へ伸びるので、中の文字と画像は少し小さくなります。枠線のない「ノート」と「透過素材」の箱では変わりません。すべての箱の枠線の色は、上の「箱の色を上書きする」で変えられます。</p>
+    <div class="cap">種別ごとの枠線（色と太さ ％）</div>
+    <div id="lnKinds"></div>
+    <p class="note">「セット」だけ境目をはっきりさせたいときなどに使います。太さが空欄の種別は、上の「枠線の太さ」と同じです。「戻」で色と太さを元に戻します。<b>1つの箱だけ</b>変えるときは、頒布物タブの「箱の大きさ・見た目」か、プロパティパネルの「枠」「線」で選びます（箱ごと → 種別ごと → 全体 の順に優先）。</p>
     <div class="cap">透過素材（「透過素材」を選んだ箱の枠になります。1つの箱だけ別の素材・背景画像にするときは頒布物タブの「箱の画像」で）</div>
     <div class="imgrow"><span class="nm" id="frName">透過素材なし</span>
       <label class="fbtn">素材を選ぶ<input type="file" id="fFrame" accept="image/png,image/*,.psd,.psb"></label><button type="button" id="bFrX">外す</button></div>
@@ -647,6 +651,8 @@ body.view #cv{touch-action:auto}
     <label title="この箱だけの文字の濃さ"><b>濃</b><input type="number" min="0" max="100" step="5" data-i="ta" aria-label="この箱の文字の濃さ ％"></label>
     <label title="この箱だけの箱の色"><b>箱</b><input type="color" data-i="bcol" aria-label="この箱の色" style="height:26px;margin:0"></label>
     <label title="この箱の表紙画像の大きさ"><b>画</b><input type="number" min="20" max="200" step="5" data-i="is" aria-label="この箱の表紙画像の大きさ ％"></label>
+    <label title="この箱だけの枠線の色"><b>枠</b><input type="color" data-i="lcol" aria-label="この箱の枠線の色" style="height:26px;margin:0"></label>
+    <label title="この箱だけの枠線の太さ ％（空欄＝種別・全体と同じ、0＝枠線なし）"><b>線</b><input type="number" min="0" max="500" step="10" data-i="lw" aria-label="この箱の枠線の太さ ％"></label>
   </div>
   <div class="u" id="pIsN" hidden style="color:var(--ac)"></div>
   <label class="pbs" title="この箱だけのデザイン（空欄＝種別・全体と同じ）"><b>デザイン</b><select data-i="bs" aria-label="この箱のデザイン" id="pBs"></select></label>
@@ -657,7 +663,7 @@ body.view #cv{touch-action:auto}
     <label title="この箱の仕様だけの文字サイズ"><b>仕</b><input type="number" min="50" max="200" step="5" data-i="fsS" aria-label="この箱の仕様の文字サイズ ％"></label>
     <label title="この箱の説明だけの文字サイズ"><b>説</b><input type="number" min="50" max="200" step="5" data-i="fsD" aria-label="この箱の説明の文字サイズ ％"></label>
   </div>
-  <div class="u lg">字＝文字サイズ％（この箱の文字全体）　題・価・仕・説＝タイトル・価格・仕様・説明だけの文字サイズ％　色＝文字色　濃＝文字の濃さ％　箱＝箱の色　画＝表紙画像の大きさ％　デザイン＝箱のデザイン（すべてこの箱だけ）</div>
+  <div class="u lg">字＝文字サイズ％（この箱の文字全体）　題・価・仕・説＝タイトル・価格・仕様・説明だけの文字サイズ％　色＝文字色　濃＝文字の濃さ％　箱＝箱の色　画＝表紙画像の大きさ％　枠＝枠線の色　線＝枠線の太さ％　デザイン＝箱のデザイン（すべてこの箱だけ）</div>
   <div class="pb">
   <button type="button" id="pTxt"><span class="lf">この箱の色・文字・画像の</span>設定を戻す</button>
   <button type="button" id="pPos">位置だけ戻す<span class="lf">（大きさはそのまま）</span></button>
@@ -822,7 +828,7 @@ body.view #cv{touch-action:auto}
 <tr><th>自由テキスト</th><td>「＋ 文字を追加」で、好きな場所に置ける文字を追加。内容・大きさ（mm）・色・濃さ・太字・揃え・ページを指定し、プレビュー上でドラッグして配置します。改行もできます</td></tr>
 <tr><th>文字サイズ（％）</th><td>タイトル / 価格 / 仕様 / 説明 / サークル名 / 種別の見出し を、それぞれ別々に 50〜200% で調整（例：タイトル 120・価格 100・仕様 80）。すべての頒布物に効きます。「文字サイズをすべて100%に戻す」で初期値</td></tr>
 <tr><th>文字の色と濃さ</th><td>サークル名・イベント名・スペース番号・見出し・バッジ・タイトル・仕様・説明・価格・フッター・SNS など、文字の種類ごとに色と濃さ（0〜100％）を指定。「戻」で色だけテーマ色に戻ります</td></tr>
-<tr><th>箱ごとの文字</th><td>プロパティパネルを表示して箱を選び、「字」（その箱の文字全体の％）・「題・価・仕・説」（タイトル・価格・仕様・説明それぞれの％）・「色」・「濃」（％）・「箱」（箱の色）・「画」（表紙画像の大きさ％）を指定。その箱だけに適用。要素ごとの％は頒布物タブの「この頒布物の文字サイズ」でも変えられます。「この箱の色・文字・画像の設定を戻す」で解除</td></tr>
+<tr><th>箱ごとの文字</th><td>プロパティパネルを表示して箱を選び、「字」（その箱の文字全体の％）・「題・価・仕・説」（タイトル・価格・仕様・説明それぞれの％）・「色」・「濃」（％）・「箱」（箱の色）・「画」（表紙画像の大きさ％）・「枠」「線」（枠線の色と太さ％）を指定。その箱だけに適用。要素ごとの％は頒布物タブの「この頒布物の文字サイズ」でも変えられます。「この箱の色・文字・画像の設定を戻す」で解除</td></tr>
 </table>
 <ul>
 <li>濃さは 100％が通常で、下げるほど薄く（半透明に）なります。種類ごとの濃さと箱ごとの濃さは掛け算です</li>
@@ -863,6 +869,7 @@ body.view #cv{touch-action:auto}
 <tr><th>箱の色を上書きする</th><td>すべての箱の色と、枠線・区切り線の色を変更（新刊の枠線はアクセント色）。箱を1つだけ変えるときは、プロパティパネルで箱を選んで「箱」の色を指定</td></tr>
 <tr><th>箱のデザイン</th><td>標準・角なし・影付き・二重線・見出し帯・左ライン・角飾り・点線・紙もの・値札・レトロ・ノート・新聞・透過素材から選択。「種別ごとに変える」でその種別の箱だけ変えられます。<b>1つの箱だけ</b>変えるときは、プロパティパネルの「デザイン」か頒布物タブの「この箱のデザイン」で選びます（箱ごと → 種別ごと → 全体の順に優先）。1つの箱だけ別の素材や背景画像にしたいときは、頒布物タブの「箱の画像」で選びます。<b>透過素材・箱の画像の箱に影を付ける</b>をオンにすると、透過素材や箱の画像を使っている箱に、箱の形のドロップシャドウを付けます（色・濃さ・右下へのずれ・ぼかしを指定。影は箱の外側にだけ出るので、素材の透けている所から影が見えることはありません。Illustrator ではぼかしの効果を付けた半透明の四角形として箱の下に入ります。「素材の下に箱の色を塗る」をオフにしていると、透けた所から影が見えるので、必要なら手で直してください）。透過素材は四隅の形を保ったまま伸ばして箱に合わせます（Illustrator では引き伸ばして配置。素材ファイルも表紙画像と同じフォルダへ）</td></tr>
 <tr><th>枠線の太さ ％</th><td>「箱のデザイン」で、すべての箱の枠線の太さを変更（0〜500％）。0 で枠線なし、100 でふつうの太さ。太くした分は箱の内側へ伸び、中の文字と画像は少し小さくなります。枠線のない「ノート」「透過素材」の箱では変わりません</td></tr>
+<tr><th>種別ごと・箱ごとの枠線</th><td>「箱のデザイン」の「種別ごとの枠線」で、セットだけ濃い色にするなど、種別ごとに枠線の色と太さを変更。1つの箱だけ変えるときは、頒布物タブの「箱の大きさ・見た目」か、プロパティパネルの「枠」「線」で指定（箱ごと → 種別ごと → 全体 の順に優先）。「戻」で元に戻ります</td></tr>
 <tr><th>表紙のまわりに枠を付ける</th><td>すべての表紙画像のまわりに、<b>表紙の枠の色</b>・<b>太さ</b>（mm）の枠線を引きます。線は画像の外側に引くので、絵には掛かりません。白っぽい表紙が背景に溶け込むときにも便利です。画像だけで並べる種別の表紙にも付きます（おまけの表紙と「+N！」の札は除く）</td></tr>
 <tr><th>表紙に影を付ける</th><td>表紙の下にドロップシャドウを付けます。<b>影の色</b>・<b>濃さ</b>（％）、右下への<b>ずれ</b>（mm。0 なら真後ろで、まわりにぼんやり広がる）、<b>ぼかし</b>（mm。0 ならくっきり）を変えられます。枠を付けているときは枠ごと影になります。付く表紙は「表紙のまわりに枠を付ける」と同じです。Illustrator ではぼかし（ガウス）の効果を付けた半透明の四角形になります（効果を付けられない版では、ぼかし無しの影になるので、必要なら「効果」メニューから付けてください）</td></tr>
 <tr><th>PC内のフォント名</th><td>インストール済みフォントの名前を入れるとプレビューと PNG に使われます</td></tr>
@@ -1114,6 +1121,7 @@ const mkKinds=()=>DEF_KINDS.map(([id,n])=>({id,n,c:'',bs:'',io:false,ap:'',it:fa
 const fbKind=d=>d.kinds.find(k=>k.id==='old')||d.kinds[0]; // 見つからない種別は「既刊」（無ければ先頭）として扱う
 // 種別ごとの大きさ・長さ（％）。sz：箱の高さの比、pl：見出しの札の長さ（0＝文字に合わせる）、ll：見出しの線の長さ。[最小, 最大, 初期値]
 const KSZ={sz:[50,200,100],bg:[50,250,100],pl:[0,100,0],ll:[0,100,100]};
+const lnHx=v=>/^#[0-9a-f]{6}$/i.test(v)?v:'',lnW=v=>v===''||v==null||isNaN(+v)?'':Math.max(0,Math.min(500,Math.round(+v))); // 枠線の色・太さ（％）の指定。指定なしは ''
 const hbOn=K=>!K||K.hb!==false; // 種別の見出しのバー（札と線）を出すか
 const clampN=(v,lo,hi,def)=>v===''||v==null||isNaN(+v)?def:Math.max(lo,Math.min(hi,+v));
 const kv=(K,f)=>clampN(K&&K[f],...KSZ[f]);
@@ -1178,6 +1186,11 @@ const BOXLOOK={print:{bd:'outline',tf:'serif',pf:'serif',pc:'ink',so:'stamp'},po
   retro:{bd:'dia',tf:'serif',sf:'serif',pf:'serif',pc:'ink',so:'seal'},note:{bd:'text',tf:'hand',sf:'hand',pf:'hand',so:'circle'},
   news:{bd:'kicker',tf:'serif',sf:'serif',pf:'serif',pc:'ink',so:'strike',lead:1}};
 // 箱ごとの指定 → 種別の指定 → 全体の指定。透過素材が未設定なら標準で描く
+// 箱の枠線の指定：箱ごと → 種別ごと → 全体。c：色（'' ならデザインどおり）、w：太さの倍率（1＝ふつう、0＝枠線なし）
+const lineOf=(d,K,it)=>{const a=it?lnW(it.lw):'',b=K?lnW(K.lw):'';return{c:it&&it.lcol||K&&K.lc||'',w:(a!==''?a:b!==''?b:d.blw)/100};};
+// 色を指定していないときの枠線の色（設定欄に出す見本）
+const lineDef=(d,K,it)=>{const T=getTheme(d),st=boxStyleOf(d,K,it),hi=K.id==='new'||(d.csMark&&(K.id==='itaku'||!!(it&&csOf(it)))),kc=K.c||(K.id==='new'?T.accent:T.sub);
+  return['std','sq','double','frame'].includes(st)?(hi?kc:T.line):['band','left','corner'].includes(st)?kc:st==='dash'?(hi?kc:T.sub):T.ink;};
 const boxStyleOf=(d,K,it)=>{const v=(it&&BSID.has(it.bs)?it.bs:'')||(K&&BSID.has(K.bs)?K.bs:'')||d.bs||'std';return v==='frame'&&!(d.bframe&&d.bframe.img)?'std':v;};
 let uidN=Date.now();const uid=()=>'i'+(uidN++).toString(36);
 // 表紙画像：1枚目は従来どおり it.img / it.imgName、2枚目以降は it.more（[{img,name}]）。並べ方は it.iarr（row＝横に並べる / fan＝少し重ねる）、並べる枚数は it.nv（0＝自動）
@@ -1254,7 +1267,8 @@ function norm(j){const b=blank();
   // 種別：形を整える（保存データに無ければ初期の6種類）。各種別にページの設定を用意し、一覧に無い種別の頒布物は「既刊」へ
   {const seen=new Set(),src=Array.isArray(j.design&&j.design.kinds)?j.design.kinds:[];
     s.design.kinds=src.filter(k=>k&&/^[\w-]+$/.test(String(k.id))&&!seen.has(String(k.id))&&seen.add(String(k.id)))
-      .map(k=>({id:String(k.id),n:String(k.n==null?'':k.n),c:/^#[0-9a-f]{6}$/i.test(k.c)?k.c:'',bs:BSID.has(k.bs)?k.bs:'',io:!!k.io,ap:String(k.ap==null?'':k.ap),it:!!k.it,side:!!k.side,hb:k.hb!==false,sz:kv(k,'sz'),bg:kv(k,'bg'),pl:kv(k,'pl'),ll:kv(k,'ll')}));
+      .map(k=>({id:String(k.id),n:String(k.n==null?'':k.n),c:/^#[0-9a-f]{6}$/i.test(k.c)?k.c:'',bs:BSID.has(k.bs)?k.bs:'',io:!!k.io,ap:String(k.ap==null?'':k.ap),it:!!k.it,side:!!k.side,hb:k.hb!==false,lc:lnHx(k.lc),lw:lnW(k.lw),sz:kv(k,'sz'),bg:kv(k,'bg'),pl:kv(k,'pl'),ll:kv(k,'ll')}));
+    s.items.forEach(i=>{i.lcol=lnHx(i.lcol);i.lw=lnW(i.lw);});
     if(!s.design.kinds.length)s.design.kinds=mkKinds();
     s.design.kinds.forEach(k=>{if(!s.design.pg[k.id])s.design.pg[k.id]=1;});
     const ids=new Set(s.design.kinds.map(k=>k.id)),fb=fbKind(s.design).id;s.items.forEach(i=>{if(!ids.has(i.kind))i.kind=fb;});}
@@ -1333,7 +1347,6 @@ const fillMemo=new Map(); // 「空きを自動で埋める」で決めた列の
 function build(S,M,page){
   const d=S.design,I=S.info,P=paperOf(d),W=P.w,H=P.h,T=getTheme(d),u=Math.min(W,H)/210,ops=[];let warn='';
   const STEP=.45,DY=.06; // 表紙を「少し重ねる」ときのずらし幅（表紙幅比）と縦のずれ（高さ比）
-  const BLW=d.blw/100; // 箱の枠線の太さの倍率（100％ なら 1、0 なら枠線なし）
   const LK=LOOKID.has(d.look)?d.look:''; // デザインの雰囲気（空＝デフォルト）
   const items=S.items.filter(i=>pageOf(i,d)===(page||1));
   // 文字サイズ倍率（%）と文字色の上書き
@@ -1709,7 +1722,7 @@ function build(S,M,page){
     if(n){const fan=it.iarr==='fan',gap=.8*u,L=coverFit(ims.map((m,k)=>imgAsp(imgId(it,k))||.74),fan,w,ah,gap,+it.nv||0,omEx(it),+it.ir||0);
       A={x:x+(w-L.bw)/2,y:y+(ah-L.bh)/2,w:L.bw,h:L.bh};drawCovers(it,ims,L,fan,A.x,A.y,gap,'表紙：'+nm,nm);}
     else{const bc=it.bcol||T.card,fz=Math.min(4*u*FS.title*pc(it.fs)*pc(it.fsT),w/6.5);
-      const z=(cons?.6:.3)*u,t=z*BLW,e=Math.max(0,t-z)/2,fc=cons&&!it.bcol?mix(bc,K.c||T.sub,.1):bc,sc=cons?(K.c||T.sub):T.line; // 太くした分は内側へ
+      const LN=lineOf(d,K,it),z=(cons?.6:.3)*u,t=z*LN.w,e=Math.max(0,t-z)/2,fc=cons&&!it.bcol?mix(bc,K.c||T.sub,.1):bc,sc=LN.c||(cons?(K.c||T.sub):T.line); // 太くした分は内側へ
       if(e>0)R(x,y,w,ah,fc,{r:1.5*u,a:cardA,g:'箱：'+nm});R(x+e,y+e,w-2*e,ah-2*e,e>0?null:fc,{r:Math.max(0,1.5*u-e),stroke:t>0?sc:null,sw:t,a:cardA,g:'箱：'+nm});
       const ls=wrap(tt,w-3*u-4*e,fz,4,1,null,2*u);ls.forEach((l,i)=>X(l,x+w/2,y+ah/2+(i-(ls.length-1)/2)*fz*1.24+fz*.35,fz,it.tcol||T.ink,{al:'c',cat:'title',keep:!!it.tcol,ia,g:'タイトル：'+nm}));}
     // バッジ（R18・残りわずか・委託）は表紙の左上に重ねる
@@ -1719,9 +1732,10 @@ function build(S,M,page){
     if(it.sold){R(A.x,A.y,A.w,A.h,'#000000',{r:1*u,a:.55,L:4,g:'完売：'+nm});const s3=Math.min(A.w/2.6,A.h/3,22*u);X('完売',A.x+A.w/2,mid(A.y,A.h,s3),s3,'#ffffff',{al:'c',L:4,g:'完売：'+nm});}
     BK=null;}
   // 箱を描く。戻り値 r：角の丸み、ins：中身を内側へ寄せる量 [左,上,右,下]。fr：その箱だけの画像 {id,name,fit}（無ければデザインタブの透過素材）
-  function boxDraw(st,x,y,w,h,bc,kc,isNew,G,fr){ // isNew：強調する（新刊・委託）
-    const lc=isNew?kc:T.line,lw=(isNew?.8:.35)*u,ins=[0,0,0,0];
-    // 枠線の太さ（d.blw ％）。th(z)：ふだんの太さ z に ％ を掛けた太さ。more(z)：ふだんより太くなった分。隣の箱とぶつからないよう、太くなった分は箱の内側へ伸ばし、中身もその分だけ内側へ寄せる
+  function boxDraw(st,x,y,w,h,bc,kc,isNew,G,fr,LN){ // isNew：強調する（新刊・委託）。LN：枠線の指定（lineOf）
+    const BLW=LN.w,ik=LN.c||T.ink,kl=LN.c||kc,lc=LN.c||(isNew?kc:T.line), // ik：墨の線、kl：種別の色の線
+      lw=(isNew?.8:.35)*u,ins=[0,0,0,0];
+    // 枠線の太さ。th(z)：ふだんの太さ z に ％ を掛けた太さ。more(z)：ふだんより太くなった分。隣の箱とぶつからないよう、太くなった分は箱の内側へ伸ばし、中身もその分だけ内側へ寄せる
     const th=z=>Math.min(z*BLW,Math.max(z,Math.min(w,h)*.12)),more=z=>Math.max(0,th(z)-z);
     const line=(q,rad,stroke,z,o)=>{const t=th(z),e=more(z)/2;if(t>0)R(x+q+e,y+q+e,w-2*(q+e),h-2*(q+e),null,Object.assign({r:Math.max(0,rad-e),stroke,sw:t,g:G},o));}; // q：箱の端から線までの距離
     const box=(rad,stroke,z,o)=>{ // 塗りと枠線。箱の濃さを下げているときは、枠線は薄くしない
@@ -1729,26 +1743,26 @@ function build(S,M,page){
       else R(x,y,w,h,bc,{r:rad,stroke,sw:z,g:G});
       if(stroke)ins.fill(more(z));};
     if(st==='sq'){box(0,lc,lw);return{r:0,ins};}
-    if(st==='shadow'){const o=1.3*u;R(x+o,y+o,w,h,isNew?kc:T.ink,{r:0,g:G});box(0,T.ink,.5*u);return{r:0,ins};}
+    if(st==='shadow'){const o=1.3*u;R(x+o,y+o,w,h,isNew?kc:T.ink,{r:0,g:G});box(0,ik,.5*u);return{r:0,ins};}
     if(st==='double'){const g=1.1*u,z=(isNew?.6:.4)*u,m=more(z);box(1.2*u,lc,z);line(g+m,.6*u,lc,.25*u);ins.fill(g*.8+m+more(.25*u));return{r:1.2*u,ins};}
-    if(st==='band'){const bh=Math.min(h*.2,2.6*u);box(0,kc,.45*u);R(x,y,w,bh,kc,{r:0,g:G});ins[1]=Math.max(bh,ins[1]);return{r:0,ins};}
-    if(st==='left'){const bw=th(1.8*u);box(0,null,0);if(bw>0)R(x,y,bw,h,kc,{r:0,g:G});ins[0]=Math.max(1.8*u,bw);return{r:0,ins};}
+    if(st==='band'){const bh=Math.min(h*.2,2.6*u);box(0,kl,.45*u);R(x,y,w,bh,kl,{r:0,g:G});ins[1]=Math.max(bh,ins[1]);return{r:0,ins};}
+    if(st==='left'){const bw=th(1.8*u);box(0,null,0);if(bw>0)R(x,y,bw,h,kl,{r:0,g:G});ins[0]=Math.max(1.8*u,bw);return{r:0,ins};}
     if(st==='corner'){box(0,null,0);const L=Math.min(w,h)*.2,t=th(.7*u);
       if(t>0)[[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]].forEach(([cx,cy,sx,sy])=>{
-        R(sx>0?cx:cx-L,sy>0?cy:cy-t,L,t,kc,{r:0,g:G});R(sx>0?cx:cx-t,sy>0?cy:cy-L,t,L,kc,{r:0,g:G});});
+        R(sx>0?cx:cx-L,sy>0?cy:cy-t,L,t,kl,{r:0,g:G});R(sx>0?cx:cx-t,sy>0?cy:cy-L,t,L,kl,{r:0,g:G});});
       ins.fill(Math.max(.7*u,t));return{r:0,ins};}
-    if(st==='dash'){const rad=2.5*u,z=(isNew?.6:.4)*u,k=Math.max(1,BLW/2);box(rad,null,0);line(0,rad,isNew?kc:T.sub,z,{dash:[1.6*u*k,1.1*u*k]});ins.fill(more(z));return{r:rad,ins};}
+    if(st==='dash'){const rad=2.5*u,z=(isNew?.6:.4)*u,k=Math.max(1,BLW/2);box(rad,null,0);line(0,rad,LN.c||(isNew?kc:T.sub),z,{dash:[1.6*u*k,1.1*u*k]});ins.fill(more(z));return{r:rad,ins};}
     // デザインの雰囲気と同じ5種類の箱（中のバッジ・価格・完売の描き方は card が BOXLOOK で変える）
-    if(st==='print'){if(isNew)R(x+1.3*u,y+1.3*u,w,h,T.ink,{g:G});box(0,T.ink,.5*u);return{r:0,ins};} // 紙もの：四角・墨の線。新刊はベタの影
+    if(st==='print'){if(isNew)R(x+1.3*u,y+1.3*u,w,h,T.ink,{g:G});box(0,ik,.5*u);return{r:0,ins};} // 紙もの：四角・墨の線。新刊はベタの影
     if(st==='pop'){const n=Math.min(5*u,w*.14,h*.25),hr=.9*u,t=th(1*u); // 値札：右上を切り欠き、穴をあけ、下に太い線
-      PG([[x,y],[x+w-n,y],[x+w,y+n],[x+w,y+h],[x,y+h]],bc,{a:cardA,g:G});if(t>0)R(x,y+h-t,w,t,T.ink,{g:G});
+      PG([[x,y],[x+w-n,y],[x+w,y+n],[x+w,y+h],[x,y+h]],bc,{a:cardA,g:G});if(t>0)R(x,y+h-t,w,t,ik,{g:G});
       R(x+w-n*.62-hr,y+n*.62-hr,2*hr,2*hr,T.bg,{r:hr,stroke:T.ink,sw:.25*u,g:G});ins[2]=n*.3;ins[3]=Math.max(1*u,t);return{r:0,ins};}
-    if(st==='retro'){box(0,T.ink,.25*u);const L=Math.min(w,h)*.12,m=more(.25*u),t=th(.55*u),e=.8*u+m; // レトロ：細い線と、左上・右下の角飾り
-      if(t>0){R(x+e,y+e,L,t,T.ink,{g:G});R(x+e,y+e,t,L,T.ink,{g:G});R(x+w-e-L,y+h-e-t,L,t,T.ink,{g:G});R(x+w-e-t,y+h-e-L,t,L,T.ink,{g:G});}ins.fill(1*u+m+more(.55*u));return{r:0,ins};}
+    if(st==='retro'){box(0,ik,.25*u);const L=Math.min(w,h)*.12,m=more(.25*u),t=th(.55*u),e=.8*u+m; // レトロ：細い線と、左上・右下の角飾り
+      if(t>0){R(x+e,y+e,L,t,ik,{g:G});R(x+e,y+e,t,L,ik,{g:G});R(x+w-e-L,y+h-e-t,L,t,ik,{g:G});R(x+w-e-t,y+h-e-L,t,L,ik,{g:G});}ins.fill(1*u+m+more(.55*u));return{r:0,ins};}
     if(st==='note'){R(x,y,w,h,'#000000',{a:.22,blur:.5*u,ko:[x,y,w,h],g:G.replace(/^箱：/,'箱の影：')});box(0,null,0); // ノート：紙を貼ったような影と、マスキングテープ
       const tc=['#78aad2','#f0c85a','#e88c78'][[...G].reduce((a,c)=>a+c.charCodeAt(0),0)%3],tw2=Math.min(14*u,w*.32);
       R(x+Math.min(4*u,w*.08),y-1.7*u,tw2,3.6*u,tc,{a:.55,rot:-5,g:G.replace(/^箱：/,'テープ：')});ins[1]=.8*u;return{r:0,ins};}
-    if(st==='news'){const t1=th(.6*u),t2=th(.3*u),m=more(.3*u);if(isNew&&t1>0)R(x,y,w,t1,T.ink,{g:G});if(t2>0)R(x,y+h-.15*u-m,w,t2,T.ink,{a:.4,g:G});if(isNew)ins[1]=more(.6*u);ins[3]=m;return{r:0,ins};} // 新聞：箱は描かず、下に細い罫（新刊は上にも太い罫）
+    if(st==='news'){const t1=th(.6*u),t2=th(.3*u),m=more(.3*u);if(isNew&&t1>0)R(x,y,w,t1,ik,{g:G});if(t2>0)R(x,y+h-.15*u-m,w,t2,ik,{a:LN.c?1:.4,g:G});if(isNew)ins[1]=more(.6*u);ins[3]=m;return{r:0,ins};} // 新聞：箱は描かず、下に細い罫（新刊は上にも太い罫）
     if(st==='frame'){const Fr=d.bframe,cm=Math.max(.5,+Fr.cm||5)*u,D=d.bsh;
       // 箱の影（デザインタブ「透過素材・箱の画像の箱に影を付ける」）：箱の形の影を右下へずらしてぼかし、箱の外側にだけ出す
       if(D&&D.on){const off=Math.max(0,Math.min(10,+D.d||0))*u;R(x+off,y+off,w,h,D.c||'#000000',{a:alp(D.a),blur:Math.max(0,Math.min(10,+D.b||0))*u,ko:[x,y,w,h],g:G.replace(/^箱：/,'箱の影：')});}
@@ -1766,7 +1780,7 @@ function build(S,M,page){
     // この箱だけの画像（frImg）があれば、全体・種別のデザインに関係なくその画像を使う（frFit：nine＝枠として9スライス、cover＝背景として敷く。frA：濃さ ％）
     const fr=it.frImg?{id:imgId(it,'fr'),name:it.frName||'',fit:it.frFit==='cover'?'cover':'nine',a:alp(it.frA)}:null;
     const st=fr?'frame':boxStyleOf(d,K,it),BL=BOXLOOK[st]||{};
-    const r=boxDraw(st,x,y,w,h,cons&&!it.bcol?mix(bc,kc,.1):bc,kc,isNew||cons,'箱：'+nm,fr),ins=r.ins;
+    const r=boxDraw(st,x,y,w,h,cons&&!it.bcol?mix(bc,kc,.1):bc,kc,isNew||cons,'箱：'+nm,fr,lineOf(d,K,it)),ins=r.ins;
     const p=Math.min(w,h)*.06+1.2*u;let tx=x+p+ins[0],ty=y+p+ins[1],tw=w-2*p-ins[0]-ins[2],th=h-2*p-ins[1]-ins[3],kw=0,kh=0; // kw/kh：表紙が100％のときの文字の場所（文字サイズ固定モード用）
     const ims=cvsOf(it),omx=omEx(it);
     if(ims.length>1||omx){
@@ -2057,7 +2071,7 @@ function draw(){
     const ne=$('.kn',r),t=kCount(k.id)+'点';if(ne.textContent!==t)ne.textContent=t;
     const ci=$('[data-kf=c]',r);if(!k.c&&document.activeElement!==ci){const v=kDef(k.id,T);if(ci.value!==v)ci.value=v;}});}
   if(arDrag)arPaint(fitSc*dpr,dpr);
-  fillUI(B);arUI(B);resUI();poUI();
+  fillUI(B);arUI(B);resUI();poUI();updLn();
   $('#stat').textContent=paperOf(S.design).n+(S.design.bleed?'＋塗り足し'+S.design.bleedW+'mm':'')+(isPo(S.design)?'　ポスター':'　頒布物 '+S.items.length+' 点');
   $('#warn').textContent=imgErr||B.warn;persist();checkpoint();renderLayers();foldUI();
 }
@@ -2364,13 +2378,14 @@ function updProps(h){$$('.bz[data-id]',list).forEach(updBz); // 頒布物タブ�
   $('#pMode').textContent=!h||many?'':(h.hid?'非表示・':'')+(h.lock?'ロック中・':'')+(S.design.free[h.key]?'手動配置':'自動配置');
   const th=getTheme(S.design),ink=th.ink,fi=$('[data-i=fs]',props),ci=$('[data-i=tcol]',props),ai=$('[data-i=ta]',props);
   {const bi=$('[data-i=bcol]',props);bi.disabled=!it;bi.value=it&&it.bcol||th.card;}
+  {const c=$('[data-i=lcol]',props),w=$('[data-i=lw]',props),d=S.design,K=it&&kOf(d,it.kind);c.disabled=w.disabled=!it;c.value=it?it.lcol||K.lc||lineDef(d,K,it):th.line;if(document.activeElement!==w)w.value=it?lnW(it.lw):'';w.placeholder=it?Math.round(lineOf(d,K).w*100):'';}
   {const bs=$('#pBs');bs.disabled=!it;if(document.activeElement!==bs)bs.value=it&&it.bs||'';}
   {const ii=$('[data-i=is]',props);const on=!!it&&(!!it.img||(S.design.ph&&!kOf(S.design,it.kind).io));ii.disabled=!on;if(document.activeElement!==ii)ii.value=on?(+it.is||100):'';
     const n=$('#pIsN'),t=many?'':capMsg(h);n.hidden=!t;n.textContent=t;}
   ai.disabled=!it;if(document.activeElement!==ai)ai.value=it?(it.ta===''||it.ta==null?100:+it.ta):'';
   fi.disabled=ci.disabled=!it;if(document.activeElement!==fi)fi.value=it?(+it.fs||100):'';ci.value=it&&it.tcol||ink;
   FE.forEach(f=>{const e=$(`[data-i=${f}]`,props);e.disabled=!it;if(document.activeElement!==e)e.value=it?(+it[f]||100):'';});
-  $('#pTxt').disabled=its.every(it=>!it.tcol&&!it.bcol&&(it.ta==null||+it.ta===100)&&['fs','is'].concat(FE).every(f=>(+it[f]||100)===100));
+  $('#pTxt').disabled=its.every(it=>!it.tcol&&!it.bcol&&!it.lcol&&lnW(it.lw)===''&&(it.ta==null||+it.ta===100)&&['fs','is'].concat(FE).every(f=>(+it[f]||100)===100));
   const U=many&&L.length?boxOf(L):null; // 複数：X・Y は全体の左上、W・H は揃っているときだけ出す
   $$('.pb .lf',props).forEach(e=>{const t=e.textContent.replace(/^(この|選んだ)箱/,many?'選んだ箱':'この箱');if(e.textContent!==t)e.textContent=t;});
   $$('input[data-p]',props).forEach(i=>{const k=i.dataset.p,wh=k==='w'||k==='h',R=L.filter(x=>x.rs);i.disabled=!L.length||(wh&&!R.length);
@@ -2383,11 +2398,13 @@ props.addEventListener('change',e=>{const k=e.target.dataset.p,h=selHit(),v=pars
 props.addEventListener('input',e=>{const k=e.target.dataset.i;if(k)selItems().forEach(it=>propIn(e,k,it));}); // 複数選んでいるときは、選んだ頒布物すべてに効かせる
 function propIn(e,k,it){
   if(PCT[k]){const v=+e.target.value;if(!v)return;it[k]=Math.max(PCT[k][0],Math.min(PCT[k][1],v));syncF(it,k);}
-  else if(k==='ta'){if(e.target.value==='')return;it.ta=Math.max(0,Math.min(100,+e.target.value||0));}else it[k]=e.target.value;
+  else if(k==='ta'){if(e.target.value==='')return;it.ta=Math.max(0,Math.min(100,+e.target.value||0));}else if(k==='lw')it.lw=lnW(e.target.value);else it[k]=e.target.value;
+  if(k==='lw'||k==='lcol')syncLn(it);
   if(k==='bs'){const e2=$(`details[data-id="${it.id}"] [data-f=bs]`,list);if(e2)e2.value=it.bs;updIsec(it,$(`details.it[data-id="${it.id}"]`,list));}schedule();}
 // 頒布物タブ側の同じ欄（表紙画像の大きさ・文字サイズ）にも反映する
 const syncF=(it,f)=>{const e=$(`details[data-id="${it.id}"] [data-f=${f}]`,list);if(e)e.value=+it[f]||100;};
-$('#pTxt').addEventListener('click',()=>{selItems().forEach(it=>{it.tcol='';it.ta=100;it.bcol='';['fs','is'].concat(FE).forEach(f=>{it[f]=100;syncF(it,f);});schedule();});});
+const syncLn=it=>{const r=$(`details[data-id="${it.id}"]`,list);if(!r)return;$('[data-f=lcol]',r).value=it.lcol||'#000000';$('[data-f=lw]',r).value=lnW(it.lw);updIsec(it,r);};
+$('#pTxt').addEventListener('click',()=>{selItems().forEach(it=>{it.tcol='';it.ta=100;it.bcol='';it.lcol='';it.lw='';syncLn(it);['fs','is'].concat(FE).forEach(f=>{it[f]=100;syncF(it,f);});schedule();});});
 $('#fBg').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{S.design.bg.img=await readImg(f);S.design.bg.name=f.name;}catch(x){setErr((x&&x.message)||'画像を読めませんでした');}fillForm();schedule();});
 $('#bBgX').addEventListener('click',()=>{S.design.bg.img='';S.design.bg.name='';fillForm();schedule();});
@@ -2419,12 +2436,22 @@ function renderKindLay(){$('#kindLay').innerHTML=S.design.kinds.map((k,i)=>`<div
 $('#kindLay').addEventListener('input',e=>{const f=e.target.dataset.ko,r=e.target.closest('.kl'),k=r&&S.design.kinds.find(x=>x.id===r.dataset.id);if(!f||!k)return;
   k[f]=e.target.type==='checkbox'?e.target.checked:e.target.value;if(f==='io')renderKindLay();schedule();});
 // 種別の一覧から作る選択欄をまとめて作り直す（ページ分け・種別ごとの箱のデザイン・追加するときの種別）
-function kindViews(){renderPgmap();renderBsKinds();renderBulkKind();renderKindLay();renderKindSize();}
+function kindViews(){renderPgmap();renderBsKinds();renderLnKinds();renderBulkKind();renderKindLay();renderKindSize();}
 function renderPgmap(){const d=S.design;$('#pgmap').innerHTML=d.kinds.map(k=>`<label>${esc(kName(k))}<select data-k="design.pg.${k.id}">${[1,2].map(p=>`<option value="${p}" ${(+d.pg[k.id]||1)===p?'selected':''}>${p}枚目</option>`).join('')}</select></label>`).join('');}
 // 箱のデザイン：全体の選択肢と、種別ごとの上書き（種別の id で持つので、並べ替えても崩れない）
 $('#selBs').innerHTML=BOX_STYLES.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join('');
 $('#pBs').innerHTML=bsOpts('');
 $('#selLook').innerHTML=LOOKS.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join('');
+// 種別ごとの枠線
+function renderLnKinds(){$('#lnKinds').innerHTML=S.design.kinds.map(k=>`<div class="lnr" data-id="${k.id}"><span class="kd k-${k.id}" style="${chipCss(k.id)}">${esc(kName(k))}</span><input type="color" data-ln="lc" title="この種別の枠線の色" aria-label="${esc(kName(k))}の枠線の色"><input type="number" min="0" max="500" step="10" data-ln="lw" value="${lnW(k.lw)}" title="この種別の枠線の太さ ％（空欄＝全体と同じ、0＝枠線なし）" aria-label="${esc(kName(k))}の枠線の太さ ％"><button type="button" data-lnx title="色と太さを元に戻す" aria-label="${esc(kName(k))}の枠線を元に戻す">戻</button></div>`).join('');updLn();}
+const lnKEl=$('#lnKinds'),lnKind=e=>{const r=e.target.closest('.lnr');return r&&S.design.kinds.find(k=>k.id===r.dataset.id);};
+lnKEl.addEventListener('input',e=>{const k=lnKind(e),f=e.target.dataset.ln;if(!k||!f)return;k[f]=f==='lw'?lnW(e.target.value):e.target.value;schedule();});
+lnKEl.addEventListener('click',e=>{const k=lnKind(e);if(!k||e.target.dataset.lnx==null)return;k.lc='';k.lw='';$('[data-ln=lw]',e.target.closest('.lnr')).value='';schedule();});
+lnKEl.addEventListener('change',e=>{const k=lnKind(e);if(k&&e.target.dataset.ln==='lw')e.target.value=lnW(k.lw);}); // 範囲外の数は直して見せる
+// 枠線の欄（種別ごと・箱ごと）に、今の色と、空欄のときに使われる太さを出す
+const lnPaint=(c,w,x,v,def,own,ph)=>{const z=v||def;if(document.activeElement!==c||!v){if(c.value!==z)c.value=z;}if(w){const t=String(ph);if(w.placeholder!==t)w.placeholder=t;}if(x)x.disabled=!own;};
+function updLn(){const d=S.design;$$('.lnr',lnKEl).forEach(r=>{const k=d.kinds.find(x=>x.id===r.dataset.id);if(k)lnPaint($('[data-ln=lc]',r),$('[data-ln=lw]',r),$('button',r),k.lc,lineDef(d,k),k.lc||lnW(k.lw)!=='',d.blw);});
+  $$('details.it .lnr',list).forEach(r=>{const it=S.items.find(x=>x.id===r.dataset.id);if(!it)return;const K=kOf(d,it.kind);lnPaint($('[data-f=lcol]',r),$('[data-f=lw]',r),$('button',r),it.lcol,K.lc||lineDef(d,K,it),it.lcol||lnW(it.lw)!=='',Math.round(lineOf(d,K).w*100));});}
 function renderBsKinds(){$('#bsKinds').innerHTML=S.design.kinds.map(k=>`<label>${esc(kName(k))}<select data-bk="${k.id}"><option value="">全体と同じ</option>${BOX_STYLES.map(b=>`<option value="${b[0]}" ${k.bs===b[0]?'selected':''}>${b[1]}</option>`).join('')}</select></label>`).join('');}
 $('#bsKinds').addEventListener('change',e=>{const k=S.design.kinds.find(x=>x.id===e.target.dataset.bk);if(!k)return;k.bs=e.target.value;schedule();});
 $('#fFrame').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -2587,7 +2614,7 @@ ${isec(it,'fs','文字サイズ',`<div class="cap">この頒布物の文字サ�
 const isecInfo=(it,g)=>{if(g==='img'){const n=imgsOf(it).length;return n?n+'枚':'なし';}
   if(g==='om'){const t=String(it.om||'').trim();return t||(it.omImg?'表紙あり':'なし');}
   if(g==='etc'){const a=[String(it.ex||'').trim(),String(it.cs||'').trim()&&'委託：'+String(it.cs).trim(),it.pg?it.pg+'枚目':''].filter(Boolean);return a.join('・')||'なし';}
-  if(g==='box'){const b=BOX_STYLES.find(x=>x[0]===it.bs);return [b?b[1]:'種別・全体と同じ',it.frImg?'箱の画像あり':''].filter(Boolean).join('・');}
+  if(g==='box'){const b=BOX_STYLES.find(x=>x[0]===it.bs);return [b?b[1]:'種別・全体と同じ',it.lcol||lnW(it.lw)!==''?'枠線':'',it.frImg?'箱の画像あり':''].filter(Boolean).join('・');}
   if(g==='fs'){const a=[['fsT','題'],['fsP','価'],['fsS','仕'],['fsD','説']].filter(([f])=>(+it[f]||100)!==100).map(([f,n])=>n+(+it[f])+'％');return a.join(' ')||'100％';}
   return'';};
 const isec=(it,g,t,html)=>`<details class="isec" data-g="${g}" ${isecOpen(g)?'open':''}><summary>${t}<i>${esc(isecInfo(it,g))}</i></summary><div class="ib">${html}</div></details>`;
@@ -2605,7 +2632,7 @@ const omHtml=it=>`<div class="cap">おまけ（セットの特典本など。表
 <div class="row omr"><label>おまけの名前<input data-f="om" value="${esc(it.om||'')}" placeholder="おまけ本"></label>
 <div class="ims">${it.omImg?`<div class="imc"><img src="${srcOf(it.omImg)}" alt=""><span class="nm" title="${esc(it.omName||'')}">${esc(it.omName||'')||'（名前なし）'}</span><span class="imb"><button type="button" data-a="omX" title="外す" aria-label="おまけの表紙を外す">✕</button></span></div>`:`<label class="fbtn imadd">おまけの表紙<input type="file" accept="image/*,.psd,.psb" data-f="omImg"></label>`}</div></div>`;
 // この箱だけの画像：選ぶと、全体・種別の箱のデザインに関係なくこの画像を使う。使い方（frFit）は 枠＝9スライス / 背景＝箱いっぱいに敷く。濃さ（frA）は箱ごと（角の範囲・大きさ・塗りはデザインタブの透過素材と共通）
-const frHtml=it=>`<div class="bz" data-id="${it.id}">${bzHtml()}</div><div class="cap">この箱だけの大きさ（大きさ 100％＝自動配置の大きさ）。変えると手動配置になり、ほかの箱は動きません。プレビューで箱をダブルクリックすると自動配置に戻ります</div><label>この箱のデザイン<select data-f="bs">${bsOpts(it.bs||'')}</select></label><div class="cap">箱の画像（この箱だけ。デザインタブの「箱のデザイン」より優先します。<b>枠</b>：透過素材の四隅を保って伸ばす／<b>背景</b>：箱いっぱいに敷く）</div>
+const frHtml=it=>`<div class="bz" data-id="${it.id}">${bzHtml()}</div><div class="cap">この箱だけの大きさ（大きさ 100％＝自動配置の大きさ）。変えると手動配置になり、ほかの箱は動きません。プレビューで箱をダブルクリックすると自動配置に戻ります</div><label>この箱のデザイン<select data-f="bs">${bsOpts(it.bs||'')}</select></label><div class="cap">この箱の枠線（色と太さ ％。太さが空欄なら種別・全体と同じ、0 で枠線なし）</div><div class="lnr" data-id="${it.id}"><span class="lnn">枠線</span><input type="color" data-f="lcol" value="${it.lcol||'#000000'}" aria-label="この箱の枠線の色"><input type="number" min="0" max="500" step="10" data-f="lw" value="${lnW(it.lw)}" aria-label="この箱の枠線の太さ ％"><button type="button" data-a="lnX" title="色と太さを元に戻す" aria-label="この箱の枠線を元に戻す">戻</button></div><div class="cap">箱の画像（この箱だけ。デザインタブの「箱のデザイン」より優先します。<b>枠</b>：透過素材の四隅を保って伸ばす／<b>背景</b>：箱いっぱいに敷く）</div>
 <div class="ims">${it.frImg?`<div class="imc"><img src="${srcOf(it.frImg)}" alt=""><span class="nm" title="${esc(it.frName||'')}">${esc(it.frName||'')||'（名前なし）'}</span><span class="imb"><button type="button" data-a="frX" title="外す" aria-label="この箱の画像を外す">✕</button></span></div>`:`<label class="fbtn imadd">箱の画像を選ぶ<input type="file" accept="image/png,image/*,.psd,.psb" data-f="frImg"></label>`}</div>
 ${it.frImg?`<div class="row imrow"><label>使い方<select data-f="frFit"><option value="nine" ${it.frFit!=='cover'?'selected':''}>枠（9スライス）</option><option value="cover" ${it.frFit==='cover'?'selected':''}>背景（箱いっぱいに敷く）</option></select></label>
 <label title="0〜100％。下げると画像が淡くなり、上の文字が読みやすくなります">濃さ ％<input type="number" min="0" max="100" step="5" data-f="frA" value="${it.frA===''||it.frA==null?100:+it.frA}"></label></div>`:''}`;
@@ -2624,6 +2651,7 @@ list.addEventListener('input',async e=>{const f=e.target.dataset.f,it=itemOf(e.t
   if(f==='frA'){if(e.target.value==='')return;it.frA=Math.max(0,Math.min(100,+e.target.value||0));schedule();return;} // 箱の画像の濃さ（0％も可）
   if(f==='frImg'){const file=e.target.files[0];e.target.value='';if(!file)return;
     try{it.frImg=await readImg(file);it.frName=file.name;}catch(x){setErr(file.name+'：'+((x&&x.message)||'画像を読めませんでした'));}renderList();schedule();return;}
+  if(f==='lw'){it.lw=lnW(e.target.value);updIsec(it,e.target.closest('details.it'));schedule();return;} // 枠線の太さ（空欄＝指定なし、0＝枠線なし）
   if(f==='nv'){const v=Math.round(+e.target.value);it.nv=v>0?Math.min(IMG_MAX,v):0;schedule();return;} // 並べる枚数（空欄・0＝自動）
   if(f==='ir'){it.ir=Math.max(0,Math.min(5,+e.target.value||0));schedule();return;} // 段数（0＝自動）
   if(PCT[f]){const v=+e.target.value;if(v)it[f]=Math.max(PCT[f][0],Math.min(PCT[f][1],v));schedule();return;} // 表紙画像の大きさ・文字サイズ（％）
@@ -2641,6 +2669,7 @@ list.addEventListener('click',e=>{const ft=e.target.closest('.ft');if(ft){const 
   if(a==='up'||a==='down'){const same=S.items.filter(x=>!S.design.group||kOf(S.design,x.kind).id===kOf(S.design,it.kind).id),k=same.indexOf(it),t=a==='up'?k-1:k+1; // 種別の中で入れ替え
     if(t>=0&&t<same.length){const o=same[t],io=S.items.indexOf(o);S.items[i]=o;S.items[io]=it;}}
   if(a==='omX'){it.omImg='';it.omName='';}
+  if(a==='lnX'){it.lcol='';it.lw='';}
   if(a==='frX'){it.frImg='';it.frName='';}
   if(a==='imAll'){if(imsAll.has(it.id))imsAll.delete(it.id);else imsAll.add(it.id);renderList();return;} // 表示だけの切り替え（元に戻すの対象外）
   if(a==='imX'||a==='imL'){const n=+e.target.dataset.n,m=imgsOf(it);if(a==='imX')m.splice(n,1);else if(n>0)m.splice(n-1,0,m.splice(n,1)[0]);setImgs(it,m);}
