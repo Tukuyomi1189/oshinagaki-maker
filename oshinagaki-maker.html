@@ -621,7 +621,7 @@ body.view #cv{touch-action:auto}
 <ul>
 <li>箱が重なっているときは、選択中（青い点線）の箱が優先されます</li>
 <li>動かしていない箱は自動配置のまま。動かした箱は頒布物を増減しても位置が変わりません</li>
-<li>種別の中に動かした箱（大きさを変えた箱も含む）があると、見出し・小見出しの線はその種別の箱の右端までになります（箱を狭めても線だけ長く残りません）</li>
+<li>種別の中に動かした箱（大きさを変えた箱も含む）があると、見出し・小見出しは、その種別の箱の左端から右端までに合わせて動きます（箱を左右どちらから狭めても付いてきます）。箱を上から縮めたり上下に動かしたりしたときも、箱のすぐ上に付いてきます。見出し自体を手で動かしたときは、その位置のままです</li>
 <li>レイアウトタブの「すべて自動配置に戻す」で一括リセット。用紙サイズを変えたときも箱はリセットされます（自由テキストは位置を保ちます）</li>
 <li>レイアウトタブの「目安線を常に表示」で、余白と中央の線（水色）を出しっぱなしにできます。書き出しには出ません</li>
 <li>レイアウトタブの「プロパティパネルを表示」をオンにすると、選択中の箱の名前と X / Y / W / H（mm）が右上に出ます。数値を直接入力して位置や大きさを指定でき、箱の下にも大きさが表示されます。パネル右上の「×」で閉じられます（再表示はレイアウトタブから）。パネル右上の「▾」で折りたたむと、箱の名前だけの 1 行になります。パネルの「削除」で、選択中の頒布物・自由テキストを削除できます（文字や画像が入っているときは確認します。見出しは消せません）。スマホではこの設定に関係なく、箱をタップすると画面下からシートで表示されます。「×」で箱の選択を外して閉じます</li>
@@ -1299,6 +1299,17 @@ function build(S,M,page){
   // 同じ探し方を、高さの式（tot）を渡して使う（横に並べた種別があるときの段）
   const fitBy=(tot,U0)=>{let lo=0,hi=Math.max(U0,6*u)*4;if(tot(hi)<=bh)return hi;
     for(let i=0;i<22;i++){const mU=(lo+hi)/2;if(tot(mU)<=bh)lo=mU;else hi=mU;}return lo;};
+  // 頒布物 its の箱の範囲：l・r＝左端と右端、dt・db＝上端と下端が自動配置のときからどれだけ動いたか
+  const spanOfBoxes=its=>{const ids=new Set(its.map(it=>it.id)),a=hits.filter(h=>ids.has(h.key)),mn=f=>Math.min(...a.map(f)),mx=f=>Math.max(...a.map(f));
+    return{l:mn(h=>h.x),r:mx(h=>h.x+h.w),dt:mn(h=>h.y)-mn(h=>h.ay),db:mx(h=>h.y+h.h)-mx(h=>h.ay+h.ah)};};
+  // 描き終えた見出し（札・文字・つまみ・選択枠）を、箱の左端 l〜右端 r に合わせ、箱の上端が動いた分（dt）だけ上下にずらす。線（ln）はこのあと描く。fo：箱に付いて動く見出しの印（箱のドラッグ中に吸着の相手にしない）
+  const follow=(ln,l,r,dt)=>{const H2=hits.find(h=>h.key===ln.k),P=H2.hd&&H2.hd.pl,own=ops.filter(o=>o.k===ln.k),dx=F[ln.k]?0:l-H2.x,dy=F[ln.k]?0:Math.max(0,Math.min(H-H2.h,H2.y+dt))-H2.y;
+    if(dy){own.forEach(o=>{o.y+=dy;if(o.pts)o.pts=o.pts.map(q=>[q[0],q[1]+dy]);});H2.y+=dy;ln.y+=dy;if(ln.ap)ln.ap.y+=dy;if(P)P.y+=dy;}
+    if(dx){own.forEach(o=>{o.x+=dx;if(o.pts)o.pts=o.pts.map(q=>[q[0]+dx,q[1]]);});H2.x+=dx;ln.x+=dx;if(P)P.x+=dx;}
+    if(P){const b=Math.max(P.nat,r-H2.x),mx=Math.max(P.nat,b-(P.base-P.lim)),len=ln.pl?Math.max(P.nat,Math.min(mx,b*ln.pl)):P.len,dl=len-P.len; // 札の長さ（％）も、縮んだ幅に対する割合にする
+      if(dl){own.forEach(o=>{if(o.t==='rect')o.w+=dl;else if(o.al==='c')o.x+=dl/2;});ln.x+=dl;P.x+=dl;}
+      P.len=len;P.max=mx;P.base=P.lim=b;}
+    ln.e=r;ln.w=Math.max(0,r-ln.x);H2.w=Math.max(P?P.len:0,r-H2.x);H2.fo=true;};
   panels.forEach((pb,pi)=>{const bx=m+pi*(bw+pgap),ps=pb.flat(2),side=pb.some(b=>b.length>1),SG=5*u;let unit; // ps＝この段の見出し（上から順）、side＝横に並べたまとまりがある、SG＝横に並べた種別どうしのすき間
     ps.forEach(s=>{if(s.io){s.ioc=Math.max(+d.cols||1,3,Math.round((bw+g)/(30*u+g)));setC(s,s.ioc);}}); // 画像だけの種別は、表紙が縦長に収まる幅（ioc 列分）で左から並べる
     pb.forEach(b=>{if(b.length>1)b.forEach(col=>col.forEach(s=>{if(s.io)s.ioc=s.c;}));}); // 横に並べた画像だけの種別は、点数ぶんの列だけ使う
@@ -1320,7 +1331,9 @@ function build(S,M,page){
     const lns=[];
     // 見出し1つ分を描く（bx・bw はその見出しの左端と幅。横に並べていなければ段の左端と幅）
     // 縦の見出し（VH）：種別の見出しの箱を先に場所だけ取り（重なり順のため）、その種別の小見出しまで描き終えてから高さを決めて描く
-    let vb=null;const vbEnd=()=>{if(!vb)return;const b=vb;vb=null;const n0=ops.length,K=kOf(d,b.k),lab=kName(K),pl=kv(K,'pl')/100,h0=Math.max(VW,b.y1-b.y0),
+    let vb=null;const vbEnd=()=>{if(!vb)return;const b=vb;vb=null;
+      if(!F[b.key]){const its=ps.filter(t=>t.k===b.k).flatMap(t=>t.it);if(its.some(it=>F[it.id])){const q=spanOfBoxes(its);b.x=b.hit.x=Math.max(0,q.l-g-VW);b.y=b.hit.y=Math.max(0,b.y+q.dt);b.y0+=q.dt;b.y1+=q.db;b.hit.fo=true;}} // 動かした箱があれば、箱のすぐ左に付け、上端から下端までの高さにする
+      const n0=ops.length,K=kOf(d,b.k),lab=kName(K),pl=kv(K,'pl')/100,h0=Math.max(VW,b.y1-b.y0),
         hn=Math.min(h0,Array.from(lab).length*VW*.72+3*u+(b.ap?M(b.ap,VW*.42,1)+3*u:0)),h=pl?Math.max(h0*pl,hn):h0; // 札の長さ（％）。文字が入る長さより短くはしない
       b.hit.h=b.hit.ah=h;b.hit.hd={kid:b.k,pl:{ax:'y',x:b.x+VW/2,y:b.y+h,len:h,nat:hn,max:h0,base:h0}};BK=b.key;
       R(b.x,b.y,VW,h,K.c||T.band,{g:'見出し：'+lab});
@@ -1350,8 +1363,8 @@ function build(S,M,page){
         else if(LK==='news'){X(lab,q.x,mid(q.y,ph,ls)-.3*u,ls,pc===T.accent?T.accent:T.ink,{cat:'sec',g:G2});lx=q.x;lst='full';}
         else{R(q.x,q.y,pw,ph,pc,{r:ph/2,g:G2});X(lab,q.x+pw/2,mid(q.y,ph,ls),ls,on(pc),{al:'c',cat:'sec',g:G2});}
         // hd：プレビューでつかんで長さを変えるつまみ。len＝今の長さ、nat＝文字に合わせた長さ、max＝いちばん長くできる長さ、base＝100％の長さ
-        if(LK!=='pop'&&LK!=='news')hits[hits.length-1].hd={kid:s.k,pl:{ax:'x',x:q.x+pIn.len,y:LK==='note'?q.y+ph-.6*u:q.y+ph/2,len:pIn.len,nat:pIn.nat,max:Math.max(pIn.nat,pmax),base:bw}};
-        ln={i:ops.length,k:'sec:'+s.k,x:lx,y:lst==='full'?q.y+ph-.7*u:q.y+ph/2-.2*u,w:Math.max(0,q.x+bw-lx),e:q.x+bw,ll,t:lst==='full'?.7*u:.4*u,st:lst,g:G2,
+        if(LK!=='pop'&&LK!=='news')hits[hits.length-1].hd={kid:s.k,pl:{ax:'x',x:q.x+pIn.len,y:LK==='note'?q.y+ph-.6*u:q.y+ph/2,len:pIn.len,nat:pIn.nat,max:Math.max(pIn.nat,pmax),base:bw,lim:pmax}};
+        ln={i:ops.length,k:'sec:'+s.k,x:lx,y:lst==='full'?q.y+ph-.7*u:q.y+ph/2-.2*u,w:Math.max(0,q.x+bw-lx),e:q.x+bw,ll,pl,t:lst==='full'?.7*u:.4*u,st:lst,g:G2,
           ap:apStr&&{s:apStr,y:mid(q.y,ph,aps),size:aps,w:M(apStr,aps,1)+3*u,g:'まとめ価格：'+lab}};y+=s.hh;BK=null;}
       if(ln){ln.s=s;lns.push(ln);}
       const tH=s.io&&K.it?3.2*u*FS.title*2.7:0,ys=y; // tH：画像だけの種別でタイトルも出すときの、タイトルの高さ。ys：箱を並べ始める高さ
@@ -1368,8 +1381,9 @@ function build(S,M,page){
     pb.forEach(b=>{const y0=y;let y1=y0;b.forEach(col=>{y=y0;col.forEach(drawSec);vbEnd();y1=Math.max(y1,y);});y=y1;});
     // 手動で動かした・大きさを変えた箱があれば、線はその見出しの箱の右端まで（箱を狭めても線だけ長く残らない）。自動配置だけなら今までどおり段の幅いっぱい
     // 種別の見出しは、委託元ごとの小見出しの下の箱も含めて見る。差し込むと後ろの位置がずれるので、後ろの見出しから順に入れる
+    // 見出しの左端と高さも、同じ箱の左端・上端に合わせる（見出し自体を手で動かしているときは動かさない）
     for(let j=lns.length-1;j>=0;j--){const ln=lns[j],s=ln.s,its=s.sub?s.it:ps.filter(t=>t.k===s.k).flatMap(t=>t.it);
-      if(its.some(it=>F[it.id])){const ids=new Set(its.map(it=>it.id));let r=-Infinity;hits.forEach(h=>{if(ids.has(h.key))r=Math.max(r,h.x+h.w);});if(r>-Infinity){ln.e=Math.min(W,r);ln.w=ln.e-ln.x;}}
+      if(its.some(it=>F[it.id])){const b=spanOfBoxes(its);follow(ln,Math.max(0,b.l),Math.min(W,b.r),b.dt);}
       if(ln.st!=='no'&&ln.w>3*u){const H2=hits.find(h=>h.key===ln.k);if(H2)(H2.hd=H2.hd||{kid:s.k}).ll={ax:'x',x:ln.x+ln.w*ln.ll,y:ln.y+ln.t/2,len:ln.w*ln.ll,nat:0,max:ln.w,base:ln.w};}
       if(ln.ll<1&&ln.st!=='no'){ln.w=Math.max(0,ln.w)*ln.ll;ln.e=ln.x+ln.w;} // 線の長さ（％）。まとめ価格も線の右端に付いてくる
       const n0=ops.length,a=ln.ap,aw=a?a.w:0;BK=ln.k;
@@ -1823,7 +1837,7 @@ let guides=[];
 const pageM=B=>8*Math.min(B.W,B.H)/210;
 // 目安線の候補：用紙の余白・中央と、ほかの箱の端・中心
 const guideLines=key=>{const B=lastB,m=pageM(B),xs=[m,B.W/2,B.W-m],ys=[B.H/2];
-  for(const h of B.hits){if(h.key===key||h.hid)continue;xs.push(h.x,h.x+h.w/2,h.x+h.w);ys.push(h.y,h.y+h.h/2,h.y+h.h);}return{xs,ys};};
+  for(const h of B.hits){if(h.key===key||h.hid)continue;if(h.fo)continue;xs.push(h.x,h.x+h.w/2,h.x+h.w);ys.push(h.y,h.y+h.h/2,h.y+h.h);}return{xs,ys};};
 const snap1=(pts,lines)=>{let b=null;for(const p of pts)for(const l of lines){const d=l-p;if(Math.abs(d)<1.5&&(!b||Math.abs(d)<Math.abs(b.d)))b={d,l};}return b;};
 cv.addEventListener('pointerdown',e=>{if(!lastB||UI.view)return;const p=toMM(e),hd=hdlAt(p,e);
   if(hd){drag={key:sel,mode:hd.f,hd,kid:selHit().hd.kid,p,moved:false};cv.setPointerCapture(e.pointerId);cv.focus({preventScroll:true});schedule();return;} // 見出しの札・線のつまみ
