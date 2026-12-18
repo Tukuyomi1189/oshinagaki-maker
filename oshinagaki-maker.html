@@ -61,7 +61,7 @@ details.sec>summary:hover h2{color:var(--ac)}details.sec>.sb{padding:2px 2px 14p
 .sl{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:12px;color:var(--ink)}.sl span{flex:0 0 92px}.sl input[type=range]{flex:1;min-width:0;margin:0;accent-color:var(--ac)}.sl input[type=number]{width:64px;flex:none;margin:0;padding:3px 5px;text-align:right}
 .ks{border-top:1px dashed var(--ln);padding:8px 0 2px}.ks>.kd{display:inline-block;margin-bottom:6px}.hb1{display:inline-flex;align-items:center;gap:5px;margin:0 0 6px 10px;color:var(--ink)}.nob .sl:has([data-ks=pl]){opacity:.45}#props .hb1{margin:0 0 6px}#props .hb1 input{width:auto}#props .ksp .sl span{flex-basis:74px;white-space:nowrap}
 #props .bz,#props .ksp{margin:0 0 8px}#props .sl{gap:6px;margin:0 0 4px}#props .sl span{flex:0 0 56px;color:var(--ink)}#props .sl input[type=range]{padding:0}#props .sl input[type=number]{width:48px}
-#fillMsg button{display:block;margin-top:6px}input[type=number]:disabled{background:#eeebe6;color:var(--sub)}
+#arPick[aria-pressed=true]{outline:3px solid #0a84ff;outline-offset:1px}#fillMsg button{display:block;margin-top:6px}input[type=number]:disabled{background:#eeebe6;color:var(--sub)}
 h3.sh{font-size:12px;margin:14px 0 6px;color:var(--ink)}h3.sh:first-child{margin-top:4px}
 /* 頒布物の詳細の中の小さな折りたたみ */
 details.isec{border:1px solid var(--ln);border-radius:8px;margin:8px 0;background:rgba(255,255,255,.5)}
@@ -443,6 +443,17 @@ body.view #cv{touch-action:auto}
     <div class="row" id="pgmap"></div>
     </div></details>
     <details class="sec" data-sec="manual"><summary><h2>箱の手動調整</h2></summary><div class="sb">
+    <h3 class="sh">範囲とマス目を決めて並べ直す</h3>
+    <label>並べ直す頒布物<select id="arT"></select></label>
+    <div class="row">
+      <label>横のマス数<input type="number" id="arC" min="1" max="12" step="1" placeholder="自動"></label>
+      <label>縦のマス数<input type="number" id="arR" min="1" max="30" step="1" placeholder="自動"></label>
+    </div>
+    <div class="chk"><label><input type="checkbox" id="arS" checked>余ったマスは、箱の幅を広げて埋める</label></div>
+    <div class="bar"><button type="button" id="arPick" class="pri" aria-pressed="false">プレビューで範囲を選ぶ</button><button type="button" id="arGo">今の範囲で並べ直す</button></div>
+    <p class="note" id="arMsg" role="status" hidden></p>
+    <p class="note"><b>プレビューで範囲を選ぶ</b>を押して、プレビューの上を斜めにドラッグすると、選んだ種別の箱がその範囲の中に並びます。見出しは範囲のすぐ上に付きます。マス数が空欄なら、点数と範囲の形から自動で決めます。並べたあとにマス数を変えると、同じ範囲の中で並べ直します。<br>並べた箱は手動配置になります。ほかの種別の箱は動きません。「戻す」で元に戻せます。</p>
+    <h3 class="sh">1つずつ動かす</h3>
     <p class="note">プレビュー上で箱を<b>ドラッグ</b>して移動、<b>辺や角</b>をドラッグして大きさ変更（上下左右の辺はその方向だけ、角は縦横同時）（中の文字も追従）。見出しも動かせます。<br>ドラッグ中は、ほかの箱の端・中心や用紙の中央・余白に吸着し、<b>ピンクの目安線</b>が出ます（<b>Alt</b>で無効）。<b>Shift</b>を押しながら辺や角をドラッグすると、中心を保ったまま大きさが変わります。箱を選ぶと画面下に揃えボタンが出ます。矢印キーで1mm移動、<b>Shift＋矢印</b>でサイズ変更、<b>Ctrl</b>併用で0.5mm。<br><b>ダブルクリック</b>か <b>Delete</b> でその箱だけ自動配置に戻ります。用紙サイズを変えると箱の手動配置はリセットされます（自由テキストは新しい用紙のほぼ同じ位置に移ります）。</p>
     <div class="chk"><label><input type="checkbox" data-k="design.showProps">プロパティパネルを表示（選択中の箱の名前・位置・大きさ。数値入力可。スマホでは箱をタップすると自動で表示）</label></div>
     <div class="chk"><label><input type="checkbox" data-k="design.showGuides">目安線（余白・中央）を常に表示　※書き出しには出ません</label></div>
@@ -618,6 +629,7 @@ body.view #cv{touch-action:auto}
 <tr><th><kbd>Alt</kbd>＋ドラッグ</th><td>吸着と目安線を無効にする</td></tr>
 <tr><th>揃えボタン（画面下）</th><td>選択中の箱を 左揃え / 左右中央 / 右揃え / 幅いっぱい にする</td></tr>
 <tr><th>「位置を戻す」（画面下）／「位置だけ戻す」（プロパティパネル）</th><td>大きさはそのままで、位置だけ自動配置の場所に戻す</td></tr>
+<tr><th>範囲とマス目を決めて並べ直す</th><td>レイアウトタブの「箱の手動調整」で種別を選び、「プレビューで範囲を選ぶ」を押してプレビューの上を斜めにドラッグすると、その種別の箱が範囲の中に並びます。<b>横・縦のマス数</b>を入れるとその数で、空欄なら自動で決めます。並べたあとにマス数を変えると、同じ範囲で並べ直します。「余ったマスは、箱の幅を広げて埋める」をオフにすると、すべて同じ大きさのマスになり、余ったマスは空きます（オンでも、広げると表紙と文字の並び方が変わってしまう段は、広げずに中央へ寄せます）。並べた箱は手動配置になり、ほかの種別の箱は動きません（重なったときは知らせます）。ロックした箱は並べ直しません。<kbd>Esc</kbd> で範囲選びをやめます</td></tr>
 <tr><th>見出しの丸いつまみをドラッグ</th><td>見出しを選ぶと、札と線の右端に丸いつまみが出ます（レトロは縦の札の下端）。ドラッグで長さが変わり、ほかの箱の端に揃うと吸着します。札は文字の長さまで縮めると自動に戻ります。つまみをダブルクリックすると、その長さだけ初期値に戻ります。長さは種別ごとなので、委託元の小見出しの線も一緒に変わります</td></tr>
 <tr><th>「大きさ ％・幅 mm・高さ mm」のバー</th><td>その箱だけの大きさをバーか数値で変えます。頒布物タブの「箱の大きさ・見た目」と、プロパティパネルにあります。<b>大きさ</b>は自動配置のときを 100％ とし、縦横の比と中心を保ちます。変えた箱は手動配置になり、ほかの箱は動きません</td></tr>
 <tr><th>ダブルクリック / <kbd>Delete</kbd></th><td>その箱だけ自動配置に戻す（位置も大きさも）</td></tr>
@@ -1806,7 +1818,8 @@ function draw(){
   {const T=getTheme(S.design);$$('.kr',kindsEl).forEach(r=>{const k=S.design.kinds.find(x=>x.id===r.dataset.id);if(!k)return;
     const ne=$('.kn',r),t=kCount(k.id)+'点';if(ne.textContent!==t)ne.textContent=t;
     const ci=$('[data-kf=c]',r);if(!k.c&&document.activeElement!==ci){const v=kDef(k.id,T);if(ci.value!==v)ci.value=v;}});}
-  fillUI(B);
+  if(arDrag)arPaint(fitSc*dpr,dpr);
+  fillUI(B);arUI(B);
   $('#stat').textContent=PAPERS[S.design.paper].n+'　頒布物 '+S.items.length+' 点';
   $('#warn').textContent=imgErr||B.warn;persist();checkpoint();renderLayers();
 }
@@ -1891,15 +1904,16 @@ const half=v=>Math.round(v*2)/2;
 let guides=[];
 const pageM=B=>8*Math.min(B.W,B.H)/210;
 // 目安線の候補：用紙の余白・中央と、ほかの箱の端・中心
-const guideLines=key=>{const B=lastB,m=pageM(B),xs=[m,B.W/2,B.W-m],ys=[B.H/2];
-  for(const h of B.hits){if(h.key===key||h.hid)continue;if(h.fo)continue;xs.push(h.x,h.x+h.w/2,h.x+h.w);ys.push(h.y,h.y+h.h/2,h.y+h.h);}return{xs,ys};};
+const guideLines=key=>{ // key：除く箱（1つのキーか、キーの Set）
+  const B=lastB,m=pageM(B),xs=[m,B.W/2,B.W-m],ys=[B.H/2];
+  for(const h of B.hits){if(h.key===key||(key.has&&key.has(h.key))||h.hid)continue;if(h.fo)continue;xs.push(h.x,h.x+h.w/2,h.x+h.w);ys.push(h.y,h.y+h.h/2,h.y+h.h);}return{xs,ys};};
 const snap1=(pts,lines)=>{let b=null;for(const p of pts)for(const l of lines){const d=l-p;if(Math.abs(d)<1.5&&(!b||Math.abs(d)<Math.abs(b.d)))b={d,l};}return b;};
-cv.addEventListener('pointerdown',e=>{if(!lastB||UI.view)return;const p=toMM(e),hd=hdlAt(p,e);
+cv.addEventListener('pointerdown',e=>{if(!lastB||UI.view)return;if(arMode){arDown(e);return;}const p=toMM(e),hd=hdlAt(p,e);
   if(hd){drag={key:sel,mode:hd.f,hd,kid:selHit().hd.kid,p,moved:false};cv.setPointerCapture(e.pointerId);cv.focus({preventScroll:true});schedule();return;} // 見出しの札・線のつまみ
   const h=hitAt(p);sel=h?h.key:null;
   if(h){drag={key:h.key,mode:dirAt(h,p)||'mv',p,o:{x:h.x,y:h.y,w:h.w,h:h.h},moved:false};cv.setPointerCapture(e.pointerId);}
   cv.focus({preventScroll:true});schedule();});
-cv.addEventListener('pointermove',e=>{if(!lastB||UI.view)return;const p=toMM(e);
+cv.addEventListener('pointermove',e=>{if(!lastB||UI.view)return;if(arMode){arMove(e);return;}const p=toMM(e);
   if(!drag){const hd=hdlAt(p,e),h=hitAt(p);cv.style.cursor=hd?(hd.ax==='y'?'ns-resize':'ew-resize'):h?(CUR[dirAt(h,p)]||'move'):'default';return;}
   const dx=p.x-drag.p.x,dy=p.y-drag.p.y,o=drag.o;
   if(!drag.moved&&Math.hypot(dx,dy)<1)return;drag.moved=true;
@@ -1921,12 +1935,12 @@ cv.addEventListener('pointermove',e=>{if(!lastB||UI.view)return;const p=toMM(e);
     f={w,h:hh,x:c?cx2/2-w/2:Wd?o.x+o.w-w:o.x,y:c?cy2/2-hh/2:N?o.y+o.h-hh:o.y};
     if(c)gl.push(['x',cx2/2],['y',cy2/2]);}
   guides=gl;S.design.free[drag.key]=f;schedule();});
-const endDrag=()=>{drag=null;guides=[];schedule();};cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+const endDrag=e=>{if(arMode){arUp(e);return;}drag=null;guides=[];schedule();};cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
 // 用紙の外（プレビューの灰色の部分）をタップ・クリックしたら箱の選択を外す。
 // click を使うので、スクロールのためのドラッグでは外れない。スクロールバーの上は対象外
 $('#stage').addEventListener('click',e=>{const st=e.currentTarget;if(e.target!==st||!sel)return;
   if(e.offsetX>=st.clientWidth||e.offsetY>=st.clientHeight)return;sel=null;schedule();});
-cv.addEventListener('dblclick',e=>{if(UI.view)return;const hd=hdlAt(toMM(e),e);
+cv.addEventListener('dblclick',e=>{if(UI.view||arMode)return;const hd=hdlAt(toMM(e),e);
   if(hd){const kid=selHit().hd.kid,k=S.design.kinds.find(x=>x.id===kid);if(k){k[hd.f]=KSZ[hd.f][2];$$(`[data-kid="${kid}"]`).forEach(updKs);}schedule();return;} // つまみ：その長さだけ初期値に戻す
   const h=hitAt(toMM(e));if(h){delete S.design.free[h.key];schedule();}});
 cv.addEventListener('keydown',e=>{if(UI.view)return;const h=selHit();if(!h)return;
@@ -1942,6 +1956,60 @@ $('#al').addEventListener('click',e=>{const a=e.target.dataset.al,h=selHit();if(
   if(a==='l')f.x=m;if(a==='c')f.x=(lastB.W-f.w)/2;if(a==='r')f.x=lastB.W-m-f.w;
   if(a==='w'&&h.rs){f.x=m;f.w=lastB.W-2*m;}
   S.design.free[sel]=f;schedule();});
+/* ---------- 範囲とマス目を決めて並べ直す ---------- */
+// arMode：プレビューで範囲を選んでいる間。arDrag：ドラッグ中の範囲 {p:始点, q:今の点}。arLast：最後に並べた範囲（マス数を変えたとき、同じ範囲で並べ直すため）。どれも画面の状態だけで、保存しない
+let arMode=false,arDrag=null,arLast=null,arSel=null,arSig='';
+// 並べ直す相手：種別ごと（委託元の小見出しで分けているときは、小見出しごと）。表示中のページにあって、ロックしていない箱だけ
+function arTargets(B){const d=S.design,m=new Map();
+  S.items.forEach(it=>{const h=B.hits.find(x=>x.key===it.id);if(!h)return;const K=d.group?kOf(d,it.kind):null,sub=K&&d.csHead?csOf(it):'',id=(K?K.id:'')+'/'+sub;
+    if(!m.has(id))m.set(id,{id,head:!K?'':sub?'sub:'+K.id+':'+sub:'sec:'+K.id,n:K?kName(K)+(sub?'（委託：'+sub+'）':''):'すべての頒布物',hs:[]});if(!h.lock)m.get(id).hs.push(h);});
+  return[...m.values()].filter(t=>t.hs.length);}
+const arTarget=()=>lastB&&arTargets(lastB).find(t=>t.id===$('#arT').value);
+const arBox=hs=>{const x=Math.min(...hs.map(h=>h.x)),y=Math.min(...hs.map(h=>h.y));return{x,y,w:Math.max(...hs.map(h=>h.x+h.w))-x,h:Math.max(...hs.map(h=>h.y+h.h))-y};};
+// 範囲 A に n 個を並べたときの各マス。c・r が 0 なら自動（箱が、表紙と文字を横に並べやすい横長の形に近くなる数）。足りなければ縦のマスを増やす
+function arCells(n,A,c,r,wide){const g=3.5*Math.min(lastB.W,lastB.H)/210;
+  if(!c&&!r){let b=-1;for(let i=1;i<=Math.min(n,12);i++){const R=Math.ceil(n/i),v=Math.min((A.w-(i-1)*g)/i/1.5,(A.h-(R-1)*g)/R);if(v>b+1e-9){b=v;c=i;}}}
+  if(!c)c=Math.ceil(n/r);const need=Math.ceil(n/c),more=!!r&&need>r;if(!r||more)r=need;
+  const out=[],R=wide?Math.min(r,n):r,ch=(A.h-(R-1)*g)/R,mc=wide?Math.ceil(n/R):c,w0=(A.w-(mc-1)*g)/mc; // mc・w0：いちばん数の多い段の箱の数と幅
+  // 横長の箱（幅が高さの1.25倍より大きい）は表紙の右に文字、それ以外は表紙の下に文字が入る（card と同じ境目）。広げるとこの形が変わる段は、広げずに中央へ寄せる
+  for(let i=0,k=0;i<R&&k<n;i++){const m=wide?Math.floor(n/R)+(i<n%R?1:0):Math.min(c,n-k),w1=(A.w-(m-1)*g)/m,w=!wide||(w0/ch<=1.25&&w1/ch>1.25)?w0:w1,x0=A.x+(wide?(A.w-m*w-(m-1)*g)/2:0);
+    for(let j=0;j<m;j++,k++)out.push({x:x0+j*(w+g),y:A.y+i*(ch+g),w,h:ch});}
+  return{out,c,r,more};}
+const arOpt=()=>{const v=(id,mx)=>Math.max(0,Math.min(mx,Math.round(+$(id).value)||0));return[v('#arC',12),v('#arR',30),$('#arS').checked];};
+const arNote=(t,bad)=>{const m=$('#arMsg');m.hidden=!t;m.textContent=t||'';m.style.color=bad?'var(--ac)':'';};
+const arSigOf=t=>JSON.stringify(t.hs.map(h=>S.design.free[h.key]));
+function arApply(A){const t=arTarget();if(!t)return false;const q=arCells(t.hs.length,A,...arOpt());
+  if(q.out.some(o=>o.w<15||o.h<8)){arNote('範囲が狭すぎて並べられません（1つの箱は横 15mm・縦 8mm 以上）。範囲を広げるか、マス数を減らしてください。',true);return false;}
+  const F=S.design.free;t.hs.forEach((h,i)=>{F[h.key]=q.out[i];});if(t.head&&!(S.design.lock||{})[t.head])delete F[t.head]; // 見出しは箱に付いてくるように、手で動かした位置を外す
+  arLast={id:t.id,A,sig:arSigOf(t)};
+  const ids=new Set(t.hs.map(h=>h.key).concat(t.head)),hit=lastB.hits.filter(h=>!ids.has(h.key)&&!h.hid&&!h.key.startsWith('t:')&&!(h.key.startsWith('sec:')&&t.head.startsWith('sub:'+h.key.slice(4)+':'))&&q.out.some(o=>o.x<h.x+h.w-.1&&h.x<o.x+o.w-.1&&o.y<h.y+h.h-.1&&h.y<o.y+o.h-.1)).length;
+  arNote(t.n+' '+t.hs.length+' 点を 横 '+q.c+' × 縦 '+q.r+' マスで並べました。'+(q.more?'指定したマス数では足りないため、縦のマスを増やしました。':'')+(hit?'ほかの箱・見出し '+hit+' 個と重なっています。範囲を変えるか、重なった箱を動かしてください。':''),hit>0);
+  schedule();return true;}
+// 今の範囲：前に並べた範囲（そのあと箱を動かしていなければ）。なければ、今ある箱を囲む範囲
+const arNow=()=>{const t=arTarget();return t&&(arLast&&arLast.id===t.id&&arLast.sig===arSigOf(t)?arLast.A:arBox(t.hs));};
+function arSet(on){arMode=on;arDrag=null;guides=[];const b=$('#arPick');b.setAttribute('aria-pressed',on);b.textContent=on?'選ぶのをやめる（Esc）':'プレビューで範囲を選ぶ';cv.style.cursor=on?'crosshair':'';
+  if(on){sel=null;arNote('プレビューの上を斜めにドラッグして、箱を並べる範囲を選んでください。');}schedule();}
+const arRect=()=>{const{p,q}=arDrag;return{x:Math.min(p.x,q.x),y:Math.min(p.y,q.y),w:Math.abs(p.x-q.x),h:Math.abs(p.y-q.y)};};
+// 用紙の中に収め、ほかの箱の端・余白に吸着する（これから並べ直す箱は除く。Alt で無効）
+function arPt(e){const p=toMM(e),B=lastB;guides=[];const o={x:Math.max(0,Math.min(B.W,p.x)),y:Math.max(0,Math.min(B.H,p.y))};if(e.altKey)return o;
+  const t=arTarget(),G=guideLines(new Set(t?t.hs.map(h=>h.key).concat(t.head):[])),sx=snap1([o.x],G.xs),sy=snap1([o.y],G.ys);if(sx){o.x=sx.l;guides.push(['x',sx.l]);}if(sy){o.y=sy.l;guides.push(['y',sy.l]);}return o;}
+function arDown(e){const p=arPt(e);arDrag={p,q:p};cv.setPointerCapture(e.pointerId);cv.focus({preventScroll:true});schedule();}
+function arMove(e){cv.style.cursor='crosshair';if(!arDrag)return;arDrag.q=arPt(e);schedule();}
+function arUp(e){if(!arDrag)return;const A=arRect();if(e&&e.type==='pointercancel'){arDrag=null;guides=[];schedule();return;}
+  arDrag=null;guides=[];if(A.w<5&&A.h<5){schedule();return;}if(arApply(A))arSet(false);else schedule();} // 狭すぎたときは、続けて選び直せる
+function arPaint(k,dpr){const A=arRect(),t=arTarget();ctx.save();ctx.fillStyle='rgba(10,132,255,.14)';ctx.strokeStyle='#0a84ff';ctx.fillRect(A.x*k,A.y*k,A.w*k,A.h*k);ctx.lineWidth=2*dpr;ctx.strokeRect(A.x*k,A.y*k,A.w*k,A.h*k);
+  if(t&&A.w>5&&A.h>5){ctx.lineWidth=1.5*dpr;ctx.setLineDash([5*dpr,3*dpr]);arCells(t.hs.length,A,...arOpt()).out.forEach(o=>{if(o.w>0&&o.h>0)ctx.strokeRect(o.x*k,o.y*k,o.w*k,o.h*k);});}ctx.restore();}
+// 選択肢を今の頒布物に合わせる。プレビューで箱や見出しを選ぶと、その種別に切り替える
+function arUI(B){const ts=arTargets(B),e=$('#arT'),sg=JSON.stringify(ts.map(t=>[t.id,t.n,t.hs.length]));
+  if(sg!==arSig){arSig=sg;const v=e.value;e.innerHTML=ts.map(t=>`<option value="${esc(t.id)}">${esc(t.n)}（${t.hs.length}点）</option>`).join('');if(ts.some(t=>t.id===v))e.value=v;}
+  if(sel!==arSel){arSel=sel;const t=sel&&ts.find(t=>t.head===sel||t.hs.some(h=>h.key===sel));if(t&&t.id!==e.value){e.value=t.id;arNote('');}}
+  $('#arGo').disabled=$('#arPick').disabled=!ts.length;}
+$('#arPick').addEventListener('click',()=>{const on=!arMode;arSet(on);if(!on)arNote('');});
+$('#arGo').addEventListener('click',()=>{const A=arNow();if(A)arApply(A);});
+$('#arT').addEventListener('change',()=>{if(!arMode)arNote('');});
+// 並べたあとにマス数などを変えたら、同じ範囲ですぐ並べ直す（箱を手で動かしたあとは、ボタンを押すまで変えない）
+['#arC','#arR','#arS'].forEach(i=>$(i).addEventListener('input',()=>{const t=arTarget();if(!arMode&&t&&arLast&&arLast.id===t.id&&arLast.sig===arSigOf(t))arApply(arLast.A);}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&arMode){e.preventDefault();e.stopPropagation();arSet(false);arNote('');}},true);
 /* ---------- 大きさ・長さのバー ---------- */
 const slHtml=(a,f,n,lo,hi)=>`<label class="sl"><span>${n}</span><input type="range" min="${lo}" max="${hi}" step="1" ${a}="${f}" aria-label="${n}"><input type="number" min="${lo}" max="${hi}" step="1" ${a}="${f}" aria-label="${n}（数値）"></label>`;
 // 1つの箱の大きさ（.bz。data-id＝頒布物。無ければ選択中の箱）。値は手動配置（design.free）に入れる。s：自動配置のときの大きさを100とした％、w・h：mm
