@@ -94,7 +94,7 @@ details.isec>.ib{padding:2px 10px 10px}
 #props button{width:100%;padding:3px;font-size:12px}#props button:disabled{opacity:.45;cursor:default}
 #al button{padding:2px 9px;font-size:12px}
 #pgs button{padding:2px 10px;font-size:12px}
-#hist{display:flex;gap:4px}#hist button{padding:2px 9px;font-size:12px}#hist button:disabled{opacity:.4;cursor:default}#pgs button[aria-pressed=true]{background:var(--ac2);color:#fff;border-color:var(--ac2)}
+#hist{display:flex;gap:4px}#hist button{padding:2px 9px;font-size:12px}#hist button:disabled{opacity:.4;cursor:default}#bMul{padding:2px 9px;font-size:12px}#bMul[aria-pressed=true],#pgs button[aria-pressed=true]{background:var(--ac2);color:#fff;border-color:var(--ac2)}
 #tsgrid{display:grid;grid-template-columns:1fr 54px 64px 34px;gap:5px 6px;align-items:center;margin-bottom:10px;font-size:12px}
 #tsgrid input{margin:0}#tsgrid input[type=color]{height:28px}#tsgrid button{padding:2px 0;font-size:11px}#tsgrid .hd{color:var(--sub);font-size:11px}
 #tlist .body{padding:10px}
@@ -200,7 +200,7 @@ kbd{font:12px/1 ui-monospace,Consolas,monospace;background:#fff;border:1px solid
 /* 確認モード：入力パネルを隠してプレビューを最大にする（編集はしない） */
 #split,#pickBar{display:none}
 #bEdit{display:none;position:fixed;right:12px;bottom:52px;z-index:6;background:var(--ac2);color:#fff;border-color:var(--ac2);border-radius:99px;padding:8px 16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.28)}
-body.view header,body.view aside,body.view #split,body.view #props,body.view #al{display:none!important}
+body.view header,body.view aside,body.view #split,body.view #props,body.view #bMul,body.view #al{display:none!important}
 body.view #bEdit{display:block}
 body.view #cv{touch-action:auto}
 /* スマホ：上がプレビュー、下が入力パネル。境目をドラッグして比率を変える（--ah＝入力パネルの高さ） */
@@ -636,7 +636,7 @@ body.view #cv{touch-action:auto}
 <section id="stage"><canvas id="cv" tabindex="0" aria-label="お品書きプレビュー。箱を選んで矢印キーで移動、Shift＋矢印でサイズ変更、Deleteで自動配置に戻す"></canvas></section>
 </main>
 <button type="button" id="bEdit">調整に戻る</button>
-<footer><span id="hist"><button type="button" id="bUndo" disabled title="元に戻す（Ctrl+Z）" aria-label="元に戻す">↶<span class="pc"> 戻す</span></button> <button type="button" id="bRedo" disabled title="やり直し（Ctrl+Y / Ctrl+Shift+Z）" aria-label="やり直し">↷<span class="pc"> やり直し</span></button></span><span id="pgs" hidden><button type="button" data-p="1">1枚目</button> <button type="button" data-p="2">2枚目</button></span><span id="al" hidden><span class="pc">選択中の箱：</span><button type="button" data-al="l">左揃え</button> <button type="button" data-al="c">左右中央</button> <button type="button" data-al="r">右揃え</button> <button type="button" data-al="w">幅いっぱい</button> <button type="button" id="bPos" title="大きさはそのままで、位置だけ自動配置の場所に戻します">位置を戻す</button></span><span id="hint">箱をタップすると位置や大きさを調整できます</span><span id="stat"></span><span id="warn"></span>
+<footer><span id="hist"><button type="button" id="bUndo" disabled title="元に戻す（Ctrl+Z）" aria-label="元に戻す">↶<span class="pc"> 戻す</span></button> <button type="button" id="bRedo" disabled title="やり直し（Ctrl+Y / Ctrl+Shift+Z）" aria-label="やり直し">↷<span class="pc"> やり直し</span></button></span><button type="button" id="bMul" aria-pressed="false" title="オンのあいだ、箱を押すたびに選択に加わります（もう一度押すと外れます）。PC では Ctrl か Shift を押しながらクリックしても同じです">複数選択</button><span id="pgs" hidden><button type="button" data-p="1">1枚目</button> <button type="button" data-p="2">2枚目</button></span><span id="al" hidden><span class="pc" id="alN">選択中の箱：</span><button type="button" data-al="l">左揃え</button> <button type="button" data-al="c">左右中央</button> <button type="button" data-al="r">右揃え</button> <button type="button" data-al="t" hidden>上揃え</button> <button type="button" data-al="b" hidden>下揃え</button> <button type="button" data-al="w">幅いっぱい</button> <button type="button" id="bPos" title="大きさはそのままで、位置だけ自動配置の場所に戻します">位置を戻す</button></span><span id="hint">箱をタップすると位置や大きさを調整できます</span><span id="stat"></span><span id="warn"></span>
   <label>表示倍率<input type="range" id="zoom" min="1" max="3" step="0.25" value="1"></label></footer>
 
 <dialog id="vidDlg" aria-labelledby="vidT">
@@ -646,7 +646,7 @@ body.view #cv{touch-action:auto}
 <dialog id="help" aria-labelledby="helpT">
 <div class="hh"><h2 id="helpT">お品書きメーカーの使い方</h2><button type="button" id="bHelpX">閉じる</button></div>
 <div class="hb">
-<div class="hn"><a href="#h-flow">基本の流れ</a><a href="#h-logo">ロゴ</a><a href="#h-po">ポスター</a><a href="#h-item">頒布物</a><a href="#h-box">箱の調整</a><a href="#h-layer">レイヤー</a><a href="#h-undo">元に戻す</a><a href="#h-text">文字</a><a href="#h-bg">背景</a><a href="#h-page">2枚に分ける</a><a href="#h-layout">デザイン・レイアウト</a><a href="#h-bulk">まとめて登録</a><a href="#h-out">書き出し</a><a href="#h-save">保存</a><a href="#h-view">確認と調整・スマホ</a><a href="#h-faq">困ったとき</a><a href="#h-lic">利用規約</a></div>
+<div class="hn"><a href="#h-flow">基本の流れ</a><a href="#h-logo">ロゴ</a><a href="#h-po">ポスター</a><a href="#h-item">頒布物</a><a href="#h-box">箱の調整</a><a href="#h-multi">複数選択</a><a href="#h-layer">レイヤー</a><a href="#h-undo">元に戻す</a><a href="#h-text">文字</a><a href="#h-bg">背景</a><a href="#h-page">2枚に分ける</a><a href="#h-layout">デザイン・レイアウト</a><a href="#h-bulk">まとめて登録</a><a href="#h-out">書き出し</a><a href="#h-save">保存</a><a href="#h-view">確認と調整・スマホ</a><a href="#h-faq">困ったとき</a><a href="#h-lic">利用規約</a></div>
 
 <h3 id="h-flow">基本の流れ</h3>
 <ol>
@@ -711,6 +711,9 @@ body.view #cv{touch-action:auto}
 <tr><th>辺をドラッグ（上下左右）</th><td>その方向だけ伸縮。中の文字と画像も追従します</td></tr>
 <tr><th>角をドラッグ（四隅）</th><td>縦横同時に伸縮</td></tr>
 <tr><th><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></th><td>選択中の箱を 1mm 移動</td></tr>
+<tr><th><kbd>Ctrl</kbd>（Mac は <kbd>Cmd</kbd>）か <kbd>Shift</kbd>＋クリック</th><td>選択に加える・外す（複数選択）。レイヤータブの一覧でも同じです</td></tr>
+<tr><th>何もない所からドラッグ</th><td>囲んだ範囲にかかる箱をまとめて選ぶ（スマホでは「複数選択」をオンにしているとき）</td></tr>
+<tr><th><kbd>Ctrl</kbd>＋<kbd>A</kbd></th><td>プレビューの箱をすべて選ぶ（プレビューをクリックしたあと）</td></tr>
 <tr><th><kbd>Shift</kbd>＋矢印</th><td>選択中の箱の大きさを変更</td></tr>
 <tr><th><kbd>Ctrl</kbd> 併用</th><td>0.5mm 刻みにする</td></tr>
 <tr><th><kbd>Shift</kbd>＋辺・角をドラッグ</th><td>中心を保ったまま大きさ変更（左右・上下に均等に伸縮）</td></tr>
@@ -733,6 +736,19 @@ body.view #cv{touch-action:auto}
 <li>「補正あり」をオフにすると、どこにも吸着せず自由な位置に置けます（位置は 0.5mm 刻み）</li>
 <li>レイアウトタブの「プロパティパネルを表示」をオンにすると、選択中の箱の名前と X / Y / W / H（mm）が右上に出ます。数値を直接入力して位置や大きさを指定でき、箱の下にも大きさが表示されます。パネル右上の「×」で閉じられます（再表示はレイアウトタブから）。パネル右上の「▾」で折りたたむと、箱の名前だけの 1 行になります。パネルの「削除」で、選択中の頒布物・自由テキストを削除できます（文字や画像が入っているときは確認します。見出しは消せません）。スマホではこの設定に関係なく、箱をタップすると画面下からシートで表示されます。「×」で箱の選択を外して閉じます</li>
 <li>ヘッダーとフッターは固定です（フッターは、基本情報タブの「フッターを表示する」をオフにすると消せます）</li>
+</ul>
+
+<h3 id="h-multi">いくつかの箱をまとめて動かす</h3>
+<ol>
+<li>PC は <kbd>Ctrl</kbd> か <kbd>Shift</kbd> を押しながら箱を順にクリック。または、何もない所からドラッグして囲む</li>
+<li>スマホは、画面下の<b>複数選択</b>をオンにして、箱を順にタップ（何もない所からドラッグして囲むこともできます）</li>
+<li>選んだ箱のどれかをドラッグすると、位置関係を保ったまま全部が動きます。矢印キーでも動かせます</li>
+</ol>
+<ul>
+<li>画面下の<b>左揃え・左右中央・右揃え・上揃え・下揃え</b>は、選んだ箱どうしで揃えます（1つだけ選んでいるときは用紙に合わせます）</li>
+<li>プロパティパネルで変えた<b>大きさ・文字サイズ・色・デザイン</b>などは、選んだ箱すべてに効きます。W・H に数値を入れると同じ大きさに揃います</li>
+<li>「位置を戻す」「自動配置に戻す」「削除」も、選んだ箱すべてに効きます。ロックした箱は動きません</li>
+<li>選択を外すには、<kbd>Esc</kbd> か、用紙の外をクリック（タップ）します。1つの箱だけにしたいときは、その箱をクリックします</li>
 </ul>
 
 <h3 id="h-layer">レイヤー（配置している箱の一覧）</h3>
@@ -1937,6 +1953,14 @@ function render(ctx,B,sc,f,only){
   }
 }
 const cv=$('#cv'),ctx=cv.getContext('2d');let imgErr='',errT=0,zoom=1,pending=0,curPg=1,sel=null,drag=null,lastB=null,lastSc=1;
+// 複数選択：mul＝一緒に選んでいる箱のキー（sel を含む）。sel が mul に無ければ 1 つだけの選択として扱い、次の描画で空にする。mulMode：「複数選択」ボタンがオンか。どれも保存しない
+let mul=new Set(),mulMode=false;
+const selHits=()=>{const c=selHit();return!c?[]:mul.has(sel)?lastB.hits.filter(h=>mul.has(h.key)):[c];},isMul=()=>selHits().length>1,selMv=()=>selHits().filter(h=>!h.lock); // 選んでいる箱／2 つ以上か／そのうち動かせる（ロックしていない）箱
+const boxOf=hs=>{const x=Math.min(...hs.map(h=>h.x)),y=Math.min(...hs.map(h=>h.y));return{x,y,w:Math.max(...hs.map(h=>h.x+h.w))-x,h:Math.max(...hs.map(h=>h.y+h.h))-y};};
+const selOne=k=>{sel=k;mul.clear();};
+function selTog(k){if(!sel){selOne(k);return;}if(!mul.has(sel))mul=new Set([sel]);if(mul.delete(k)){if(sel===k)sel=[...mul].pop()||null;}else{mul.add(k);sel=k;}}
+const selSet=ks=>{mul=new Set(ks);sel=ks.length?ks[ks.length-1]:null;};
+function setMul(on){mulMode=on;$('#bMul').setAttribute('aria-pressed',on);schedule();}
 function setErr(m){imgErr=m;clearTimeout(errT);errT=setTimeout(()=>{imgErr='';schedule();},9000);schedule();}
 function schedule(){if(!pending)pending=requestAnimationFrame(()=>{pending=0;draw();});}
 function draw(){
@@ -1947,8 +1971,12 @@ function draw(){
   if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;}else{ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cw,ch);}
   cv.style.width=B.W*fitSc+'px';cv.style.height=B.H*fitSc+'px';
   render(ctx,B,fitSc*dpr,fam(S.design));lastB=B;lastSc=fitSc;needFonts(B);
-  const sh=sel&&B.hits.find(h=>h.key===sel);
-  if(sh){const k=fitSc*dpr,dim=sh.hid||sh.lock;ctx.save();ctx.strokeStyle=dim?'#8a8a8a':'#0a84ff';ctx.lineWidth=2*dpr;ctx.setLineDash([6*dpr,4*dpr]);ctx.strokeRect(sh.x*k,sh.y*k,sh.w*k,sh.h*k);
+  if(mul.size){if(!mul.has(sel))mul.clear();else{const ks=new Set(B.hits.map(h=>h.key));mul.forEach(k=>{if(!ks.has(k))mul.delete(k);});}} // 別の箱を選んだ・選択を外した・ページを替えたら、複数選択をやめる
+  const sh=sel&&B.hits.find(h=>h.key===sel),shs=sh?selHits():[],mv1=shs.filter(h=>!h.lock);
+  if(shs.length>1){const k=fitSc*dpr,U=boxOf(shs);ctx.save();ctx.lineWidth=2*dpr;ctx.setLineDash([6*dpr,4*dpr]);shs.forEach(h=>{ctx.strokeStyle=h.hid||h.lock?'#8a8a8a':'#0a84ff';ctx.strokeRect(h.x*k,h.y*k,h.w*k,h.h*k);});
+    ctx.setLineDash([]);ctx.lineWidth=dpr;ctx.strokeStyle='rgba(10,132,255,.6)';ctx.strokeRect(U.x*k-3*dpr,U.y*k-3*dpr,U.w*k+6*dpr,U.h*k+6*dpr);
+    ctx.restore();}
+  else if(sh){const k=fitSc*dpr,dim=sh.hid||sh.lock;ctx.save();ctx.strokeStyle=dim?'#8a8a8a':'#0a84ff';ctx.lineWidth=2*dpr;ctx.setLineDash([6*dpr,4*dpr]);ctx.strokeRect(sh.x*k,sh.y*k,sh.w*k,sh.h*k);
     if(sh.rs&&!dim){ctx.setLineDash([]);ctx.fillStyle='#0a84ff';const q=7*dpr;for(const fx of [0,.5,1])for(const fy of [0,.5,1]){if(fx===.5&&fy===.5)continue;const hx=(sh.x+sh.w*fx)*k-q/2,hy=(sh.y+sh.h*fy)*k-q/2;ctx.fillStyle='#fff';ctx.fillRect(hx,hy,q,q);ctx.lineWidth=1.5*dpr;ctx.strokeRect(hx,hy,q,q);}}
     // 見出しの札・線のつまみ（丸）。ドラッグ中は長さ（％）も出す
     hdls(sh).forEach(d=>{ctx.setLineDash([]);ctx.fillStyle=drag&&drag.mode===d.f?'#0a84ff':'#fff';ctx.strokeStyle='#0a84ff';ctx.lineWidth=2*dpr;ctx.beginPath();ctx.arc(d.x*k,d.y*k,5.5*dpr,0,Math.PI*2);ctx.fill();ctx.stroke();
@@ -1964,7 +1992,9 @@ function draw(){
   {const hv=hoverKey&&hoverKey!==sel&&B.hits.find(h=>h.key===hoverKey); // レイヤー一覧でマウスを乗せている箱
     if(hv){const k=fitSc*dpr;ctx.save();ctx.fillStyle='rgba(255,149,0,.12)';ctx.fillRect(hv.x*k,hv.y*k,hv.w*k,hv.h*k);
       ctx.strokeStyle='#ff9500';ctx.lineWidth=2*dpr;ctx.strokeRect(hv.x*k,hv.y*k,hv.w*k,hv.h*k);ctx.restore();}}
-  $('#al').hidden=!sh;$('#hint').hidden=!!sh;$$('#al button').forEach(b=>{b.disabled=!sh||sh.lock||(b.id==='bPos'&&!S.design.free[sh.key]);});updProps(sh);
+  if(drag&&drag.mq&&drag.moved){const k=fitSc*dpr,A=mqRect();ctx.save();ctx.fillStyle='rgba(10,132,255,.12)';ctx.strokeStyle='#0a84ff';ctx.lineWidth=dpr;ctx.fillRect(A.x*k,A.y*k,A.w*k,A.h*k);ctx.strokeRect(A.x*k,A.y*k,A.w*k,A.h*k);ctx.restore();} // 囲んで選んでいる範囲
+  const many=shs.length>1;$('#al').hidden=!sh;$('#hint').hidden=!!sh;$('#hint').textContent=mulMode?'箱を順にタップ、または何もない所からドラッグで囲んで選べます':'箱をタップすると位置や大きさを調整できます';$('#alN').textContent=many?shs.length+' 個を選択中：':'選択中の箱：';
+  $$('#al button').forEach(b=>{const a=b.dataset.al;b.disabled=!mv1.length||(b.id==='bPos'&&!mv1.some(h=>S.design.free[h.key]));if(a==='w')b.hidden=many;if(a==='t'||a==='b')b.hidden=!many;if(a&&a!=='w')b.title=many?'選んだ箱どうしで揃えます':'用紙に合わせて揃えます';});updProps(sh);
   {const m=$('#bgTileMsg'),c=S.design.bg.img&&S.design.bg.mv?IMG.get('bg'):null,ok=c&&c.im.complete&&c.im.naturalWidth;let t='';
     if(ok){const T=tileOf(c);t=T.rx&&T.ry?'くり返しの単位：'+T.px+' × '+T.py+' px（つなぎ目なしで流せます）':T.rx||T.ry?'くり返しの単位：'+(T.rx?'横 '+T.px+' px':'縦 '+T.py+' px')+'（もう一方の向きはくり返しがないため、そちらへ流すと境目が見えます）':'くり返しが見つからないため、画像ごと並べます（流すと境目が見えます）';
       if(mvStill(T,S.design.bg.mv))t='この向きでは柄が変わらないため、流しても動いて見えません（縞に沿った向きなど）。ほかの向きを選んでください';}
@@ -2072,13 +2102,14 @@ const pickable=h=>!h.hid&&!h.lock;
 // 箱（頒布物・見出し・自由テキスト）を消したときに、その箱の手動配置・非表示・ロック・選択を片付ける
 const forgetBox=key=>{['free','hid','lock'].forEach(f=>{delete S.design[f][key];});if(sel===key)sel=null;};
 const selHit=()=>sel&&lastB?lastB.hits.find(h=>h.key===sel):null; // 選択中の箱（表示中のページになければ null）
-const hitAt=p=>{const inb=h=>p.x>=h.x&&p.x<=h.x+h.w&&p.y>=h.y&&p.y<=h.y+h.h,cur=selHit();if(cur&&pickable(cur)&&inb(cur))return cur;
+const hitAt=(p,top)=>{ // top：選択中の箱を優先せず、いちばん前面の箱を返す
+  const inb=h=>p.x>=h.x&&p.x<=h.x+h.w&&p.y>=h.y&&p.y<=h.y+h.h;if(!top){const cur=selHit();if(cur&&pickable(cur)&&inb(cur))return cur;const m=isMul()&&selHits().filter(h=>pickable(h)&&inb(h)).pop();if(m)return m;}
   let best=null;for(const h of lastB.hits)if(pickable(h)&&inb(h)&&(!best||(h.z||0)>(best.z||0)))best=h;return best;};
 // つかんだ位置から伸縮方向を決める（n/s/e/w とその組み合わせ。内側は移動）
 const dirAt=(h,p)=>{if(!h.rs)return'';const hs=Math.min(Math.max(2.5,9/lastSc),h.w/4,h.h/4);
   return(p.y<h.y+hs?'n':p.y>h.y+h.h-hs?'s':'')+(p.x<h.x+hs?'w':p.x>h.x+h.w-hs?'e':'');};
 // 選択中の見出しのつまみ：pl＝札の端、ll＝線の端。線が短くて札のつまみと重なるときは、線のつまみを少し離して出す
-const hdls=h=>{const H=h&&!h.hid&&!h.lock&&h.hd;if(!H)return[];const a=[];['pl','ll'].forEach(f=>{const d=H[f];if(d)a.push(Object.assign({f},d));});
+const hdls=h=>{const H=h&&!isMul()&&!h.hid&&!h.lock&&h.hd;if(!H)return[];const a=[];['pl','ll'].forEach(f=>{const d=H[f];if(d)a.push(Object.assign({f},d));});
   if(a.length===2&&a[0].ax==='x')a[1].x=Math.max(a[1].x,a[0].x+16/lastSc);return a;};
 const hdlAt=(p,e)=>{const r=(e&&e.pointerType==='touch'?18:10)/lastSc;let b=null;hdls(selHit()).forEach(d=>{const q=Math.hypot(p.x-d.x,p.y-d.y);if(q<=r&&(!b||q<b.q))b={q,d};});return b&&b.d;};
 // つまみを動かした長さ len（mm）を種別の設定（％）に直す。札は、文字に合わせた長さまで縮めると 0（自動）に戻る（縦の札は、いちばん長くすると 0）
@@ -2112,17 +2143,23 @@ const near=(a,b)=>a&&b?(Math.abs(b.d)<Math.abs(a.d)?b:a):a||b;
 const snap1=(pts,lines)=>{let b=null;for(const p of pts)for(const l of lines){const d=l-p;if(Math.abs(d)<1.5&&(!b||Math.abs(d)<Math.abs(b.d)))b={d,l};}return b;};
 cv.addEventListener('pointerdown',e=>{if(!lastB||UI.view)return;if(arMode){arDown(e);return;}const p=toMM(e),hd=hdlAt(p,e);
   if(hd){drag={key:sel,mode:hd.f,hd,kid:selHit().hd.kid,p,moved:false};cv.setPointerCapture(e.pointerId);cv.focus({preventScroll:true});schedule();return;} // 見出しの札・線のつまみ
-  const h=hitAt(p);sel=h?h.key:null;
-  if(h){drag={key:h.key,mode:dirAt(h,p)||'mv',p,o:{x:h.x,y:h.y,w:h.w,h:h.h},moved:false};cv.setPointerCapture(e.pointerId);}
+  // 選択に加える・外す：Ctrl（Cmd）か Shift を押しながら、または「複数選択」がオンのとき。選んでいる箱の辺・角の Shift は、中心を保った伸縮に使うので除く
+  let h=hitAt(p);const add=e.ctrlKey||e.metaKey||mulMode&&!(h&&h.key===sel&&!isMul()&&dirAt(h,p)&&e.pointerType!=='touch')||e.shiftKey&&!(h&&h.key===sel&&!isMul()&&dirAt(h,p));if(add)h=hitAt(p,true);
+  const in0=h&&selHits().some(x=>x.key===h.key),many=isMul();let tog=null,one=null;
+  if(h){if(add){if(in0)tog=h.key;else selTog(h.key);}else if(in0&&many)one=h.key;else selOne(h.key); // tog・one：動かさずに離したら、選択から外す・その箱だけの選択にする
+    const g=selMv().map(x=>({k:x.key,o:{x:x.x,y:x.y,w:x.w,h:x.h}}));
+    if(g.length)drag={key:h.key,mode:add||g.length>1?'mv':dirAt(h,p)||'mv',p,o:boxOf(g.map(x=>x.o)),g,tog,one,moved:false};cv.setPointerCapture(e.pointerId);}
+  else{const keep=add?selHits().map(x=>x.key):[];if(!add)selOne(null);if(add||e.pointerType!=='touch'){drag={mq:true,p,q:p,keep,moved:false};cv.setPointerCapture(e.pointerId);}} // 何もない所からのドラッグ：囲んだ箱を選ぶ
   cv.focus({preventScroll:true});schedule();});
 cv.addEventListener('pointermove',e=>{if(!lastB||UI.view)return;if(arMode){arMove(e);return;}const p=toMM(e);
-  if(!drag){const hd=hdlAt(p,e),h=hitAt(p);cv.style.cursor=hd?(hd.ax==='y'?'ns-resize':'ew-resize'):h?(CUR[dirAt(h,p)]||'move'):'default';return;}
+  if(!drag){const hd=hdlAt(p,e),h=hitAt(p);cv.style.cursor=hd?(hd.ax==='y'?'ns-resize':'ew-resize'):h?(!(isMul()&&mul.has(h.key))&&CUR[dirAt(h,p)]||'move'):'default';return;}
   const dx=p.x-drag.p.x,dy=p.y-drag.p.y,o=drag.o;
   if(!drag.moved&&Math.hypot(dx,dy)<1)return;drag.moved=true;
+  if(drag.mq){drag.q=p;const A=mqRect(),ks=lastB.hits.filter(h=>pickable(h)&&h.x<A.x+A.w&&A.x<h.x+h.w&&h.y<A.y+A.h&&A.y<h.y+h.h).map(h=>h.key);selSet(drag.keep.filter(k=>!ks.includes(k)).concat(ks));schedule();return;}
   if(drag.hd){const d=drag.hd,y=d.ax==='y',o0=y?d.y:d.x,G2=noSnap(e)?{xs:[],ys:[]}:guideLines(drag.key),start=o0-d.len; // start：札・線の始まりの位置
     let to=o0+(y?dy:dx);const sn=snap1([to],y?G2.ys:G2.xs);guides=[];if(sn&&sn.l-start>=d.nat&&sn.l-start<=d.max+.01){to=sn.l;guides=[[d.ax,sn.l]];}
     setHdl(drag.kid,d,to-start);schedule();return;}
-  let f;const bk=new Set([drag.key]),bar=(x,y)=>barSpace(bk,{x,y}),off0=noSnap(e),G=off0?{xs:[],ys:[]}:guideLines(new Set([drag.key].concat(bar(o.x,o.y).heads))),gl=[],bd=lastB.body;
+  let f;const bk=new Set(drag.g.map(q=>q.k)),bar=(x,y)=>barSpace(bk,{x,y}),off0=noSnap(e),G=off0?{xs:[],ys:[]}:guideLines(new Set([...bk].concat(bar(o.x,o.y).heads))),gl=[],bd=lastB.body;
   if(drag.mode==='mv'){f={x:half(o.x+dx),y:half(o.y+dy),w:o.w,h:o.h};
     const q=bar(f.x,f.y),sx=off0?null:near(snapBar(f.x,q.dx,G.xs,bd.x),snap1([f.x+f.w/2,f.x+f.w],G.xs)),sy=off0?null:near(snapBar(f.y,q.dy,G.ys,bd.y),snap1([f.y+f.h/2,f.y+f.h],G.ys));
     if(sx){f.x+=sx.d;gl.push(['x',sx.l]);}if(sy){f.y+=sy.d;gl.push(['y',sy.l]);}}
@@ -2138,24 +2175,28 @@ cv.addEventListener('pointermove',e=>{if(!lastB||UI.view)return;if(arMode){arMov
     if(c)gl.push(['x',cx2/2],['y',cy2/2]);
     if(isLg(drag.key)){const z=(E||Wd)&&(N||Sd)?Math.max(f.w/o.w,f.h/o.h):E||Wd?f.w/o.w:f.h/o.h,w=o.w*z,h=o.h*z; // ロゴは縦横の比を保つ
       f={w,h,x:c||!(E||Wd)?o.x+(o.w-w)/2:Wd?o.x+o.w-w:o.x,y:c||!(N||Sd)?o.y+(o.h-h)/2:N?o.y+o.h-h:o.y};if((E||Wd)&&(N||Sd)||!sx&&!sy)gl.length=0;}}
-  guides=gl;S.design.free[drag.key]=f;schedule();});
-const endDrag=e=>{if(arMode){arUp(e);return;}drag=null;guides=[];schedule();};cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+  guides=gl;if(drag.mode==='mv')drag.g.forEach(q=>{S.design.free[q.k]={x:q.o.x+f.x-o.x,y:q.o.y+f.y-o.y,w:q.o.w,h:q.o.h};});else S.design.free[drag.key]=f;schedule();}); // まとめて動かすときは、箱どうしの位置関係を保つ
+const mqRect=()=>({x:Math.min(drag.p.x,drag.q.x),y:Math.min(drag.p.y,drag.q.y),w:Math.abs(drag.p.x-drag.q.x),h:Math.abs(drag.p.y-drag.q.y)});
+const endDrag=e=>{if(arMode){arUp(e);return;}if(drag&&!drag.moved&&e.type==='pointerup'){if(drag.tog)selTog(drag.tog);else if(drag.one)selOne(drag.one);}drag=null;guides=[];schedule();};cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
 // 用紙の外（プレビューの灰色の部分）をタップ・クリックしたら箱の選択を外す。
 // click を使うので、スクロールのためのドラッグでは外れない。スクロールバーの上は対象外
 $('#stage').addEventListener('click',e=>{const st=e.currentTarget;if(e.target!==st||!sel)return;
   if(e.offsetX>=st.clientWidth||e.offsetY>=st.clientHeight)return;sel=null;schedule();});
-cv.addEventListener('dblclick',e=>{if(UI.view||arMode)return;const hd=hdlAt(toMM(e),e);
+cv.addEventListener('dblclick',e=>{if(UI.view||arMode||mulMode||e.ctrlKey||e.metaKey||e.shiftKey)return;const hd=hdlAt(toMM(e),e);
   if(hd){const kid=selHit().hd.kid,k=S.design.kinds.find(x=>x.id===kid);if(k){k[hd.f]=KSZ[hd.f][2];$$(`[data-kid="${kid}"]`).forEach(updKs);}schedule();return;} // つまみ：その長さだけ初期値に戻す
   const h=hitAt(toMM(e));if(h){delete S.design.free[h.key];schedule();}});
-cv.addEventListener('keydown',e=>{if(UI.view)return;const h=selHit();if(!h)return;
+$('#bMul').addEventListener('click',()=>setMul(!mulMode));
+cv.addEventListener('keydown',e=>{if(UI.view)return;
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='a'&&!arMode){e.preventDefault();selSet(lastB.hits.filter(pickable).map(h=>h.key));schedule();return;} // すべて選ぶ
+  const h=selHit();if(!h){if(e.key==='Escape'&&mulMode)setMul(false);return;}
   if(e.key==='Escape'){sel=null;e.preventDefault();schedule();return;} // Esc は選択を外すだけ（以前は手動配置を消していた）
-  if(h.lock)return; // ロック中は動かさない
-  if(e.key==='Delete'||e.key==='Backspace'){delete S.design.free[sel];e.preventDefault();schedule();return;}
+  const L=selMv();if(!L.length)return; // ロック中は動かさない
+  if(e.key==='Delete'||e.key==='Backspace'){L.forEach(h=>{delete S.design.free[h.key];});e.preventDefault();schedule();return;}
   const mv={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!mv)return;e.preventDefault();
-  const n=(e.ctrlKey||e.metaKey)?.5:1,f={x:h.x,y:h.y,w:h.w,h:h.h};
-  if(e.shiftKey&&h.rs){f.w=Math.max(15,f.w+mv[0]*n);f.h=Math.max(8,f.h+mv[1]*n);}else{f.x+=mv[0]*n;f.y+=mv[1]*n;}
-  S.design.free[sel]=f;schedule();});
-$('#al').addEventListener('click',e=>{const a=e.target.dataset.al,h=selHit();if(!a||!h||h.lock)return;
+  const n=(e.ctrlKey||e.metaKey)?.5:1,many=L.length>1;
+  L.forEach(h=>{const f={x:h.x,y:h.y,w:h.w,h:h.h};if(e.shiftKey&&(h.rs||many)){if(!h.rs)return;f.w=Math.max(15,f.w+mv[0]*n);f.h=Math.max(8,f.h+mv[1]*n);}else{f.x+=mv[0]*n;f.y+=mv[1]*n;}S.design.free[h.key]=f;});schedule();});
+$('#al').addEventListener('click',e=>{const a=e.target.dataset.al,h=selHit(),L=selMv();if(!a||!L.length)return;
+  if(isMul()){const U=boxOf(L);L.forEach(h=>{const f={x:h.x,y:h.y,w:h.w,h:h.h};if(a==='l')f.x=U.x;if(a==='c')f.x=U.x+(U.w-f.w)/2;if(a==='r')f.x=U.x+U.w-f.w;if(a==='t')f.y=U.y;if(a==='b')f.y=U.y+U.h-f.h;S.design.free[h.key]=f;});schedule();return;} // 複数：選んだ箱どうしで揃える
   const m=pageM(lastB),f={x:h.x,y:h.y,w:h.w,h:h.h};
   if(a==='l')f.x=m;if(a==='c')f.x=(lastB.W-f.w)/2;if(a==='r')f.x=lastB.W-m-f.w;
   if(a==='w'&&h.rs){f.x=m;f.w=lastB.W-2*m;}
@@ -2169,7 +2210,6 @@ function arTargets(B){const d=S.design,m=new Map();
     if(!m.has(id))m.set(id,{id,head:!K?'':sub?'sub:'+K.id+':'+sub:'sec:'+K.id,n:K?kName(K)+(sub?'（委託：'+sub+'）':''):'すべての頒布物',hs:[]});if(!h.lock)m.get(id).hs.push(h);});
   return[...m.values()].filter(t=>t.hs.length);}
 const arTarget=()=>lastB&&arTargets(lastB).find(t=>t.id===$('#arT').value);
-const arBox=hs=>{const x=Math.min(...hs.map(h=>h.x)),y=Math.min(...hs.map(h=>h.y));return{x,y,w:Math.max(...hs.map(h=>h.x+h.w))-x,h:Math.max(...hs.map(h=>h.y+h.h))-y};};
 // 範囲 A に n 個を並べたときの各マス。c・r が 0 なら自動（箱が、表紙と文字を横に並べやすい横長の形に近くなる数）。足りなければ縦のマスを増やす
 function arCells(n,A,c,r,wide){const g=3.5*Math.min(lastB.W,lastB.H)/210;
   if(!c&&!r){let b=-1;for(let i=1;i<=Math.min(n,12);i++){const R=Math.ceil(n/i),v=Math.min((A.w-(i-1)*g)/i/1.5,(A.h-(R-1)*g)/R);if(v>b+1e-9){b=v;c=i;}}}
@@ -2193,7 +2233,7 @@ function arApply(A){const t=arTarget();if(!t)return false;const I=arInner(t,A),q
   arNote(t.n+' '+t.hs.length+' 点を 横 '+q.c+' × 縦 '+q.r+' マスで並べました。'+(q.more?'指定したマス数では足りないため、縦のマスを増やしました。':'')+(hit?'ほかの箱・見出し '+hit+' 個と重なっています。範囲を変えるか、重なった箱を動かしてください。':''),hit>0);
   schedule();return true;}
 // 今の範囲：前に並べた範囲（そのあと箱を動かしていなければ）。なければ、今ある箱と見出しのバーを囲む範囲
-const arNow=()=>{const t=arTarget();if(!t)return null;if(arLast&&arLast.id===t.id&&arLast.sig===arSigOf(t))return arLast.A;const b=arBox(t.hs),i=barSpace(new Set(t.hs.map(h=>h.key)),b,arHead(t));return{x:b.x-i.dx,y:b.y-i.dy,w:b.w+i.dx,h:b.h+i.dy};};
+const arNow=()=>{const t=arTarget();if(!t)return null;if(arLast&&arLast.id===t.id&&arLast.sig===arSigOf(t))return arLast.A;const b=boxOf(t.hs),i=barSpace(new Set(t.hs.map(h=>h.key)),b,arHead(t));return{x:b.x-i.dx,y:b.y-i.dy,w:b.w+i.dx,h:b.h+i.dy};};
 function arSet(on){arMode=on;arDrag=null;guides=[];const b=$('#arPick');b.setAttribute('aria-pressed',on);b.textContent=on?'選ぶのをやめる（Esc）':'プレビューで範囲を選ぶ';cv.style.cursor=on?'crosshair':'';
   document.body.classList.toggle('pick',on);if(MOB.matches)(on?$('#pickX'):b).focus({preventScroll:true}); // スマホでは、選ぶあいだ入力パネルをたたんでプレビューを大きくする
   if(on){sel=null;arNote('プレビューの上を斜めにドラッグして、箱を並べる範囲を選んでください。');}schedule();}
@@ -2224,17 +2264,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&arMode){e.preventDe
 const slHtml=(a,f,n,lo,hi)=>`<label class="sl"><span>${n}</span><input type="range" min="${lo}" max="${hi}" step="1" ${a}="${f}" aria-label="${n}"><input type="number" min="${lo}" max="${hi}" step="1" ${a}="${f}" aria-label="${n}（数値）"></label>`;
 // 1つの箱の大きさ（.bz。data-id＝頒布物。無ければ選択中の箱）。値は手動配置（design.free）に入れる。s：自動配置のときの大きさを100とした％、w・h：mm
 const bzHtml=()=>slHtml('data-b','s','大きさ ％',30,200)+slHtml('data-b','w','幅 mm',15,300)+slHtml('data-b','h','高さ mm',8,300);
-const bzHit=e=>lastB&&lastB.hits.find(h=>h.key===(e.dataset.id||sel));
+const bzHit=e=>{if(!lastB)return null;if(!e.dataset.id&&isMul()){const L=selMv().filter(h=>h.rs);return L.find(h=>h.key===sel)||L[0]||null;}return lastB.hits.find(h=>h.key===(e.dataset.id||sel));}; // 複数選んでいるときは、その中の 1 つの値を出す
 const bzVal=(h,f)=>Math.round(f==='s'?h.w/h.aw*100:h[f]);
 function updBz(e){const h=bzHit(e),ok=!!(h&&h.rs);$$('[data-b]',e).forEach(i=>{const f=i.dataset.b;i.disabled=!ok||h.lock;
     if(ok&&f!=='s')i.max=Math.round(f==='w'?lastB.W:lastB.H);
     if(document.activeElement!==i||i.type==='range')i.value=ok?bzVal(h,f):'';});}
-document.addEventListener('input',e=>{const t=e.target,f=t.dataset&&t.dataset.b,z=f&&t.closest('.bz'),h=z&&bzHit(z);
-  if(!h||!h.rs||h.lock||t.value===''||isNaN(+t.value))return;const v=Math.max(+t.min,Math.min(+t.max,+t.value)),r={x:h.x,y:h.y,w:h.w,h:h.h};
+document.addEventListener('input',e=>{const t=e.target,f=t.dataset&&t.dataset.b,z=f&&t.closest('.bz'),h=z&&bzHit(z);if(!h||t.value===''||isNaN(+t.value))return;
+  const many=!z.dataset.id&&isMul();(many?selMv():[h]).forEach(h=>bzSet(t,f,h));if(!many&&h.rs&&!h.lock&&!MOB.matches)sel=h.key;schedule();});
+function bzSet(t,f,h){if(!h.rs||h.lock)return;const v=Math.max(+t.min,Math.min(+t.max,+t.value)),r={x:h.x,y:h.y,w:h.w,h:h.h};
   if(f==='s'){const k=Math.max(v/100*h.aw/h.w,Math.min(1,Math.max(15/h.w,8/h.h)));r.w=h.w*k;r.h=h.h*k; // 縦横の比と中心を保つ。用紙の端からは出さない
     r.x=Math.max(0,Math.min(lastB.W-r.w,h.x+(h.w-r.w)/2));r.y=Math.max(0,Math.min(lastB.H-r.h,h.y+(h.h-r.h)/2));}
   else r[f]=v;
-  S.design.free[h.key]=r;if(!MOB.matches)sel=h.key;schedule();});
+  S.design.free[h.key]=r;}
 // 範囲外の数値を入れたとき・空にしたときは、確定したところで実際の値に直す（大きさは描き直したあとの値）
 document.addEventListener('change',e=>{const t=e.target,D=t.dataset||{},r=t.closest&&t.closest('[data-kid]'),z=t.closest&&t.closest('.bz');
   if(D.ks==='hb')return;if(D.ks&&r)t.value=Math.round(kv(S.design.kinds.find(x=>x.id===r.dataset.kid),D.ks)*10)/10;
@@ -2260,33 +2301,39 @@ const FE=['fsT','fsP','fsS','fsD'];
 // 箱ごとの％設定の範囲
 const PCT={fs:[50,200],is:[20,200],fsT:[50,200],fsP:[50,200],fsS:[50,200],fsD:[50,200]};
 const capMsg=h=>h&&h.icap?'この箱では '+h.icap+'% が上限です（箱を広げると大きくなります）':'';
+const selItems=()=>selHits().map(h=>S.items.find(i=>i.id===h.key)).filter(Boolean);
 function updProps(h){$$('.bz[data-id]',list).forEach(updBz); // 頒布物タブの「この箱の大きさ」
   props.hidden=MOB.matches?!h:!S.design.showProps;if(props.hidden)return; // スマホは設定に関係なく、箱を選んでいるときだけシートを出す。PC は設定で表示
-  const it=h&&S.items.find(i=>i.id===h.key);
-  {const z=$('#pBz'),q=$('#pKs'),kid=h&&h.key.startsWith('sec:')?h.key.slice(4):'';z.hidden=!(h&&h.rs);if(!z.hidden)updBz(z);q.hidden=!kid;q.dataset.kid=kid;if(kid)updKs(q);}
-  $('#pName').textContent=!h?'箱を選択してください':it?kName(kOf(S.design,it.kind))+'：'+(it.title||'（無題）'):isLg(h.key)?'サークルロゴ':h.key.startsWith('t:')?'文字：'+String((S.texts.find(t=>'t:'+t.id===h.key)||{}).s||'').split('\n')[0]:h.key.startsWith('po:')?'ポスターの文字：'+PON[h.key.slice(3)]:'見出し：'+kName(kOf(S.design,h.key.slice(4)));
-  $('#pMode').textContent=!h?'':(h.hid?'非表示・':'')+(h.lock?'ロック中・':'')+(S.design.free[h.key]?'手動配置':'自動配置');
+  const hs=h?selHits():[],many=hs.length>1,L=hs.filter(x=>!x.lock),its=selItems(),it=h&&(S.items.find(i=>i.id===h.key)||its[0]); // 複数のときの値は、最後に選んだ頒布物のもの
+  {const z=$('#pBz'),q=$('#pKs'),kid=h&&!many&&h.key.startsWith('sec:')?h.key.slice(4):'';z.hidden=!(many?L.some(x=>x.rs):h&&h.rs);if(!z.hidden)updBz(z);q.hidden=!kid;q.dataset.kid=kid;if(kid)updKs(q);}
+  $('#pName').textContent=!h?'箱を選択してください':many?hs.length+' 個をまとめて変更':it?kName(kOf(S.design,it.kind))+'：'+(it.title||'（無題）'):isLg(h.key)?'サークルロゴ':h.key.startsWith('t:')?'文字：'+String((S.texts.find(t=>'t:'+t.id===h.key)||{}).s||'').split('\n')[0]:h.key.startsWith('po:')?'ポスターの文字：'+PON[h.key.slice(3)]:'見出し：'+kName(kOf(S.design,h.key.slice(4)));
+  $('#pMode').textContent=!h||many?'':(h.hid?'非表示・':'')+(h.lock?'ロック中・':'')+(S.design.free[h.key]?'手動配置':'自動配置');
   const th=getTheme(S.design),ink=th.ink,fi=$('[data-i=fs]',props),ci=$('[data-i=tcol]',props),ai=$('[data-i=ta]',props);
   {const bi=$('[data-i=bcol]',props);bi.disabled=!it;bi.value=it&&it.bcol||th.card;}
   {const bs=$('#pBs');bs.disabled=!it;if(document.activeElement!==bs)bs.value=it&&it.bs||'';}
   {const ii=$('[data-i=is]',props);const on=!!it&&(!!it.img||(S.design.ph&&!kOf(S.design,it.kind).io));ii.disabled=!on;if(document.activeElement!==ii)ii.value=on?(+it.is||100):'';
-    const n=$('#pIsN'),t=capMsg(h);n.hidden=!t;n.textContent=t;}
+    const n=$('#pIsN'),t=many?'':capMsg(h);n.hidden=!t;n.textContent=t;}
   ai.disabled=!it;if(document.activeElement!==ai)ai.value=it?(it.ta===''||it.ta==null?100:+it.ta):'';
   fi.disabled=ci.disabled=!it;if(document.activeElement!==fi)fi.value=it?(+it.fs||100):'';ci.value=it&&it.tcol||ink;
   FE.forEach(f=>{const e=$(`[data-i=${f}]`,props);e.disabled=!it;if(document.activeElement!==e)e.value=it?(+it[f]||100):'';});
-  $('#pTxt').disabled=!it||(!it.tcol&&!it.bcol&&(it.ta==null||+it.ta===100)&&['fs','is'].concat(FE).every(f=>(+it[f]||100)===100));
-  $$('input[data-p]',props).forEach(i=>{const k=i.dataset.p;i.disabled=!h||h.lock||(!h.rs&&(k==='w'||k==='h'));if(document.activeElement!==i)i.value=h?Math.round(h[k]*10)/10:'';});
-  $('#pReset').disabled=$('#pPos').disabled=!h||h.lock||!S.design.free[h.key];
-  $('#pDel').disabled=!it&&!(h&&h.key.startsWith('t:'));} // 消せるのは頒布物と自由テキスト（見出しは不可）
+  $('#pTxt').disabled=its.every(it=>!it.tcol&&!it.bcol&&(it.ta==null||+it.ta===100)&&['fs','is'].concat(FE).every(f=>(+it[f]||100)===100));
+  const U=many&&L.length?boxOf(L):null; // 複数：X・Y は全体の左上、W・H は揃っているときだけ出す
+  $$('.pb .lf',props).forEach(e=>{const t=e.textContent.replace(/^(この|選んだ)箱/,many?'選んだ箱':'この箱');if(e.textContent!==t)e.textContent=t;});
+  $$('input[data-p]',props).forEach(i=>{const k=i.dataset.p,wh=k==='w'||k==='h',R=L.filter(x=>x.rs);i.disabled=!L.length||(wh&&!R.length);
+    if(document.activeElement!==i)i.value=!h?'':many?(!wh?(U?Math.round(U[k]*10)/10:''):R.length&&R.every(x=>Math.abs(x[k]-R[0][k])<.05)?Math.round(R[0][k]*10)/10:''):Math.round(h[k]*10)/10;});
+  $('#pReset').disabled=$('#pPos').disabled=!L.some(x=>S.design.free[x.key]);
+  $('#pDel').disabled=!it&&!hs.some(x=>x.key.startsWith('t:'));} // 消せるのは頒布物と自由テキスト（見出しは不可）
 props.addEventListener('change',e=>{const k=e.target.dataset.p,h=selHit(),v=parseFloat(e.target.value);
+  if(k&&isMul()){const L=selMv();if(!L.length||isNaN(v))return;const U=boxOf(L);L.forEach(x=>{const f={x:x.x,y:x.y,w:x.w,h:x.h};if(k==='x'||k==='y')f[k]+=v-U[k];else if(!x.rs)return;else f[k]=Math.max(k==='w'?15:8,v);S.design.free[x.key]=f;});schedule();return;}
   if(!k||!h||h.lock||isNaN(v))return;const f={x:h.x,y:h.y,w:h.w,h:h.h};f[k]=k==='w'?Math.max(15,v):k==='h'?Math.max(8,v):v;S.design.free[sel]=f;schedule();});
-props.addEventListener('input',e=>{const k=e.target.dataset.i,it=sel&&S.items.find(i=>i.id===sel);if(!k||!it)return;
+props.addEventListener('input',e=>{const k=e.target.dataset.i;if(k)selItems().forEach(it=>propIn(e,k,it));}); // 複数選んでいるときは、選んだ頒布物すべてに効かせる
+function propIn(e,k,it){
   if(PCT[k]){const v=+e.target.value;if(!v)return;it[k]=Math.max(PCT[k][0],Math.min(PCT[k][1],v));syncF(it,k);}
   else if(k==='ta'){if(e.target.value==='')return;it.ta=Math.max(0,Math.min(100,+e.target.value||0));}else it[k]=e.target.value;
-  if(k==='bs'){const e2=$(`details[data-id="${it.id}"] [data-f=bs]`,list);if(e2)e2.value=it.bs;updIsec(it,$(`details.it[data-id="${it.id}"]`,list));}schedule();});
+  if(k==='bs'){const e2=$(`details[data-id="${it.id}"] [data-f=bs]`,list);if(e2)e2.value=it.bs;updIsec(it,$(`details.it[data-id="${it.id}"]`,list));}schedule();}
 // 頒布物タブ側の同じ欄（表紙画像の大きさ・文字サイズ）にも反映する
 const syncF=(it,f)=>{const e=$(`details[data-id="${it.id}"] [data-f=${f}]`,list);if(e)e.value=+it[f]||100;};
-$('#pTxt').addEventListener('click',()=>{const it=sel&&S.items.find(i=>i.id===sel);if(it){it.tcol='';it.ta=100;it.bcol='';['fs','is'].concat(FE).forEach(f=>{it[f]=100;syncF(it,f);});schedule();}});
+$('#pTxt').addEventListener('click',()=>{selItems().forEach(it=>{it.tcol='';it.ta=100;it.bcol='';['fs','is'].concat(FE).forEach(f=>{it[f]=100;syncF(it,f);});schedule();});});
 $('#fBg').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{S.design.bg.img=await readImg(f);S.design.bg.name=f.name;}catch(x){setErr((x&&x.message)||'画像を読めませんでした');}fillForm();schedule();});
 $('#bBgX').addEventListener('click',()=>{S.design.bg.img='';S.design.bg.name='';fillForm();schedule();});
@@ -2298,8 +2345,12 @@ function applyPMin(){const m=!!UI.pmin;props.classList.toggle('min',m);$('#pBody
 $('#pMin').addEventListener('click',()=>{UI.pmin=!UI.pmin;applyPMin();saveUI();});
 $('#pClose').addEventListener('click',()=>{if(MOB.matches){sel=null;schedule();return;} // スマホ：選択を外してシートを閉じるだけ（設定は変えない）
   S.design.showProps=false;fillForm();schedule();});
-$('#pReset').addEventListener('click',()=>{if(sel&&!(S.design.lock||{})[sel]){delete S.design.free[sel];schedule();}});
-$('#pDel').addEventListener('click',()=>{const it=sel&&S.items.find(i=>i.id===sel),t=sel&&S.texts.find(x=>'t:'+x.id===sel);
+$('#pReset').addEventListener('click',()=>{selMv().forEach(h=>{delete S.design.free[h.key];});schedule();});
+$('#pDel').addEventListener('click',()=>{
+  if(isMul()){const its=selItems(),ks=selHits().map(h=>h.key),ts=S.texts.filter(t=>ks.includes('t:'+t.id)),lg=ks.includes(LGK),n=[its.length&&'頒布物 '+its.length+' 点',ts.length&&'自由テキスト '+ts.length+' 個',lg&&'サークルロゴ'].filter(Boolean);
+    if(!n.length||!confirm(n.join('、')+' を削除しますか？\n間違えたときは「戻す」（Ctrl+Z）で元に戻せます。'))return;
+    S.items=S.items.filter(i=>!its.includes(i));S.texts=S.texts.filter(t=>!ts.includes(t));its.forEach(i=>forgetBox(i.id));ts.forEach(t=>forgetBox('t:'+t.id));sel=null;if(lg)logoOff();renderList();renderTexts();schedule();return;}
+  const it=sel&&S.items.find(i=>i.id===sel),t=sel&&S.texts.find(x=>'t:'+x.id===sel);
   if(it){if(!okDel(it))return;S.items.splice(S.items.indexOf(it),1);forgetBox(it.id);renderList();schedule();}
   else if(sel===LGK){if(confirm('サークルロゴを外しますか？\n間違えたときは「戻す」（Ctrl+Z）で元に戻せます。'))logoOff();}
   else if(t){if(!okDelT(t))return;S.texts.splice(S.texts.indexOf(t),1);forgetBox('t:'+t.id);renderTexts();schedule();}});
@@ -2364,9 +2415,10 @@ applyUI();applyPMin();
 
 /* ---------- 箱の位置だけ戻す ---------- */
 // 大きさはそのままで、位置だけ自動配置の場所（左上）に戻す。大きさも自動のままなら、手動配置そのものを外す
-function resetPos(){const h=selHit();if(!h||h.lock||!S.design.free[h.key])return;
+function resetPos(){selMv().forEach(resetPos1);schedule();}
+function resetPos1(h){if(!S.design.free[h.key])return;
   if(!h.rs||(Math.abs(h.w-h.aw)<.05&&Math.abs(h.h-h.ah)<.05))delete S.design.free[h.key];
-  else S.design.free[h.key]={x:h.ax,y:h.ay,w:h.w,h:h.h};schedule();}
+  else S.design.free[h.key]={x:h.ax,y:h.ay,w:h.w,h:h.h};}
 $('#pPos').addEventListener('click',resetPos);$('#bPos').addEventListener('click',resetPos);
 
 /* ---------- 元に戻す／やり直し ---------- */
@@ -2945,7 +2997,7 @@ function layerModel(){const B=lastB,d=S.design;if(!B||!B.groups)return null;
 const gMembers=g=>(g.head?[g.head.key]:[]).concat(g.rows.map(r=>r.key));
 function renderLayers(force){if(!force&&!$('#t6').classList.contains('on'))return;const m=layerModel();if(!m)return;
   if(sel!==lySel&&sel){const g=m.groups.find(g=>(g.head&&g.head.key===sel)||g.rows.some(r=>r.key===sel));if(g)lyClosed.delete(g.id);} // 選んだ箱が閉じたまとまりの中なら開く
-  const sig=JSON.stringify([m,sel,[...lyClosed],curPg]);if(!force&&sig===lySig)return;lySig=sig;
+  const sig=JSON.stringify([m,sel,[...mul],[...lyClosed],curPg]),isSel=k=>k===sel||mul.has(k);if(!force&&sig===lySig)return;lySig=sig;
   const chip=K=>{const T=getTheme(S.design),c=K.c||kDef(K.id,T);return`<span class="kd" style="background:${c};color:${on(c)}">${esc(kName(K))}</span>`;};
   const vis=(k,hid,lab)=>`<button type="button" class="ic${hid?' off':''}" data-hid="${esc(k)}" aria-pressed="${hid}" title="${hid?'表示する':'非表示にする'}" aria-label="${esc(lab)}を${hid?'表示する':'非表示にする'}">${hid?IC.eyeOff:IC.eye}</button>`;
   const lck=(k,lock,lab)=>`<button type="button" class="ic${lock?' on':''}" data-lock="${esc(k)}" aria-pressed="${lock}" title="${lock?'ロックを外す':'ロックする'}" aria-label="${esc(lab)}を${lock?'ロック解除':'ロック'}">${lock?IC.lock:IC.unlock}</button>`;
@@ -2954,12 +3006,12 @@ function renderLayers(force){if(!force&&!$('#t6').classList.contains('on'))retur
   let h='';
   m.groups.forEach(g=>{const closed=lyClosed.has(g.id),hd=g.head,mem=gMembers(g),all=k=>mem.every(x=>(S.design[k]||{})[x]);
     const gh=all('hid'),gl=all('lock'),lab=g.label+'（まとまり）';
-    h+=`<div class="lg${hd&&sel===hd.key?' sel':''}${gh?' hd':''}" data-gid="${esc(g.id)}" ${hd?`data-key="${esc(hd.key)}"`:''}>`+
+    h+=`<div class="lg${hd&&isSel(hd.key)?' sel':''}${gh?' hd':''}" data-gid="${esc(g.id)}" ${hd?`data-key="${esc(hd.key)}"`:''}>`+
       `<button type="button" class="tw" data-tw="${esc(g.id)}" aria-expanded="${!closed}" aria-label="${esc(g.label)}を${closed?'開く':'閉じる'}">${closed?'▸':'▾'}</button>`+
       `<span class="dh" title="ドラッグで重なり順を変更" aria-hidden="true">⋮⋮</span>`+
       `<span class="icg" data-g="${esc(g.id)}">${vis('g:'+g.id,gh,lab)}${lck('g:'+g.id,gl,lab)}</span>`+
       `${g.kind?chip(g.kind):''}<span class="ln">${g.kind?'見出しと頒布物':esc(g.label)}</span><span class="sz">${g.rows.length}点</span>${hd?tags(hd)+rs(hd):''}</div>`;
-    if(!closed)g.rows.forEach(r=>{h+=`<div class="lr${sel===r.key?' sel':''}${r.hid?' hd':''}" data-key="${esc(r.key)}" data-gid="${esc(g.id)}" role="button" tabindex="0">`+
+    if(!closed)g.rows.forEach(r=>{h+=`<div class="lr${isSel(r.key)?' sel':''}${r.hid?' hd':''}" data-key="${esc(r.key)}" data-gid="${esc(g.id)}" role="button" tabindex="0">`+
       `<span class="dh" title="ドラッグで重なり順を変更" aria-hidden="true">⋮⋮</span>${vis(r.key,r.hid,r.name)}${lck(r.key,r.lock,r.name)}`+
       `${r.kind?chip(r.kind):''}<span class="ln">${esc(r.name)}</span>${tags(r)}<span class="sz">${r.w}×${r.h}</span>${rs(r)}</div>`;});});
   if(!m.groups.length)h+='<div class="em">このページに置いている箱はありません</div>';
@@ -2977,7 +3029,7 @@ function zMove(key,how){const w=zWhere(key);if(!w)return;const a=w.list,i=w.i,n=
   a.splice(t,0,a.splice(i,1)[0]);w.save(a);schedule();}
 function updLyTool(){const w=zWhere(sel),n=w?w.list.length:0,i=w?w.i:-1;
   $$('button[data-z]',lyTool).forEach(b=>{const z=b.dataset.z;b.disabled=!w||n<2||((z==='top'||z==='up')&&i===0)||((z==='bottom'||z==='down')&&i===n-1);});
-  $('#lyWhat').textContent=!w?'箱を選ぶと重なり順を変えられます':sel.startsWith('sec:')?'まとまりごと動かします':'まとまりの中で動かします';}
+  $('#lyWhat').textContent=!w?'箱を選ぶと重なり順を変えられます':isMul()?'最後に選んだ箱だけを動かします':sel.startsWith('sec:')?'まとまりごと動かします':'まとまりの中で動かします';}
 lyTool.addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(z&&sel)zMove(sel,z.dataset.z);});
 // 非表示・ロックの切り替え（g: で始まるものは、まとまりの全員をまとめて切り替える）
 function toggleFlag(f,key){const d=S.design,o=d[f];
@@ -2990,8 +3042,8 @@ lyEl.addEventListener('click',e=>{if(lyDragging())return;
   const lb=e.target.closest('[data-lock]');if(lb){toggleFlag('lock',lb.dataset.lock);return;}
   const rs=e.target.closest('[data-reset]');if(rs){delete S.design.free[rs.dataset.reset];schedule();return;}
   if(e.target.closest('.dh'))return;
-  const r=e.target.closest('[data-key]');if(r){sel=r.dataset.key;schedule();}});
-lyEl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.key){e.preventDefault();sel=e.target.dataset.key;schedule();}});
+  const r=e.target.closest('[data-key]');if(r){if(e.ctrlKey||e.metaKey||e.shiftKey||mulMode)selTog(r.dataset.key);else selOne(r.dataset.key);schedule();}});
+lyEl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.key){e.preventDefault();if(e.ctrlKey||e.metaKey||e.shiftKey||mulMode)selTog(e.target.dataset.key);else selOne(e.target.dataset.key);schedule();}});
 lyEl.addEventListener('pointerover',e=>{if(e.pointerType==='touch'||lyDragging())return;const r=e.target.closest('[data-key]'),k=r?r.dataset.key:null;if(k!==hoverKey){hoverKey=k;schedule();}});
 lyEl.addEventListener('pointerleave',()=>{if(hoverKey){hoverKey=null;schedule();}});
 // ⋮⋮ のドラッグで重なり順を入れ替える（行はまとまりの中で、まとまりの行はまとまりごと）
