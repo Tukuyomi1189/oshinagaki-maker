@@ -195,7 +195,7 @@ dialog::backdrop{background:rgba(20,22,35,.5)}
 .hb th{background:#f1eee9;white-space:nowrap;font-weight:700;width:38%}
 kbd{font:12px/1 ui-monospace,Consolas,monospace;background:#fff;border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:2px 5px;white-space:nowrap}
 /* 確認モード：入力パネルを隠してプレビューを最大にする（編集はしない） */
-#split{display:none}
+#split,#pickBar{display:none}
 #bEdit{display:none;position:fixed;right:12px;bottom:52px;z-index:6;background:var(--ac2);color:#fff;border-color:var(--ac2);border-radius:99px;padding:8px 16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.28)}
 body.view header,body.view aside,body.view #split,body.view #props,body.view #al{display:none!important}
 body.view #bEdit{display:block}
@@ -210,6 +210,10 @@ body.view #cv{touch-action:auto}
   #split::before{content:"";width:48px;height:5px;border-radius:3px;background:var(--sub);opacity:.45}
   #split.on::before,#split:focus-visible::before{background:var(--ac);opacity:1}
   #split:focus-visible{outline:none}
+  /* 並べ直す範囲を選ぶあいだ：入力パネルをたたみ、プレビューの下に案内と「やめる」だけを出す（高さを 0 にするだけなので、パネルのスクロール位置は残る） */
+  body.pick aside{height:0;visibility:hidden}body.pick #split,body.pick #hint{display:none}
+  body.pick #pickBar{display:flex;flex:none;align-items:center;gap:10px;padding:8px 12px;background:var(--pn);border-top:1px solid var(--ln);font-size:13px}
+  #pickBar span{flex:1}#pickBar button{flex:none;padding:9px 12px}
   nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{font-size:13px;flex:1 0 auto;padding:10px 9px} /* タブが増えたので、狭い画面では横にスクロール */
   footer{flex-wrap:wrap;gap:4px 8px;padding:4px 8px}footer .pc,footer #stat{display:none}
   #hint{display:inline;color:var(--ac2);font-size:12px} /* 箱を選んでいないときの操作のヒント（スマホのみ） */
@@ -452,7 +456,7 @@ body.view #cv{touch-action:auto}
     <div class="chk"><label><input type="checkbox" id="arS" checked>余ったマスは、箱の幅を広げて埋める</label></div>
     <div class="bar"><button type="button" id="arPick" class="pri" aria-pressed="false">プレビューで範囲を選ぶ</button><button type="button" id="arGo">今の範囲で並べ直す</button></div>
     <p class="note" id="arMsg" role="status" hidden></p>
-    <p class="note"><b>プレビューで範囲を選ぶ</b>を押して、プレビューの上を斜めにドラッグすると、選んだ種別の箱がその範囲の中に並びます。見出しのバーも範囲の中に入ります（ドラッグ中の濃い青のところ）。マス数が空欄なら、点数と範囲の形から自動で決めます。並べたあとにマス数を変えると、同じ範囲の中で並べ直します。<br>並べた箱は手動配置になります。ほかの種別の箱は動きません。「戻す」で元に戻せます。</p>
+    <p class="note"><b>プレビューで範囲を選ぶ</b>を押して、プレビューの上を斜めにドラッグすると（スマホでは、選ぶあいだプレビューが大きくなります）、選んだ種別の箱がその範囲の中に並びます。見出しのバーも範囲の中に入ります（ドラッグ中の濃い青のところ）。マス数が空欄なら、点数と範囲の形から自動で決めます。並べたあとにマス数を変えると、同じ範囲の中で並べ直します。<br>並べた箱は手動配置になります。ほかの種別の箱は動きません。「戻す」で元に戻せます。</p>
     <h3 class="sh">1つずつ動かす</h3>
     <p class="note">プレビュー上で箱を<b>ドラッグ</b>して移動、<b>辺や角</b>をドラッグして大きさ変更（上下左右の辺はその方向だけ、角は縦横同時）（中の文字も追従）。見出しも動かせます。<br>ドラッグ中は、ほかの箱の端・中心や用紙の中央・余白に吸着し、<b>ピンクの目安線</b>が出ます（<b>Alt</b>で補正のあり・なしが逆になる）。<b>Shift</b>を押しながら辺や角をドラッグすると、中心を保ったまま大きさが変わります。箱を選ぶと画面下に揃えボタンが出ます。矢印キーで1mm移動、<b>Shift＋矢印</b>でサイズ変更、<b>Ctrl</b>併用で0.5mm。<br><b>ダブルクリック</b>か <b>Delete</b> でその箱だけ自動配置に戻ります。用紙サイズを変えると箱の手動配置はリセットされます（自由テキストは新しい用紙のほぼ同じ位置に移ります）。</p>
     <div class="chk"><label><input type="checkbox" data-k="design.showProps">プロパティパネルを表示（選択中の箱の名前・位置・大きさ。数値入力可。スマホでは箱をタップすると自動で表示）</label></div>
@@ -578,6 +582,7 @@ body.view #cv{touch-action:auto}
   </div>
   </div>
 </div>
+<div id="pickBar"><span id="pickMsg" role="status"></span><button type="button" id="pickX">選ぶのをやめる</button></div>
 <div id="split" role="separator" tabindex="0" aria-orientation="horizontal" aria-valuemin="15" aria-valuemax="85" aria-label="プレビューと入力パネルの境目。上下にドラッグ、または矢印キーで比率を変更。ダブルクリックで 1:3 に戻す" title="ドラッグで比率を変更／ダブルクリックで 1:3 に戻す"></div>
 <section id="stage"><canvas id="cv" tabindex="0" aria-label="お品書きプレビュー。箱を選んで矢印キーで移動、Shift＋矢印でサイズ変更、Deleteで自動配置に戻す"></canvas></section>
 </main>
@@ -790,6 +795,7 @@ body.view #cv{touch-action:auto}
 <table>
 <tr><th>右上の「確認」</th><td>入力パネルを隠してプレビューを画面いっぱいに表示します。うっかり箱を動かさないよう、確認モードでは箱を動かせません</td></tr>
 <tr><th>「調整に戻る」（または <kbd>Esc</kbd>）</th><td>入力パネルを戻して、編集できる状態に戻ります</td></tr>
+<tr><th>範囲を選ぶとき（スマホ）</th><td>レイアウトタブの「プレビューで範囲を選ぶ」を押すと、選ぶあいだだけ入力パネルがたたまれ、プレビューが大きくなります。選び終わるか「選ぶのをやめる」を押すと、元の比率に戻ります</td></tr>
 <tr><th>境目のつまみ（スマホ）</th><td>プレビューと入力パネルの間のつまみを上下にドラッグして比率を変えます。初期値はプレビュー 1：入力パネル 3。ダブルタップで 1:3 に戻ります</td></tr>
 </table>
 <p class="note">モードと境目の位置は、この端末のブラウザに記憶されます（プロジェクトの JSON には入りません）。</p>
@@ -2004,7 +2010,7 @@ function arCells(n,A,c,r,wide){const g=3.5*Math.min(lastB.W,lastB.H)/210;
     for(let j=0;j<m;j++,k++)out.push({x:x0+j*(w+g),y:A.y+i*(ch+g),w,h:ch});}
   return{out,c,r,more};}
 const arOpt=()=>{const v=(id,mx)=>Math.max(0,Math.min(mx,Math.round(+$(id).value)||0));return[v('#arC',12),v('#arR',30),$('#arS').checked];};
-const arNote=(t,bad)=>{const m=$('#arMsg');m.hidden=!t;m.textContent=t||'';m.style.color=bad?'var(--ac)':'';};
+const arNote=(t,bad)=>{const m=$('#arMsg');m.hidden=!t;[m,$('#pickMsg')].forEach(e=>{e.textContent=t||'';e.style.color=bad?'var(--ac)':'';});};
 const arSigOf=t=>JSON.stringify(t.hs.map(h=>S.design.free[h.key]));
 // 範囲 A のうち、見出しのバーの分を除いた、箱を並べる場所
 const arHead=t=>(S.design.lock||{})[t.head]?null:t.head; // 並べ直すときに自動の位置へ戻す見出し（ロックしていれば戻さない）
@@ -2019,6 +2025,7 @@ function arApply(A){const t=arTarget();if(!t)return false;const I=arInner(t,A),q
 // 今の範囲：前に並べた範囲（そのあと箱を動かしていなければ）。なければ、今ある箱と見出しのバーを囲む範囲
 const arNow=()=>{const t=arTarget();if(!t)return null;if(arLast&&arLast.id===t.id&&arLast.sig===arSigOf(t))return arLast.A;const b=arBox(t.hs),i=barSpace(new Set(t.hs.map(h=>h.key)),b,arHead(t));return{x:b.x-i.dx,y:b.y-i.dy,w:b.w+i.dx,h:b.h+i.dy};};
 function arSet(on){arMode=on;arDrag=null;guides=[];const b=$('#arPick');b.setAttribute('aria-pressed',on);b.textContent=on?'選ぶのをやめる（Esc）':'プレビューで範囲を選ぶ';cv.style.cursor=on?'crosshair':'';
+  document.body.classList.toggle('pick',on);if(MOB.matches)(on?$('#pickX'):b).focus({preventScroll:true}); // スマホでは、選ぶあいだ入力パネルをたたんでプレビューを大きくする
   if(on){sel=null;arNote('プレビューの上を斜めにドラッグして、箱を並べる範囲を選んでください。');}schedule();}
 const arRect=()=>{const{p,q}=arDrag;return{x:Math.min(p.x,q.x),y:Math.min(p.y,q.y),w:Math.abs(p.x-q.x),h:Math.abs(p.y-q.y)};};
 // 用紙の中に収め、ほかの箱の端・余白に吸着する（これから並べ直す箱は除く。補正なしのときはしない）
@@ -2037,6 +2044,7 @@ function arUI(B){const ts=arTargets(B),e=$('#arT'),sg=JSON.stringify(ts.map(t=>[
   if(sel!==arSel){arSel=sel;const t=sel&&ts.find(t=>t.head===sel||t.hs.some(h=>h.key===sel));if(t&&t.id!==e.value){e.value=t.id;arNote('');}}
   $('#arGo').disabled=$('#arPick').disabled=!ts.length;}
 $('#arPick').addEventListener('click',()=>{const on=!arMode;arSet(on);if(!on)arNote('');});
+$('#pickX').addEventListener('click',()=>{arSet(false);arNote('');});
 $('#arGo').addEventListener('click',()=>{const A=arNow();if(A)arApply(A);});
 $('#arT').addEventListener('change',()=>{if(!arMode)arNote('');});
 // 並べたあとにマス数などを変えたら、同じ範囲ですぐ並べ直す（箱を手で動かしたあとは、ボタンを押すまで変えない）
@@ -2168,7 +2176,7 @@ const isecOpen=g=>g in UI.isec?!!UI.isec[g]:!!ISEC_OPEN[g];
 function applyUI(){document.body.classList.toggle('view',UI.view);mainEl.style.setProperty('--ah',UI.ah+'%');
   split.setAttribute('aria-valuenow',100-UI.ah);split.setAttribute('aria-valuetext','プレビュー '+(100-UI.ah)+'％');}
 const setAh=v=>{UI.ah=Math.round(Math.min(85,Math.max(15,v)));applyUI();};
-const setView=v=>{UI.view=v;if(v){sel=null;drag=null;guides=[];}applyUI();saveUI();schedule();
+const setView=v=>{if(arMode){arSet(false);arNote('');}UI.view=v;if(v){sel=null;drag=null;guides=[];}applyUI();saveUI();schedule();
   (v?$('#bEdit'):$('#bView')).focus({preventScroll:true});};
 $('#bView').addEventListener('click',()=>setView(true));
 $('#bEdit').addEventListener('click',()=>setView(false));
