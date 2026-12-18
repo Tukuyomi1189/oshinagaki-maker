@@ -59,7 +59,7 @@ details.sec[open]>summary::after{transform:rotate(-135deg);margin-bottom:-2px}
 details.sec>summary:hover h2{color:var(--ac)}details.sec>.sb{padding:2px 2px 14px}
 /* バーと数値の組（大きさ・長さの調整） */
 .sl{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:12px;color:var(--ink)}.sl span{flex:0 0 92px}.sl input[type=range]{flex:1;min-width:0;margin:0;accent-color:var(--ac)}.sl input[type=number]{width:64px;flex:none;margin:0;padding:3px 5px;text-align:right}
-.ks{border-top:1px dashed var(--ln);padding:8px 0 2px}.ks>.kd{display:inline-block;margin-bottom:6px}
+.ks{border-top:1px dashed var(--ln);padding:8px 0 2px}.ks>.kd{display:inline-block;margin-bottom:6px}.hb1{display:inline-flex;align-items:center;gap:5px;margin:0 0 6px 10px;color:var(--ink)}.nob .sl:has([data-ks=pl]){opacity:.45}#props .hb1{margin:0 0 6px}#props .hb1 input{width:auto}#props .ksp .sl span{flex-basis:74px;white-space:nowrap}
 #props .bz,#props .ksp{margin:0 0 8px}#props .sl{gap:6px;margin:0 0 4px}#props .sl span{flex:0 0 56px;color:var(--ink)}#props .sl input[type=range]{padding:0}#props .sl input[type=number]{width:48px}
 h3.sh{font-size:12px;margin:14px 0 6px;color:var(--ink)}h3.sh:first-child{margin-top:4px}
 /* 頒布物の詳細の中の小さな折りたたみ */
@@ -417,8 +417,9 @@ body.view #cv{touch-action:auto}
     <label class="sl"><span>箱の高さ ％</span><input type="range" min="30" max="100" step="1" data-k="design.bxh" aria-label="すべての箱の高さ ％"><input type="number" min="30" max="100" step="1" data-k="design.bxh"></label>
     <p class="note">100％が用紙いっぱいに並べた大きさです。下げると箱が小さくなり、その分の余白ができます。</p>
     <h3 class="sh">種別ごと</h3>
+    <div class="chk"><label><input type="checkbox" id="hbAll">見出しのバーを表示（すべての種別）</label></div>
     <div id="kindSize"></div>
-    <p class="note"><b>箱の高さの比</b>：上げるとその種別の箱が高くなり、ほかの種別の箱は用紙に収まるよう低くなります（種別が1つだけのときは、上の「すべての箱」で調整します）。<br><b>札の長さ</b>：種別の名前が入った色付きの札の長さ。0 は文字に合わせた長さ、100 で右端まで伸びます。<br><b>線の長さ</b>：札の右に伸びる線の長さ。0 で線なし、100 で右端まで。<br>札と線は、プレビューで見出しを選んで<b>丸いつまみ</b>をドラッグしても変えられます。<br>デザインの雰囲気によっては札や線がないので、変わらないことがあります。</p>
+    <p class="note"><b>バーを表示</b>：オフにすると、その種別の見出し（札と線）が消え、空いた分だけ箱が大きくなります。画像だけの種別の<b>まとめ価格</b>は残ります。線だけ消すときは「線の長さ」を 0 にします。<br><b>箱の高さの比</b>：上げるとその種別の箱が高くなり、ほかの種別の箱は用紙に収まるよう低くなります（種別が1つだけのときは、上の「すべての箱」で調整します）。<br><b>札の長さ</b>：種別の名前が入った色付きの札の長さ。0 は文字に合わせた長さ、100 で右端まで伸びます。<br><b>線の長さ</b>：札の右に伸びる線の長さ。0 で線なし、100 で右端まで。<br>札と線は、プレビューで見出しを選んで<b>丸いつまみ</b>をドラッグしても変えられます。<br>デザインの雰囲気によっては札や線がないので、変わらないことがあります。</p>
     <button type="button" id="bSize">大きさと長さをすべて初期値に戻す</button>
     <p class="note"><b>1つの箱だけ</b>変えるときは、頒布物タブの「箱の大きさ・見た目」か、プロパティパネルのバーで調整します。</p>
     </div></details>
@@ -715,6 +716,7 @@ body.view #cv{touch-action:auto}
 <tr><th>箱の大きさ</th><td><b>均等</b>：同じ種別の箱は同じ大きさ（今までどおり）。<b>中身に合わせる</b>：表紙の枚数と段数に合わせて箱の高さを変えます（表紙が多い箱は高く、横長の写真だけの箱は低く）。<b>表紙の多い箱を広く</b>：さらに、表紙の多い箱は何列か使って横にも広げます。どちらも用紙に収まるよう、ほかの箱の大きさを調整します</td></tr>
 <tr><th>すべての箱の幅・高さ</th><td>「箱の大きさ・見出しの長さ」のバーか数値（30〜100％）で、すべての箱をまとめて小さくします。100％ が用紙いっぱいに並べた大きさで、下げた分は余白になります</td></tr>
 <tr><th>箱の高さの比（種別ごと）</th><td>50〜200％。上げるとその種別の箱が高くなり、ほかの種別の箱は用紙に収まるよう低くなります</td></tr>
+<tr><th>見出しのバーを表示</th><td>「箱の大きさ・見出しの長さ」で、見出しのバー（札と線）を種別ごと、またはすべてまとめて消せます。空いた分だけ箱が大きくなり、並び順と種別のまとまりはそのままです。画像だけの種別の<b>まとめ価格</b>と、委託元の小見出しは残ります（小見出しは「委託元ごとに小見出しを付ける」で切り替え）。見出しを選んだときのプロパティパネルでも消せます。戻すときはレイアウトタブから</td></tr>
 <tr><th>札の長さ・線の長さ（種別ごと）</th><td><b>札</b>は種別の名前が入った色付きのバー（0＝文字に合わせる、100＝右端まで）、<b>線</b>はその右に伸びる線（0＝なし、100＝右端まで）。プレビューで見出しを選ぶと出る<b>丸いつまみ</b>をドラッグするか、プロパティパネルでも変えられます。レトロは縦の札の高さ、ノートは見出しの下線の長さが「札の長さ」で変わります。POP は札も線もないので変わりません。新聞は「線の長さ」だけ効きます</td></tr>
 <tr><th>種別ごとに見出しで分ける</th><td>オフにすると見出しなしで登録順に並びます</td></tr>
 <tr><th>新刊を大きく</th><td>新刊の行を約1.6倍の高さにします</td></tr>
@@ -938,6 +940,7 @@ const mkKinds=()=>DEF_KINDS.map(([id,n])=>({id,n,c:'',bs:'',io:false,ap:'',it:fa
 const fbKind=d=>d.kinds.find(k=>k.id==='old')||d.kinds[0]; // 見つからない種別は「既刊」（無ければ先頭）として扱う
 // 種別ごとの大きさ・長さ（％）。sz：箱の高さの比、pl：見出しの札の長さ（0＝文字に合わせる）、ll：見出しの線の長さ。[最小, 最大, 初期値]
 const KSZ={sz:[50,200,100],pl:[0,100,0],ll:[0,100,100]};
+const hbOn=K=>!K||K.hb!==false; // 種別の見出しのバー（札と線）を出すか
 const clampN=(v,lo,hi,def)=>v===''||v==null||isNaN(+v)?def:Math.max(lo,Math.min(hi,+v));
 const kv=(K,f)=>clampN(K&&K[f],...KSZ[f]);
 const kOf=(d,id)=>d.kinds.find(k=>k.id===id)||fbKind(d);
@@ -1064,7 +1067,7 @@ function norm(j){const b=blank();
   // 種別：形を整える（保存データに無ければ初期の6種類）。各種別にページの設定を用意し、一覧に無い種別の頒布物は「既刊」へ
   {const seen=new Set(),src=Array.isArray(j.design&&j.design.kinds)?j.design.kinds:[];
     s.design.kinds=src.filter(k=>k&&/^[\w-]+$/.test(String(k.id))&&!seen.has(String(k.id))&&seen.add(String(k.id)))
-      .map(k=>({id:String(k.id),n:String(k.n==null?'':k.n),c:/^#[0-9a-f]{6}$/i.test(k.c)?k.c:'',bs:BSID.has(k.bs)?k.bs:'',io:!!k.io,ap:String(k.ap==null?'':k.ap),it:!!k.it,side:!!k.side,sz:kv(k,'sz'),pl:kv(k,'pl'),ll:kv(k,'ll')}));
+      .map(k=>({id:String(k.id),n:String(k.n==null?'':k.n),c:/^#[0-9a-f]{6}$/i.test(k.c)?k.c:'',bs:BSID.has(k.bs)?k.bs:'',io:!!k.io,ap:String(k.ap==null?'':k.ap),it:!!k.it,side:!!k.side,hb:k.hb!==false,sz:kv(k,'sz'),pl:kv(k,'pl'),ll:kv(k,'ll')}));
     if(!s.design.kinds.length)s.design.kinds=mkKinds();
     s.design.kinds.forEach(k=>{if(!s.design.pg[k.id])s.design.pg[k.id]=1;});
     const ids=new Set(s.design.kinds.map(k=>k.id)),fb=fbKind(s.design).id;s.items.forEach(i=>{if(!ids.has(i.kind))i.kind=fb;});}
@@ -1252,7 +1255,9 @@ function build(S,M,page){
   const secs=[],VH=LK==='retro'&&d.group,VW=8*u*FS.sec; // VH：見出しを左に縦書きで立てる（レトロ）。VW＝その幅
   if(d.group){for(const K of d.kinds){const it=items.filter(i=>kOf(d,i.kind).id===K.id);if(!it.length)continue;const io=!!K.io;
       const by=new Map();if(d.csHead)it.forEach(i=>{const c=csOf(i);if(c){if(!by.has(c))by.set(c,[]);by.get(c).push(i);}});
-      secs.push({k:K.id,it:by.size?it.filter(i=>!csOf(i)):it,hh:VH?0:sh,io,vh:VH});by.forEach((a,c)=>secs.push({k:K.id,sub:c,it:a,hh:shSub,io,vh:VH}));}}
+      // バーを消した種別（K.hb）は見出しの場所も詰める。ただし画像だけの種別のまとめ価格は、消すと値段が分からなくなるので価格だけ残す
+      const bar=hbOn(K)||(io&&!!String(K.ap||'').trim()),vh=VH&&bar;
+      secs.push({k:K.id,it:by.size?it.filter(i=>!csOf(i)):it,hh:VH||!bar?0:sh,io,vh});by.forEach((a,c)=>secs.push({k:K.id,sub:c,it:a,hh:shSub,io,vh}));}}
   else if(items.length)secs.push({k:null,it:items,hh:0});
   const setC=(s,c)=>{s.c=Math.max(1,Math.min(s.it.length,c));s.r=Math.ceil(s.it.length/s.c);};
   secs.forEach(s=>{const big=s.k==='new'&&d.newBig&&!s.io;const z=s.k?kv(kOf(d,s.k),'sz')/100:1;s.wt=(big?1.6:1)*z;s.cp=Math.max(1,z);setC(s,big?(+d.newCols||1):(+d.cols||1));});
@@ -1335,11 +1340,11 @@ function build(S,M,page){
       if(!F[b.key]){const its=ps.filter(t=>t.k===b.k).flatMap(t=>t.it);if(its.some(it=>F[it.id])){const q=spanOfBoxes(its);b.x=b.hit.x=Math.max(0,q.l-g-VW);b.y=b.hit.y=Math.max(0,b.y+q.dt);b.y0+=q.dt;b.y1+=q.db;b.hit.fo=true;}} // 動かした箱があれば、箱のすぐ左に付け、上端から下端までの高さにする
       const n0=ops.length,K=kOf(d,b.k),lab=kName(K),pl=kv(K,'pl')/100,h0=Math.max(VW,b.y1-b.y0),
         hn=Math.min(h0,Array.from(lab).length*VW*.72+3*u+(b.ap?M(b.ap,VW*.42,1)+3*u:0)),h=pl?Math.max(h0*pl,hn):h0; // 札の長さ（％）。文字が入る長さより短くはしない
-      b.hit.h=b.hit.ah=h;b.hit.hd={kid:b.k,pl:{ax:'y',x:b.x+VW/2,y:b.y+h,len:h,nat:hn,max:h0,base:h0}};BK=b.key;
-      R(b.x,b.y,VW,h,K.c||T.band,{g:'見出し：'+lab});
+      b.hit.h=b.hit.ah=h;const on1=hbOn(K),apC=on1?on(K.c||T.band):T.accent;if(on1)b.hit.hd={kid:b.k,pl:{ax:'y',x:b.x+VW/2,y:b.y+h,len:h,nat:hn,max:h0,base:h0}};BK=b.key;
+      if(on1)R(b.x,b.y,VW,h,K.c||T.band,{g:'見出し：'+lab});
       const z=fit(b.ap||'',h*.45,VW*.42,1),apL=b.ap?M(b.ap,z,1)+3*u:0,ch=Array.from(lab),room=h-apL-3*u;let ls=Math.min(VW*.62,room/(ch.length*1.15));
-      const ty=b.y+1.5*u+Math.max(0,(room-ch.length*ls*1.15)/2);ch.forEach((c,i)=>X(c,b.x+VW/2,ty+i*ls*1.15+ls*.9,ls,on(K.c||T.band),{al:'c',ff:'serif',cat:'sec',g:'見出し：'+lab}));
-      if(b.ap)X(b.ap,b.x+VW/2,b.y+h-apL/2-1*u+z*.36,z,on(K.c||T.band),{al:'c',rot:90,cat:'price',g:'まとめ価格：'+lab});
+      const ty=b.y+1.5*u+Math.max(0,(room-ch.length*ls*1.15)/2);if(on1)ch.forEach((c,i)=>X(c,b.x+VW/2,ty+i*ls*1.15+ls*.9,ls,on(K.c||T.band),{al:'c',ff:'serif',cat:'sec',g:'見出し：'+lab}));
+      if(b.ap)X(b.ap,b.x+VW/2,b.y+h-apL/2-1*u+z*.36,z,apC,{al:'c',rot:90,cat:'price',g:'まとめ価格：'+lab});
       BK=null;const add=ops.length-n0;ops.splice(b.i,0,...ops.splice(n0));lns.forEach(l=>{if(l.i>=b.i)l.i+=add;});};
     const drawSec=s=>{const bx=s.X+(s.vh?VW+g:0),bw=s.Wd-(s.vh?VW+g:0),K=s.k?kOf(d,s.k):null,pl=kv(K,'pl')/100,ll=kv(K,'ll')/100,cw=s.cw*GW,pc=K&&(K.c||(s.k==='new'?T.accent:T.ink));
       let ln=null;
@@ -1357,17 +1362,18 @@ function build(S,M,page){
         // 札の長さ：文字に合わせた長さ（n）と、段の幅の pl ％ の長いほう（まとめ価格の場所は空ける）
         const pmax=bw-(apStr?M(apStr,aps,1)+5*u:0),pIn={},pLen=n=>{pIn.nat=n;return pIn.len=pl?Math.max(n,Math.min(pmax,bw*pl)):n;},pw=pLen(M(lab,ls,1)+7*u);
         let lx=q.x+pw+2*u,lst='';const G2='見出し：'+lab; // lst：見出しの線の描き方（''＝細い線、no＝なし、full＝下に太い罫）
-        if(LK==='print'){const pw2=pLen(M(lab,ls,1)+6*u);R(q.x,q.y,pw2,ph,pc,{g:G2});X(lab,q.x+pw2/2,mid(q.y,ph,ls),ls,on(pc),{al:'c',cat:'sec',g:G2});lx=q.x+pw2+2*u;}
+        if(!hbOn(K)){lx=q.x;lst='no';} // バーを消した種別：まとめ価格だけ
+        else if(LK==='print'){const pw2=pLen(M(lab,ls,1)+6*u);R(q.x,q.y,pw2,ph,pc,{g:G2});X(lab,q.x+pw2/2,mid(q.y,ph,ls),ls,on(pc),{al:'c',cat:'sec',g:G2});lx=q.x+pw2+2*u;}
         else if(LK==='pop'){const dm=ph*.55,c0=q.x+dm*.6,c1=q.y+ph/2,z=ls*1.15;PG([[c0,c1-dm/2],[c0+dm/2,c1],[c0,c1+dm/2],[c0-dm/2,c1]],T.accent,{g:G2});X(lab,q.x+dm*1.3,mid(q.y,ph,z),z,pc===T.accent?T.accent:T.ink,{ff:'dela',cat:'sec',g:G2});lst='no';}
         else if(LK==='note'){const z=ls*1.15,tw2=M(lab,z,1,'hand');R(q.x,q.y+ph-1.1*u,pLen(tw2+3*u),1*u,'#5f8fc0',{r:.5*u,g:G2});X(lab,q.x+1.5*u,mid(q.y,ph,z)-.4*u,z,pc===T.accent?T.accent:T.ink,{ff:'hand',cat:'sec',g:G2});lst='no';}
         else if(LK==='news'){X(lab,q.x,mid(q.y,ph,ls)-.3*u,ls,pc===T.accent?T.accent:T.ink,{cat:'sec',g:G2});lx=q.x;lst='full';}
         else{R(q.x,q.y,pw,ph,pc,{r:ph/2,g:G2});X(lab,q.x+pw/2,mid(q.y,ph,ls),ls,on(pc),{al:'c',cat:'sec',g:G2});}
         // hd：プレビューでつかんで長さを変えるつまみ。len＝今の長さ、nat＝文字に合わせた長さ、max＝いちばん長くできる長さ、base＝100％の長さ
-        if(LK!=='pop'&&LK!=='news')hits[hits.length-1].hd={kid:s.k,pl:{ax:'x',x:q.x+pIn.len,y:LK==='note'?q.y+ph-.6*u:q.y+ph/2,len:pIn.len,nat:pIn.nat,max:Math.max(pIn.nat,pmax),base:bw,lim:pmax}};
+        if(hbOn(K)&&LK!=='pop'&&LK!=='news')hits[hits.length-1].hd={kid:s.k,pl:{ax:'x',x:q.x+pIn.len,y:LK==='note'?q.y+ph-.6*u:q.y+ph/2,len:pIn.len,nat:pIn.nat,max:Math.max(pIn.nat,pmax),base:bw,lim:pmax}};
         ln={i:ops.length,k:'sec:'+s.k,x:lx,y:lst==='full'?q.y+ph-.7*u:q.y+ph/2-.2*u,w:Math.max(0,q.x+bw-lx),e:q.x+bw,ll,pl,t:lst==='full'?.7*u:.4*u,st:lst,g:G2,
           ap:apStr&&{s:apStr,y:mid(q.y,ph,aps),size:aps,w:M(apStr,aps,1)+3*u,g:'まとめ価格：'+lab}};y+=s.hh;BK=null;}
       if(ln){ln.s=s;lns.push(ln);}
-      const tH=s.io&&K.it?3.2*u*FS.title*2.7:0,ys=y; // tH：画像だけの種別でタイトルも出すときの、タイトルの高さ。ys：箱を並べ始める高さ
+      const h0i=hits.length,tH=s.io&&K.it?3.2*u*FS.title*2.7:0,ys=y; // tH：画像だけの種別でタイトルも出すときの、タイトルの高さ。ys：箱を並べ始める高さ
       if(FIT){const cap=s.ioc||s.c; // 段ごとに高さを決める。ふつうの箱は段の中でいちばん高い箱に揃え、画像だけの箱は自分の高さ
         s.rows.forEach(r=>{const hs=r.its.map(o=>{const w=o.sp*s.cw+(o.sp-1)*g;return[o.sp*cw+(o.sp-1)*g,natH(o.it,s,w,unit)*GH];}),rhh=Math.max(...hs.map(h=>h[1]));
           let x=bx+(s.io?0:(cap-r.used)*(s.cw+g)/2+r.used*(s.cw-cw)/2);r.its.forEach((o,i)=>{const[w,h]=hs[i];if(s.io)tile(x,y,w,h,o.it,K,tH);else card(x,y,w,rhh,o.it);x+=w+g;});y+=rhh+g;});}
@@ -1375,6 +1381,7 @@ function build(S,M,page){
         s.it.forEach((it,i)=>{const row=Math.floor(i/s.c),col=i%s.c,nr=row===s.r-1?s.it.length-row*s.c:s.c,x=bx+(s.io?0:(s.c-nr)*(s.cw+g)/2+nr*(s.cw-cw)/2)+col*(cw+g),yy=y+row*(rh+g);
           if(s.io)tile(x,yy,cw,rh,it,K,tH);else card(x,yy,cw,rh,it);});
         y+=s.r*(rh+g);}
+      if(s.k)for(let i=h0i;i<hits.length;i++)hits[i].gk=s.k; // gk：箱の種別（見出しがなくても、レイヤーを種別ごとにまとめるため）
       if(LK==='news'&&!s.io&&s.c>1&&y-g>ys)for(let i=1;i<s.c;i++)R(bx+s.c*(s.cw-cw)/2+i*(cw+g)-g/2-.1*u,ys,.2*u,y-g-ys,T.ink,{a:.55,g:'段の罫'}); // 新聞：列のあいだの縦罫
       if(vb&&vb.k===s.k)vb.y1=y-g;};
     // まとまりごとに上から描く。横に並べた列は同じ高さから描き始め、次のまとまりはいちばん低い列の下から
@@ -1597,7 +1604,7 @@ function build(S,M,page){
 function zGroups(hits,d){const lo=d.lo||{},gs=[],tx={id:'texts',head:null,keys:[]};let cur=null;
   for(const h of hits){if(h.key.startsWith('t:')){tx.keys.push(h.key);continue;}
     if(h.key.startsWith('sec:')){cur={id:h.key,head:h.key,keys:[]};gs.push(cur);}
-    else{if(!cur){cur={id:'items',head:null,keys:[]};gs.push(cur);}cur.keys.push(h.key);}}
+    else{if(h.gk&&(!cur||cur.id!=='sec:'+h.gk)){cur={id:'sec:'+h.gk,head:null,keys:[]};gs.push(cur);}if(!cur){cur={id:'items',head:null,keys:[]};gs.push(cur);}cur.keys.push(h.key);}}
   gs.reverse();gs.forEach(g=>g.keys.reverse());tx.keys.reverse();if(tx.keys.length)gs.unshift(tx);
   const byId={};gs.forEach(g=>{byId[g.id]=g;});
   const out=zOrd(gs.map(g=>g.id),lo.g).map(id=>byId[id]);
@@ -1904,19 +1911,22 @@ document.addEventListener('input',e=>{const t=e.target,f=t.dataset&&t.dataset.b,
   S.design.free[h.key]=r;if(!MOB.matches)sel=h.key;schedule();});
 // 範囲外の数値を入れたとき・空にしたときは、確定したところで実際の値に直す（大きさは描き直したあとの値）
 document.addEventListener('change',e=>{const t=e.target,D=t.dataset||{},r=t.closest&&t.closest('[data-kid]'),z=t.closest&&t.closest('.bz');
-  if(D.ks&&r)t.value=Math.round(kv(S.design.kinds.find(x=>x.id===r.dataset.kid),D.ks)*10)/10;
+  if(D.ks==='hb')return;if(D.ks&&r)t.value=Math.round(kv(S.design.kinds.find(x=>x.id===r.dataset.kid),D.ks)*10)/10;
   else if(D.k==='design.bxw'||D.k==='design.bxh')t.value=getP(D.k);
   else if(D.b&&z)requestAnimationFrame(()=>requestAnimationFrame(()=>{const h=bzHit(z);if(h&&h.rs)t.value=bzVal(h,D.b);}));});
 // 種別ごとの大きさ・長さ（[data-kid] の中の [data-ks]）。レイアウトタブとプロパティパネル（見出しを選んだとき）の両方に出す
 const ksHtml=fs=>fs.map(([f,n])=>slHtml('data-ks',f,n,KSZ[f][0],KSZ[f][1])).join('');
+const hbHtml='<label class="hb1"><input type="checkbox" data-ks="hb">バーを表示</label>';
 const KSL=[['pl','札の長さ ％'],['ll','線の長さ ％']];
-function updKs(e){const k=S.design.kinds.find(x=>x.id===e.dataset.kid);if(k)$$('[data-ks]',e).forEach(i=>{if(document.activeElement!==i||i.type==='range')i.value=Math.round(kv(k,i.dataset.ks)*10)/10;});}
-function renderKindSize(){$('#kindSize').innerHTML=S.design.kinds.map(k=>`<div class="ks" data-kid="${k.id}"><span class="kd k-${k.id}" style="${chipCss(k.id)}">${esc(kName(k))}</span>${ksHtml([['sz','箱の高さの比 ％']].concat(KSL))}</div>`).join('');
-  $$('#kindSize .ks').forEach(updKs);}
+function updKs(e){const k=S.design.kinds.find(x=>x.id===e.dataset.kid);if(!k)return;e.classList.toggle('nob',!hbOn(k));$$('[data-ks]',e).forEach(i=>{if(i.type==='checkbox'){i.checked=hbOn(k);return;}if(i.dataset.ks==='pl')i.disabled=!hbOn(k);if(document.activeElement!==i||i.type==='range')i.value=Math.round(kv(k,i.dataset.ks)*10)/10;});}
+function renderKindSize(){$('#kindSize').innerHTML=S.design.kinds.map(k=>`<div class="ks" data-kid="${k.id}"><span class="kd k-${k.id}" style="${chipCss(k.id)}">${esc(kName(k))}</span>${hbHtml}${ksHtml([['sz','箱の高さの比 ％']].concat(KSL))}</div>`).join('');
+  $$('#kindSize .ks').forEach(updKs);updHbAll();}
+function updHbAll(){const a=S.design.kinds.filter(hbOn).length,e=$('#hbAll');e.checked=a===S.design.kinds.length;e.indeterminate=a>0&&!e.checked;}
+$('#hbAll').addEventListener('change',e=>{S.design.kinds.forEach(k=>{k.hb=e.target.checked;});renderKindSize();schedule();});
 document.addEventListener('input',e=>{const t=e.target,f=t.dataset&&t.dataset.ks,r=f&&t.closest('[data-kid]'),k=r&&S.design.kinds.find(x=>x.id===r.dataset.kid);
-  if(!k||t.value==='')return;k[f]=clampN(t.value,...KSZ[f]);$$(`[data-kid="${k.id}"]`).forEach(updKs);schedule();});
+  if(!k||t.value==='')return;if(f==='hb'){k.hb=t.checked;updHbAll();}else k[f]=clampN(t.value,...KSZ[f]);$$(`[data-kid="${k.id}"]`).forEach(updKs);schedule();});
 $('#bSize').addEventListener('click',()=>{S.design.bxw=S.design.bxh=100;S.design.kinds.forEach(k=>{for(const f in KSZ)k[f]=KSZ[f][2];});fillForm();renderKindSize();schedule();});
-$('#pBz').innerHTML=bzHtml();$('#pKs').innerHTML=ksHtml(KSL);
+$('#pBz').innerHTML=bzHtml();$('#pKs').innerHTML=hbHtml+ksHtml(KSL);
 /* ---------- プロパティパネル ---------- */
 const props=$('#props');
 // 箱ごとの要素別の文字サイズ（％）：タイトル / 価格 / 仕様 / 説明。頒布物タブとプロパティパネルの両方で編集でき、値は連動する
@@ -2541,7 +2551,7 @@ function layerModel(){const B=lastB,d=S.design;if(!B||!B.groups)return null;
   const row=k=>{const h=hm[k],it=S.items.find(i=>i.id===k),t=k.startsWith('t:')&&S.texts.find(x=>'t:'+x.id===k);
     const name=it?(String(it.title||'').trim().split('\n')[0]||'（無題）'):t?(String(t.s||'').trim().split('\n')[0]||'（文字）'):k.startsWith('sub:')?'委託：'+k.split(':').slice(2).join(':'):'';
     return{key:k,name,man:!!d.free[k],sold:!!(it&&it.sold),kind:it?kOf(d,it.kind):null,hid:!!(h&&h.hid),lock:!!(h&&h.lock),w:h?Math.round(h.w):0,h:h?Math.round(h.h):0};};
-  const groups=B.groups.map(g=>{const K=g.head?kOf(d,g.head.slice(4)):null;
+  const groups=B.groups.map(g=>{const K=g.id.startsWith('sec:')?kOf(d,g.id.slice(4)):null;
     return{id:g.id,head:g.head?row(g.head):null,kind:K,label:g.id==='texts'?'自由テキスト':K?kName(K):'頒布物',rows:g.keys.map(row)};});
   const fixed=['ヘッダー'];if(B.ops.some(o=>o.g==='フッター帯'))fixed.push('フッター');fixed.push(B.ops.some(o=>o.g==='背景画像')?'背景（画像）':'背景');
   return{groups,fixed};}
