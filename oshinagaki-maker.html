@@ -195,7 +195,7 @@ dialog::backdrop{background:rgba(20,22,35,.5)}
 .hb th{background:#f1eee9;white-space:nowrap;font-weight:700;width:38%}
 kbd{font:12px/1 ui-monospace,Consolas,monospace;background:#fff;border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:2px 5px;white-space:nowrap}
 /* 確認モード：入力パネルを隠してプレビューを最大にする（編集はしない） */
-#split{display:none}
+#split,#pickBar{display:none}
 #bEdit{display:none;position:fixed;right:12px;bottom:52px;z-index:6;background:var(--ac2);color:#fff;border-color:var(--ac2);border-radius:99px;padding:8px 16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.28)}
 body.view header,body.view aside,body.view #split,body.view #props,body.view #al{display:none!important}
 body.view #bEdit{display:block}
@@ -210,6 +210,10 @@ body.view #cv{touch-action:auto}
   #split::before{content:"";width:48px;height:5px;border-radius:3px;background:var(--sub);opacity:.45}
   #split.on::before,#split:focus-visible::before{background:var(--ac);opacity:1}
   #split:focus-visible{outline:none}
+  /* 並べ直す範囲を選ぶあいだ：入力パネルをたたみ、プレビューの下に案内と「やめる」だけを出す（高さを 0 にするだけなので、パネルのスクロール位置は残る） */
+  body.pick aside{height:0;visibility:hidden}body.pick #split,body.pick #hint{display:none}
+  body.pick #pickBar{display:flex;flex:none;align-items:center;gap:10px;padding:8px 12px;background:var(--pn);border-top:1px solid var(--ln);font-size:13px}
+  #pickBar span{flex:1}#pickBar button{flex:none;padding:9px 12px}
   nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{font-size:13px;flex:1 0 auto;padding:10px 9px} /* タブが増えたので、狭い画面では横にスクロール */
   footer{flex-wrap:wrap;gap:4px 8px;padding:4px 8px}footer .pc,footer #stat{display:none}
   #hint{display:inline;color:var(--ac2);font-size:12px} /* 箱を選んでいないときの操作のヒント（スマホのみ） */
@@ -411,6 +415,7 @@ body.view #cv{touch-action:auto}
       <label><input type="checkbox" data-k="design.group">種別ごとに見出しで分ける</label>
       <label><input type="checkbox" data-k="design.newBig"><span class="nk">新刊</span>を大きく</label>
       <label><input type="checkbox" data-k="design.showDesc">説明文を表示</label>
+      <label><input type="checkbox" data-k="design.ph">画像がないときは、表紙の場所に枠を描く</label>
       <label><input type="checkbox" data-k="design.imgFix">表紙画像の大きさを変えても文字の大きさを変えない</label>
     </div>
     <label>価格表記<select data-k="design.yen"><option value="mark">¥500</option><option value="en">500円</option></select></label>
@@ -452,7 +457,7 @@ body.view #cv{touch-action:auto}
     <div class="chk"><label><input type="checkbox" id="arS" checked>余ったマスは、箱の幅を広げて埋める</label></div>
     <div class="bar"><button type="button" id="arPick" class="pri" aria-pressed="false">プレビューで範囲を選ぶ</button><button type="button" id="arGo">今の範囲で並べ直す</button></div>
     <p class="note" id="arMsg" role="status" hidden></p>
-    <p class="note"><b>プレビューで範囲を選ぶ</b>を押して、プレビューの上を斜めにドラッグすると、選んだ種別の箱がその範囲の中に並びます。見出しのバーも範囲の中に入ります（ドラッグ中の濃い青のところ）。マス数が空欄なら、点数と範囲の形から自動で決めます。並べたあとにマス数を変えると、同じ範囲の中で並べ直します。<br>並べた箱は手動配置になります。ほかの種別の箱は動きません。「戻す」で元に戻せます。</p>
+    <p class="note"><b>プレビューで範囲を選ぶ</b>を押して、プレビューの上を斜めにドラッグすると（スマホでは、選ぶあいだプレビューが大きくなります）、選んだ種別の箱がその範囲の中に並びます。見出しのバーも範囲の中に入ります（ドラッグ中の濃い青のところ）。マス数が空欄なら、点数と範囲の形から自動で決めます。並べたあとにマス数を変えると、同じ範囲の中で並べ直します。<br>並べた箱は手動配置になります。ほかの種別の箱は動きません。「戻す」で元に戻せます。</p>
     <h3 class="sh">1つずつ動かす</h3>
     <p class="note">プレビュー上で箱を<b>ドラッグ</b>して移動、<b>辺や角</b>をドラッグして大きさ変更（上下左右の辺はその方向だけ、角は縦横同時）（中の文字も追従）。見出しも動かせます。<br>ドラッグ中は、ほかの箱の端・中心や用紙の中央・余白に吸着し、<b>ピンクの目安線</b>が出ます（<b>Alt</b>で補正のあり・なしが逆になる）。<b>Shift</b>を押しながら辺や角をドラッグすると、中心を保ったまま大きさが変わります。箱を選ぶと画面下に揃えボタンが出ます。矢印キーで1mm移動、<b>Shift＋矢印</b>でサイズ変更、<b>Ctrl</b>併用で0.5mm。<br><b>ダブルクリック</b>か <b>Delete</b> でその箱だけ自動配置に戻ります。用紙サイズを変えると箱の手動配置はリセットされます（自由テキストは新しい用紙のほぼ同じ位置に移ります）。</p>
     <div class="chk"><label><input type="checkbox" data-k="design.showProps">プロパティパネルを表示（選択中の箱の名前・位置・大きさ。数値入力可。スマホでは箱をタップすると自動で表示）</label></div>
@@ -578,6 +583,7 @@ body.view #cv{touch-action:auto}
   </div>
   </div>
 </div>
+<div id="pickBar"><span id="pickMsg" role="status"></span><button type="button" id="pickX">選ぶのをやめる</button></div>
 <div id="split" role="separator" tabindex="0" aria-orientation="horizontal" aria-valuemin="15" aria-valuemax="85" aria-label="プレビューと入力パネルの境目。上下にドラッグ、または矢印キーで比率を変更。ダブルクリックで 1:3 に戻す" title="ドラッグで比率を変更／ダブルクリックで 1:3 に戻す"></div>
 <section id="stage"><canvas id="cv" tabindex="0" aria-label="お品書きプレビュー。箱を選んで矢印キーで移動、Shift＋矢印でサイズ変更、Deleteで自動配置に戻す"></canvas></section>
 </main>
@@ -746,6 +752,7 @@ body.view #cv{touch-action:auto}
 <tr><th>札の長さ・線の長さ（種別ごと）</th><td><b>札</b>は種別の名前が入った色付きのバー（0＝文字に合わせる、100＝右端まで）、<b>線</b>はその右に伸びる線（0＝なし、100＝右端まで）。プレビューで見出しを選ぶと出る<b>丸いつまみ</b>をドラッグするか、プロパティパネルでも変えられます。レトロは縦の札の高さ、ノートは見出しの下線の長さが「札の長さ」で変わります。POP は札も線もないので変わりません。新聞は「線の長さ」だけ効きます</td></tr>
 <tr><th>種別ごとに見出しで分ける</th><td>オフにすると見出しなしで登録順に並びます</td></tr>
 <tr><th>新刊を大きく</th><td>新刊の行を約1.6倍の高さにします</td></tr>
+<tr><th>画像がないときは、表紙の場所に枠を描く</th><td>オンにすると、画像を登録していない頒布物にも、表紙が入る場所に四角い枠を描きます。文字は画像があるときと同じ位置に並ぶので、画像のある箱と揃い、あとから画像を入れても並びがほとんど変わりません。枠は書き出しにも出ます。「画像だけ」の種別は、今までどおりタイトルの札になります。初期値はオフ</td></tr>
 <tr><th>表紙画像の大きさを変えても文字の大きさを変えない</th><td>オフ（初期値）：表紙画像の大きさ（％）を変えると、残りの場所に収まるよう文字の大きさも自動で変わります。オン：文字は表紙が100％のときの大きさのまま、画像だけが大きく・小さくなります（文字の位置は画像に合わせて動きます）。入りきらない文字は省略されたり価格と重なったりするので、そのときは箱を広げてください</td></tr>
 <tr><th>種別</th><td>「＋ 種別を追加」で自分の種別（例：ペーパー、無料配布）を作れます。名前の欄で名前を変更、色の四角でバッジと見出しの色を変更（「戻」でテーマの色）、↑↓で見出しの順番を入れ替え、「削除」で削除（その種別の頒布物は「既刊」に移ります）。初期の6種類を消した場合は「消した初期の種別を戻す」で戻せます。初期の「新刊」は名前を変えても、箱の枠の強調・「新刊を大きく」・新刊の列数がそのまま効きます</td></tr>
 <tr><th>種別ごとの並べ方</th><td><b>画像だけ</b>をオンにすると、その種別は表紙だけを縦長のまま並べ、価格は見出しの右の<b>まとめ価格</b>で示します（数字なら「ALL ¥500」、文字ならそのまま）。<b>タイトルも</b>で表紙の下にタイトルを出せます。表紙のない頒布物はタイトルの札で並び、完売は表紙に重ねて表示します。<br><b>上の種別の横に並べる</b>をオンにすると、その種別を見出しごと1つ上の種別（このページに頒布物がある種別）の右に並べます。続けてオンにすると3つ以上も並びます。幅は箱の数で分けるので、並んだ箱は同じ幅になり、行の高さはいちばん高い種別に揃います。委託元ごとの小見出しも、その種別の列の中に入ります。段組を2段にしたときは、横に並べた種別は同じ段に入ります</td></tr>
@@ -790,6 +797,7 @@ body.view #cv{touch-action:auto}
 <table>
 <tr><th>右上の「確認」</th><td>入力パネルを隠してプレビューを画面いっぱいに表示します。うっかり箱を動かさないよう、確認モードでは箱を動かせません</td></tr>
 <tr><th>「調整に戻る」（または <kbd>Esc</kbd>）</th><td>入力パネルを戻して、編集できる状態に戻ります</td></tr>
+<tr><th>範囲を選ぶとき（スマホ）</th><td>レイアウトタブの「プレビューで範囲を選ぶ」を押すと、選ぶあいだだけ入力パネルがたたまれ、プレビューが大きくなります。選び終わるか「選ぶのをやめる」を押すと、元の比率に戻ります</td></tr>
 <tr><th>境目のつまみ（スマホ）</th><td>プレビューと入力パネルの間のつまみを上下にドラッグして比率を変えます。初期値はプレビュー 1：入力パネル 3。ダブルタップで 1:3 に戻ります</td></tr>
 </table>
 <p class="note">モードと境目の位置は、この端末のブラウザに記憶されます（プロジェクトの JSON には入りません）。</p>
@@ -1046,7 +1054,7 @@ const CATL={};CATS.forEach(c=>CATL[c[0]]=c[1]);
 const mkTs=()=>{const o={};CATS.forEach(c=>o[c[0]]={c:'',a:100});return o;};
 function blank(){return{
   info:{circle:'',space:'',pen:'',event:'',date:'',pay:'',sns:'',note:''},items:[],texts:[],
-  design:{box:{on:false,fill:'#fffaf0',line:'#d8cbb0'},ts:mkTs(),kinds:mkKinds(),bg:{img:'',name:'',alpha:100,band:100,card:100,mv:''},bs:'std',bframe:{img:'',name:'',sl:30,cm:5,a:100,fill:true},cvb:{on:false,c:'#333333',w:.5},cvs:{on:false,c:'#000000',a:35,d:1.2,b:1},bsh:{on:false,c:'#000000',a:35,d:1.5,b:1},grad:{on:false,type:'flow',n:3,c1:'#ffc8dd',c2:'#bde0fe',c3:'#fff1b0',c4:'#caf0c4',ang:45,a:100,sec:8},fs:{title:100,price:100,spec:100,desc:100,circle:100,sec:100},showProps:false,showGuides:false,snap:true,gdx:2,gdy:2,gdin:'page',imgFix:false,free:{},lo:{g:[],i:{}},hid:{},lock:{},csHead:true,csMark:true,fit:'eq',fill:false,foot:true,bxw:100,bxh:100,look:'',webFont:false,panels:'auto',twoPage:false,pg:{new:1,semi:1,set:1,old:2,itaku:2,goods:2},paper:'A4P',cols:3,newCols:2,group:true,newBig:true,showDesc:true,frame:true,yen:'mark',theme:'wa',
+  design:{box:{on:false,fill:'#fffaf0',line:'#d8cbb0'},ts:mkTs(),kinds:mkKinds(),bg:{img:'',name:'',alpha:100,band:100,card:100,mv:''},bs:'std',bframe:{img:'',name:'',sl:30,cm:5,a:100,fill:true},cvb:{on:false,c:'#333333',w:.5},cvs:{on:false,c:'#000000',a:35,d:1.2,b:1},bsh:{on:false,c:'#000000',a:35,d:1.5,b:1},grad:{on:false,type:'flow',n:3,c1:'#ffc8dd',c2:'#bde0fe',c3:'#fff1b0',c4:'#caf0c4',ang:45,a:100,sec:8},fs:{title:100,price:100,spec:100,desc:100,circle:100,sec:100},showProps:false,showGuides:false,snap:true,gdx:2,gdy:2,gdin:'page',imgFix:false,ph:false,free:{},lo:{g:[],i:{}},hid:{},lock:{},csHead:true,csMark:true,fit:'eq',fill:false,foot:true,bxw:100,bxh:100,look:'',webFont:false,panels:'auto',twoPage:false,pg:{new:1,semi:1,set:1,old:2,itaku:2,goods:2},paper:'A4P',cols:3,newCols:2,group:true,newBig:true,showDesc:true,frame:true,yen:'mark',theme:'wa',
     override:false,band:'#2b3a67',accent:'#b7282e',font:'gothic',customFont:'',cmyk:false,psBold:'',psReg:''}};}
 function sample(){const s=blank();
   s.info={circle:'月読書房',space:'東A-01a',pen:'つくよみ',event:'サンプル即売会 12',date:'2026.12.31（木）',pay:'現金のみ（千円札歓迎）',sns:'@your_id',note:'新刊はお一人様2冊まで。\n既刊はなくなり次第終了です。'};
@@ -1069,7 +1077,7 @@ function norm(j){const b=blank();
   if(!s.design.free||typeof s.design.free!=='object')s.design.free={};
   if(!['eq','fit','many'].includes(s.design.fit))s.design.fit='eq';
   s.design.snap=s.design.snap!==false;['gdx','gdy'].forEach(k=>{s.design[k]=Math.round(clampN(s.design[k],1,24,2));});if(!['page','margin','body'].includes(s.design.gdin))s.design.gdin='page'; // 補正（吸着）、目安線の分割数と範囲
-  s.design.fill=!!s.design.fill;s.design.foot=s.design.foot!==false;['bxw','bxh'].forEach(k=>{s.design[k]=clampN(s.design[k],30,100,100);}); // フッターの表示、すべての箱の幅・高さ（％）
+  s.design.ph=!!s.design.ph;s.design.fill=!!s.design.fill;s.design.foot=s.design.foot!==false;['bxw','bxh'].forEach(k=>{s.design[k]=clampN(s.design[k],30,100,100);}); // フッターの表示、すべての箱の幅・高さ（％）
   if(!LOOKID.has(s.design.look))s.design.look='';s.design.webFont=!!s.design.webFont;
   {const P2=s.design.lookPrev;if(P2&&typeof P2==='object'){if(!THEMES[P2.theme])P2.theme='wa';if(!BSID.has(P2.bs))P2.bs='std';if(!FONTS[P2.font])P2.font='gothic';}else delete s.design.lookPrev;}
   s.items.forEach(i=>{i.bs=BSID.has(i.bs)?i.bs:'';}); // 箱ごとのデザイン（空＝種別・全体と同じ）
@@ -1308,7 +1316,7 @@ function build(S,M,page){
   // 箱の大きさ（d.fit）：eq＝均等（今まで）、fit＝中身に合わせて高さを変える、many＝さらに表紙の多い箱は何列か使って広くする
   const FIT=d.fit==='fit'||d.fit==='many'?d.fit:'';
   // 何列使うか（many のとき）：表紙を標準の大きさで並べて、だいたい2段（ふつうの箱は1列に2枚×2段）に収まる列数
-  const spanOf=(it,s)=>{if(FIT!=='many')return 1;const ims=imgsOf(it),nv=+it.nv||0,v=nv>0?Math.min(nv,ims.length):ims.length;
+  const spanOf=(it,s)=>{if(FIT!=='many')return 1;const ims=cvsOf(it,s.io),nv=+it.nv||0,v=nv>0?Math.min(nv,ims.length):ims.length;
     const cells=ims.slice(0,v).reduce((t,m,k)=>t+(imgAsp(imgId(it,k))||.74)/.74,0)+(v<ims.length?1:0)+omEx(it)/.74;
     return Math.max(1,Math.ceil(cells/(s.io?2:4)-1e-9));};
   // 空きを自動で埋める（d.fill）：列の数を計算で決め（autoCols）、どの段も端まで箱で埋める。o.w＝埋めたあとの箱の幅、o.w0＝広げる前の幅（文字の大きさはこちらで決め、段によって不揃いにならないようにする）
@@ -1321,7 +1329,7 @@ function build(S,M,page){
   // 均等のときの箱の高さ
   const eqH=(s,U)=>{const K=s.k?kOf(d,s.k):null,tH=s.io&&K&&K.it?3.2*u*FS.title*2.7:0;return Math.max(6*u,Math.min(U*s.wt,(s.io?s.cw/.72+tH:s.cw*1.75)*s.cp));};
   // 箱の見やすさの点数：文字の大きさと表紙の大きさ（card・tile と同じ計算の目安）。題名が入りきらない箱は減点
-  const boxScore=(it,s,w,h)=>{const K=s.k?kOf(d,s.k):null,tH=s.io&&K&&K.it?3.2*u*FS.title*2.7:0,asps=imgsOf(it).map((m,k)=>imgAsp(imgId(it,k))||.74),n=asps.length,omx=omEx(it),fan=it.iarr==='fan';
+  const boxScore=(it,s,w,h)=>{const K=s.k?kOf(d,s.k):null,tH=s.io&&K&&K.it?3.2*u*FS.title*2.7:0,asps=cvsOf(it,s.io).map((m,k)=>imgAsp(imgId(it,k))||.74),n=asps.length,omx=omEx(it),fan=it.iarr==='fan';
     const cov=(aw,ah,gp)=>{const L=coverFit(asps,fan,aw,ah,gp,+it.nv||0,omx,+it.ir||0);return[L,Math.sqrt(L.hh/40/u*(n?Math.max(1,L.v)/n:1))];};
     if(s.io)return n?2*cov(w,Math.max(u,h-tH),.8*u)[1]:Math.sqrt(Math.min(1.7,w/26/u,h/20/u));
     const p=Math.min(w,h)*.06+1.2*u;let aw=w-2*p,ah=h-2*p,c=0;
@@ -1336,7 +1344,7 @@ function build(S,M,page){
     s.rows=rows;s.r=rows.length;};
   // 中身に合わせた箱の高さ：h0（均等のときの高さ）を基準に、表紙が標準の大きさ（1段の高さの9割以上）で収まる段数に合わせる。
   // 画像だけの箱は表紙の高さそのもの（横長の写真なら低く、枚数が多ければ高く）、ふつうの箱は低くはしない
-  const natH=(it,s,w,U)=>{const K=s.k?kOf(d,s.k):null,tH=s.io&&K&&K.it?3.2*u*FS.title*2.7:0,ims=imgsOf(it),omx=omEx(it);
+  const natH=(it,s,w,U)=>{const K=s.k?kOf(d,s.k):null,tH=s.io&&K&&K.it?3.2*u*FS.title*2.7:0,ims=cvsOf(it,s.io),omx=omEx(it);
     const h0=Math.max(6*u,Math.min(U*s.wt,(s.io?s.cw/.72+tH:w*1.75)*s.cp));if(!ims.length||(!s.io&&ims.length<2&&!omx))return h0;
     const fan=it.iarr==='fan',nv=+it.nv||0,ir=+it.ir||0,asps=ims.map((m,k)=>imgAsp(imgId(it,k))||.74);
     const need=(aw,a1,gp)=>{if(ir>0)return coverFit(asps,fan,aw,ir*a1+(ir-1)*gp,gp,nv,omx,ir);let L;
@@ -1377,7 +1385,7 @@ function build(S,M,page){
     // 空きを埋めるとき：種別ごとの列の数を変えてみて、箱の点数（boxScore）の合計がいちばん高い組み合わせを探す。
     // 1つの種別ずつ、よくなるかぎり変えていく。結果は、並びに関わる内容が同じあいだ使い回す（ドラッグ中に毎回計算しない）
     const autoCols=()=>{const set=(s,c)=>{setC(s,c);if(s.io)s.ioc=s.c;},qs=ps.filter(s=>s.it.length);
-      const key=JSON.stringify([d.fit,bw,bh,u,d.yen,d.font,d.customFont,FS,pb.map(b=>b.map(col=>col.map(s=>[s.k,s.sub,s.hh,s.wt,s.cp,s.io,s.vh,s.io&&kOf(d,s.k).it,s.it.map(i=>[i.title,i.price,!!i.spec,i.fs,i.fsT,i.nv,i.ir,i.iarr,omEx(i),imgsOf(i).map((m,k)=>imgAsp(imgId(i,k)))])])))]);
+      const key=JSON.stringify([d.fit,d.ph,bw,bh,u,d.yen,d.font,d.customFont,FS,pb.map(b=>b.map(col=>col.map(s=>[s.k,s.sub,s.hh,s.wt,s.cp,s.io,s.vh,s.io&&kOf(d,s.k).it,s.it.map(i=>[i.title,i.price,!!i.spec,i.fs,i.fsT,i.nv,i.ir,i.iarr,omEx(i),imgsOf(i).map((m,k)=>imgAsp(imgId(i,k)))])])))]);
       const old=fillMemo.get(key);if(old){qs.forEach((s,i)=>set(s,old[i]));return;}
       const tot=U=>pb.reduce((t,b)=>t+Math.max(...b.map(col=>col.reduce((t2,s)=>t2+s.hh+s.r*(eqH(s,U)+g),0))),-g);
       const score=()=>{setCw();const U=fitBy(tot,bh);return tot(U)>bh+.1?-1e6-tot(U):qs.reduce((t,s)=>{const h=eqH(s,U);return t+Math.sqrt(s.wt)*s.rows.reduce((t2,r)=>t2+r.its.reduce((t3,o)=>t3+boxScore(o.it,s,o.w,h),0),0);},0);};
@@ -1487,6 +1495,8 @@ function build(S,M,page){
     let L=best(n);if(n>12&&!ok(L)){let lo=1,hi=n-1;while(lo<hi){const v=(lo+hi+1)>>1;if(ok(best(v)))lo=v;else hi=v-1;}return best(lo);} // 枚数が多いときは二分探索
     while(L.v>1&&!ok(L))L=best(L.v-1);return L;}
   // おまけの枠の幅（表紙の高さに対する比）：表紙があれば表紙＋余白、なければ表紙1枚分
+  // 箱に並べる表紙。「画像がないときは、表紙の場所に枠を描く」（d.ph）がオンなら、画像のない頒布物は枠（ph）を1枚だけ並べる。io：画像だけの種別（タイトルの札にするので枠は描かない）
+  function cvsOf(it,io){const a=imgsOf(it);return a.length||!d.ph||io?a:[{ph:1,name:''}];}
   function omEx(it){const o=omOf(it);return !o?0:o.img?.75*(imgAsp(imgId(it,'om'))||.74)+.1:.74;}
   // おまけ：点線の枠の左上に「＋おまけ」の札を付け、表紙（あれば）か名前を入れる。名前はレイヤー名にも使う
   function drawOm(it,x,y,w,h,nm){const o=omOf(it),g='おまけ：'+(o.t||nm),pd=h*.05,lh=h*.15,ia=alp(it.ta);
@@ -1505,7 +1515,7 @@ function build(S,M,page){
       if(!more)cvShadow({x:x0,y:yy,w:iw,h:L.hh},Math.max(bgE?e:0,cvSw()),g); // 影は白いフチ（少し重ねるとき）より下に
       if(bgE)R(x0-e,yy-e,iw+2*e,L.hh+2*e,more?'#ffffff':'#ffffff',{r:more?1.2*u:0,stroke:more?T.accent:T.line,sw:(more?.5:.25)*u,L:2,g});
       if(more){const lab='+'+(n-L.v)+'！',fz=fit(lab,iw*.84,Math.min(iw/2.6,L.hh/3),1);X(lab,x0+iw/2,mid(yy,L.hh,fz),fz,T.accent,{al:'c',L:2,g});}
-      else cvPut({t:'img',x:x0,y:yy,w:iw,h:L.hh,id:imgId(it,k),name:ims[k].name,L:2,g},1);
+      else cvPut({t:'img',x:x0,y:yy,w:iw,h:L.hh,id:imgId(it,k),name:ims[k].name,L:2,g,ph:ims[k].ph},1);
       x0+=fan?iw*STEP:iw+gap;});}
   // 表紙の枠と影（デザインタブ）。cvSw＝枠の太さ（オフなら 0）、cvRect＝実際に描かれる画像の範囲（範囲 o の中に縦横比を保って収めた大きさ）
   function cvSw(){const B=d.cvb;return B&&B.on?Math.max(.1,Math.min(5,+B.w||.5))*u:0;}
@@ -1514,7 +1524,8 @@ function build(S,M,page){
   function cvShadow(r,pad,g){const D=d.cvs;if(!D||!D.on)return;const off=Math.max(0,Math.min(10,+D.d||0))*u,bl=Math.max(0,Math.min(10,+D.b||0))*u;
     R(r.x-pad+off,r.y-pad+off,r.w+2*pad,r.h+2*pad,D.c||'#000000',{a:alp(D.a),blur:bl,L:2,g:String(g||'').replace(/^表紙：/,'表紙の影：')});}
   // 表紙を置く（影 → 画像 → 枠の順）。枠は線の内側の端が画像の端に来るので、画像には掛からない。noSh：影は呼び出し側で先に描いた
-  function cvPut(o,noSh){const r=cvRect(o),sw=cvSw();if(!noSh)cvShadow(r,sw,o.g);put(o);
+  function cvPut(o,noSh){const r=cvRect(o),sw=cvSw();if(!noSh)cvShadow(r,sw,o.g);
+    if(o.ph)R(r.x,r.y,r.w,r.h,mix(T.card,T.sub,.14),{stroke:sw?null:mix(T.card,T.sub,.6),sw:.3*u,L:2,g:String(o.g||'').replace(/^表紙：/,'表紙の場所：')});else put(o); // ph：画像がないときの枠
     if(sw)R(r.x-sw/2,r.y-sw/2,r.w+sw,r.h+sw,null,{stroke:d.cvb.c||T.ink,sw,L:o.L,g:String(o.g||'').replace(/^表紙：/,'表紙の枠：')});}
   // 委託の頒布物：種別が「委託」か、委託元が入っているもの（「委託の箱を目立たせる」がオンのとき強調）
   function consign(it,K){return !!d.csMark&&(K.id==='itaku'||!!csOf(it));}
@@ -1580,7 +1591,7 @@ function build(S,M,page){
     const st=fr?'frame':boxStyleOf(d,K,it),BL=BOXLOOK[st]||{};
     const r=boxDraw(st,x,y,w,h,cons&&!it.bcol?mix(bc,kc,.1):bc,kc,isNew||cons,'箱：'+nm,fr),ins=r.ins;
     const p=Math.min(w,h)*.06+1.2*u;let tx=x+p+ins[0],ty=y+p+ins[1],tw=w-2*p-ins[0]-ins[2],th=h-2*p-ins[1]-ins[3],kw=0,kh=0; // kw/kh：表紙が100％のときの文字の場所（文字サイズ固定モード用）
-    const ims=imgsOf(it),omx=omEx(it);
+    const ims=cvsOf(it),omx=omEx(it);
     if(ims.length>1||omx){
       // 表紙が2枚以上（またはおまけあり）：横に並べる（row）か、少しずつずらして重ねる（fan）。大きさ（％）は並び全体に掛かり、入りきらなければ全体を縮める（それでも小さすぎれば「+N！」）
       const s=Math.max(.2,Math.min(2,(+it.is||100)/100)),hit=hits[hits.length-1],fan=it.iarr==='fan',asps=ims.map((m,k)=>imgAsp(imgId(it,k))||.74),wideC=w/h>1.25,gap=p*.5,nv=+it.nv||0;
@@ -1590,9 +1601,9 @@ function build(S,M,page){
       if(wideC){kw=tw-(L1.bw+p);kh=th;tx+=L.bw+p;tw-=L.bw+p;}
       else{kw=tw;kh=th-(L1.bh+p*.7);ty+=L.bh+p*.7;th-=L.bh+p*.7;}
       hit.icap=s>1&&L.hh/L1.hh<s-.005?Math.floor(L.hh/L1.hh*100+.001):0;}
-    else if(it.img){
+    else if(ims.length){
       // 表紙の大きさ（箱ごと・％）。100％未満は縦横とも縮小。100％超は画像の縦横比と箱の中身の大きさが上限（文字の場所を2割は残す）
-      const s=Math.max(.2,Math.min(2,(+it.is||100)/100)),asp=imgAsp(it.id)||.74,io={id:it.id,name:it.imgName||'',L:2,g:'表紙：'+nm},hit=hits[hits.length-1];let got;
+      const s=Math.max(.2,Math.min(2,(+it.is||100)/100)),asp=imgAsp(it.id)||.74,io={id:it.id,name:it.imgName||'',L:2,g:'表紙：'+nm,ph:ims[0].ph},hit=hits[hits.length-1];let got;
       if(w/h>1.25){const b0=Math.min(th*.74,tw*.45),iw=s>1?Math.max(b0,Math.min(b0*s,th*asp,tw*.8)):b0*s,ih=th*Math.min(1,s);
         got=Math.min(iw,ih*asp)/Math.min(b0,th*asp);kw=tw-(b0+p);kh=th;
         cvPut(Object.assign({t:'img',x:tx,y:ty+(th-ih)/2,w:iw,h:ih},io));tx+=iw+p;tw-=iw+p;}
@@ -2004,7 +2015,7 @@ function arCells(n,A,c,r,wide){const g=3.5*Math.min(lastB.W,lastB.H)/210;
     for(let j=0;j<m;j++,k++)out.push({x:x0+j*(w+g),y:A.y+i*(ch+g),w,h:ch});}
   return{out,c,r,more};}
 const arOpt=()=>{const v=(id,mx)=>Math.max(0,Math.min(mx,Math.round(+$(id).value)||0));return[v('#arC',12),v('#arR',30),$('#arS').checked];};
-const arNote=(t,bad)=>{const m=$('#arMsg');m.hidden=!t;m.textContent=t||'';m.style.color=bad?'var(--ac)':'';};
+const arNote=(t,bad)=>{const m=$('#arMsg');m.hidden=!t;[m,$('#pickMsg')].forEach(e=>{e.textContent=t||'';e.style.color=bad?'var(--ac)':'';});};
 const arSigOf=t=>JSON.stringify(t.hs.map(h=>S.design.free[h.key]));
 // 範囲 A のうち、見出しのバーの分を除いた、箱を並べる場所
 const arHead=t=>(S.design.lock||{})[t.head]?null:t.head; // 並べ直すときに自動の位置へ戻す見出し（ロックしていれば戻さない）
@@ -2019,6 +2030,7 @@ function arApply(A){const t=arTarget();if(!t)return false;const I=arInner(t,A),q
 // 今の範囲：前に並べた範囲（そのあと箱を動かしていなければ）。なければ、今ある箱と見出しのバーを囲む範囲
 const arNow=()=>{const t=arTarget();if(!t)return null;if(arLast&&arLast.id===t.id&&arLast.sig===arSigOf(t))return arLast.A;const b=arBox(t.hs),i=barSpace(new Set(t.hs.map(h=>h.key)),b,arHead(t));return{x:b.x-i.dx,y:b.y-i.dy,w:b.w+i.dx,h:b.h+i.dy};};
 function arSet(on){arMode=on;arDrag=null;guides=[];const b=$('#arPick');b.setAttribute('aria-pressed',on);b.textContent=on?'選ぶのをやめる（Esc）':'プレビューで範囲を選ぶ';cv.style.cursor=on?'crosshair':'';
+  document.body.classList.toggle('pick',on);if(MOB.matches)(on?$('#pickX'):b).focus({preventScroll:true}); // スマホでは、選ぶあいだ入力パネルをたたんでプレビューを大きくする
   if(on){sel=null;arNote('プレビューの上を斜めにドラッグして、箱を並べる範囲を選んでください。');}schedule();}
 const arRect=()=>{const{p,q}=arDrag;return{x:Math.min(p.x,q.x),y:Math.min(p.y,q.y),w:Math.abs(p.x-q.x),h:Math.abs(p.y-q.y)};};
 // 用紙の中に収め、ほかの箱の端・余白に吸着する（これから並べ直す箱は除く。補正なしのときはしない）
@@ -2037,6 +2049,7 @@ function arUI(B){const ts=arTargets(B),e=$('#arT'),sg=JSON.stringify(ts.map(t=>[
   if(sel!==arSel){arSel=sel;const t=sel&&ts.find(t=>t.head===sel||t.hs.some(h=>h.key===sel));if(t&&t.id!==e.value){e.value=t.id;arNote('');}}
   $('#arGo').disabled=$('#arPick').disabled=!ts.length;}
 $('#arPick').addEventListener('click',()=>{const on=!arMode;arSet(on);if(!on)arNote('');});
+$('#pickX').addEventListener('click',()=>{arSet(false);arNote('');});
 $('#arGo').addEventListener('click',()=>{const A=arNow();if(A)arApply(A);});
 $('#arT').addEventListener('change',()=>{if(!arMode)arNote('');});
 // 並べたあとにマス数などを変えたら、同じ範囲ですぐ並べ直す（箱を手で動かしたあとは、ボタンを押すまで変えない）
@@ -2091,7 +2104,7 @@ function updProps(h){$$('.bz[data-id]',list).forEach(updBz); // 頒布物タブ�
   const th=getTheme(S.design),ink=th.ink,fi=$('[data-i=fs]',props),ci=$('[data-i=tcol]',props),ai=$('[data-i=ta]',props);
   {const bi=$('[data-i=bcol]',props);bi.disabled=!it;bi.value=it&&it.bcol||th.card;}
   {const bs=$('#pBs');bs.disabled=!it;if(document.activeElement!==bs)bs.value=it&&it.bs||'';}
-  {const ii=$('[data-i=is]',props);ii.disabled=!it||!it.img;if(document.activeElement!==ii)ii.value=it&&it.img?(+it.is||100):'';
+  {const ii=$('[data-i=is]',props);const on=!!it&&(!!it.img||(S.design.ph&&!kOf(S.design,it.kind).io));ii.disabled=!on;if(document.activeElement!==ii)ii.value=on?(+it.is||100):'';
     const n=$('#pIsN'),t=capMsg(h);n.hidden=!t;n.textContent=t;}
   ai.disabled=!it;if(document.activeElement!==ai)ai.value=it?(it.ta===''||it.ta==null?100:+it.ta):'';
   fi.disabled=ci.disabled=!it;if(document.activeElement!==fi)fi.value=it?(+it.fs||100):'';ci.value=it&&it.tcol||ink;
@@ -2168,7 +2181,7 @@ const isecOpen=g=>g in UI.isec?!!UI.isec[g]:!!ISEC_OPEN[g];
 function applyUI(){document.body.classList.toggle('view',UI.view);mainEl.style.setProperty('--ah',UI.ah+'%');
   split.setAttribute('aria-valuenow',100-UI.ah);split.setAttribute('aria-valuetext','プレビュー '+(100-UI.ah)+'％');}
 const setAh=v=>{UI.ah=Math.round(Math.min(85,Math.max(15,v)));applyUI();};
-const setView=v=>{UI.view=v;if(v){sel=null;drag=null;guides=[];}applyUI();saveUI();schedule();
+const setView=v=>{if(arMode){arSet(false);arNote('');}UI.view=v;if(v){sel=null;drag=null;guides=[];}applyUI();saveUI();schedule();
   (v?$('#bEdit'):$('#bView')).focus({preventScroll:true});};
 $('#bView').addEventListener('click',()=>setView(true));
 $('#bEdit').addEventListener('click',()=>setView(false));
