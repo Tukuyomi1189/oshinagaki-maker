@@ -418,7 +418,7 @@ body.view #cv{touch-action:auto}
     <p class="note">100％が用紙いっぱいに並べた大きさです。下げると箱が小さくなり、その分の余白ができます。</p>
     <h3 class="sh">種別ごと</h3>
     <div id="kindSize"></div>
-    <p class="note"><b>箱の高さの比</b>：上げるとその種別の箱が高くなり、ほかの種別の箱は用紙に収まるよう低くなります（種別が1つだけのときは、上の「すべての箱」で調整します）。<br><b>札の長さ</b>：種別の名前が入った色付きの札の長さ。0 は文字に合わせた長さ、100 で右端まで伸びます。<br><b>線の長さ</b>：札の右に伸びる線の長さ。0 で線なし、100 で右端まで。<br>デザインの雰囲気によっては札や線がないので、変わらないことがあります。</p>
+    <p class="note"><b>箱の高さの比</b>：上げるとその種別の箱が高くなり、ほかの種別の箱は用紙に収まるよう低くなります（種別が1つだけのときは、上の「すべての箱」で調整します）。<br><b>札の長さ</b>：種別の名前が入った色付きの札の長さ。0 は文字に合わせた長さ、100 で右端まで伸びます。<br><b>線の長さ</b>：札の右に伸びる線の長さ。0 で線なし、100 で右端まで。<br>札と線は、プレビューで見出しを選んで<b>丸いつまみ</b>をドラッグしても変えられます。<br>デザインの雰囲気によっては札や線がないので、変わらないことがあります。</p>
     <button type="button" id="bSize">大きさと長さをすべて初期値に戻す</button>
     <p class="note"><b>1つの箱だけ</b>変えるときは、頒布物タブの「箱の大きさ・見た目」か、プロパティパネルのバーで調整します。</p>
     </div></details>
@@ -613,6 +613,7 @@ body.view #cv{touch-action:auto}
 <tr><th><kbd>Alt</kbd>＋ドラッグ</th><td>吸着と目安線を無効にする</td></tr>
 <tr><th>揃えボタン（画面下）</th><td>選択中の箱を 左揃え / 左右中央 / 右揃え / 幅いっぱい にする</td></tr>
 <tr><th>「位置を戻す」（画面下）／「位置だけ戻す」（プロパティパネル）</th><td>大きさはそのままで、位置だけ自動配置の場所に戻す</td></tr>
+<tr><th>見出しの丸いつまみをドラッグ</th><td>見出しを選ぶと、札と線の右端に丸いつまみが出ます（レトロは縦の札の下端）。ドラッグで長さが変わり、ほかの箱の端に揃うと吸着します。札は文字の長さまで縮めると自動に戻ります。つまみをダブルクリックすると、その長さだけ初期値に戻ります。長さは種別ごとなので、委託元の小見出しの線も一緒に変わります</td></tr>
 <tr><th>「大きさ ％・幅 mm・高さ mm」のバー</th><td>その箱だけの大きさをバーか数値で変えます。頒布物タブの「箱の大きさ・見た目」と、プロパティパネルにあります。<b>大きさ</b>は自動配置のときを 100％ とし、縦横の比と中心を保ちます。変えた箱は手動配置になり、ほかの箱は動きません</td></tr>
 <tr><th>ダブルクリック / <kbd>Delete</kbd></th><td>その箱だけ自動配置に戻す（位置も大きさも）</td></tr>
 <tr><th>用紙の外（灰色の部分）をクリック・タップ／<kbd>Esc</kbd></th><td>箱の選択を外す</td></tr>
@@ -714,7 +715,7 @@ body.view #cv{touch-action:auto}
 <tr><th>箱の大きさ</th><td><b>均等</b>：同じ種別の箱は同じ大きさ（今までどおり）。<b>中身に合わせる</b>：表紙の枚数と段数に合わせて箱の高さを変えます（表紙が多い箱は高く、横長の写真だけの箱は低く）。<b>表紙の多い箱を広く</b>：さらに、表紙の多い箱は何列か使って横にも広げます。どちらも用紙に収まるよう、ほかの箱の大きさを調整します</td></tr>
 <tr><th>すべての箱の幅・高さ</th><td>「箱の大きさ・見出しの長さ」のバーか数値（30〜100％）で、すべての箱をまとめて小さくします。100％ が用紙いっぱいに並べた大きさで、下げた分は余白になります</td></tr>
 <tr><th>箱の高さの比（種別ごと）</th><td>50〜200％。上げるとその種別の箱が高くなり、ほかの種別の箱は用紙に収まるよう低くなります</td></tr>
-<tr><th>札の長さ・線の長さ（種別ごと）</th><td><b>札</b>は種別の名前が入った色付きのバー（0＝文字に合わせる、100＝右端まで）、<b>線</b>はその右に伸びる線（0＝なし、100＝右端まで）。プレビューで見出しを選ぶと、プロパティパネルでも変えられます。レトロは縦の札の高さ、ノートは見出しの下線の長さが「札の長さ」で変わります。POP は札も線もないので変わりません。新聞は「線の長さ」だけ効きます</td></tr>
+<tr><th>札の長さ・線の長さ（種別ごと）</th><td><b>札</b>は種別の名前が入った色付きのバー（0＝文字に合わせる、100＝右端まで）、<b>線</b>はその右に伸びる線（0＝なし、100＝右端まで）。プレビューで見出しを選ぶと出る<b>丸いつまみ</b>をドラッグするか、プロパティパネルでも変えられます。レトロは縦の札の高さ、ノートは見出しの下線の長さが「札の長さ」で変わります。POP は札も線もないので変わりません。新聞は「線の長さ」だけ効きます</td></tr>
 <tr><th>種別ごとに見出しで分ける</th><td>オフにすると見出しなしで登録順に並びます</td></tr>
 <tr><th>新刊を大きく</th><td>新刊の行を約1.6倍の高さにします</td></tr>
 <tr><th>表紙画像の大きさを変えても文字の大きさを変えない</th><td>オフ（初期値）：表紙画像の大きさ（％）を変えると、残りの場所に収まるよう文字の大きさも自動で変わります。オン：文字は表紙が100％のときの大きさのまま、画像だけが大きく・小さくなります（文字の位置は画像に合わせて動きます）。入りきらない文字は省略されたり価格と重なったりするので、そのときは箱を広げてください</td></tr>
@@ -1320,8 +1321,8 @@ function build(S,M,page){
     // 見出し1つ分を描く（bx・bw はその見出しの左端と幅。横に並べていなければ段の左端と幅）
     // 縦の見出し（VH）：種別の見出しの箱を先に場所だけ取り（重なり順のため）、その種別の小見出しまで描き終えてから高さを決めて描く
     let vb=null;const vbEnd=()=>{if(!vb)return;const b=vb;vb=null;const n0=ops.length,K=kOf(d,b.k),lab=kName(K),pl=kv(K,'pl')/100,h0=Math.max(VW,b.y1-b.y0),
-        h=pl?Math.min(h0,Math.max(h0*pl,Array.from(lab).length*VW*.72+3*u+(b.ap?M(b.ap,VW*.42,1)+3*u:0))):h0; // 札の長さ（％）。文字が入る長さより短くはしない
-      b.hit.h=b.hit.ah=h;BK=b.key;
+        hn=Math.min(h0,Array.from(lab).length*VW*.72+3*u+(b.ap?M(b.ap,VW*.42,1)+3*u:0)),h=pl?Math.max(h0*pl,hn):h0; // 札の長さ（％）。文字が入る長さより短くはしない
+      b.hit.h=b.hit.ah=h;b.hit.hd={kid:b.k,pl:{ax:'y',x:b.x+VW/2,y:b.y+h,len:h,nat:hn,max:h0,base:h0}};BK=b.key;
       R(b.x,b.y,VW,h,K.c||T.band,{g:'見出し：'+lab});
       const z=fit(b.ap||'',h*.45,VW*.42,1),apL=b.ap?M(b.ap,z,1)+3*u:0,ch=Array.from(lab),room=h-apL-3*u;let ls=Math.min(VW*.62,room/(ch.length*1.15));
       const ty=b.y+1.5*u+Math.max(0,(room-ch.length*ls*1.15)/2);ch.forEach((c,i)=>X(c,b.x+VW/2,ty+i*ls*1.15+ls*.9,ls,on(K.c||T.band),{al:'c',ff:'serif',cat:'sec',g:'見出し：'+lab}));
@@ -1341,13 +1342,15 @@ function build(S,M,page){
         // 画像だけの種別のまとめ価格（数字なら「ALL ¥500」）は、見出しの線の右端に
         const ap=s.io?String(K.ap||'').trim():'',aps=ls*1.25,apStr=!ap?'':/^[\d,，]+$/.test(ap)?'ALL '+priceStr(ap,d):ap;
         // 札の長さ：文字に合わせた長さ（n）と、段の幅の pl ％ の長いほう（まとめ価格の場所は空ける）
-        const pmax=bw-(apStr?M(apStr,aps,1)+5*u:0),pLen=n=>pl?Math.max(n,Math.min(pmax,bw*pl)):n,pw=pLen(M(lab,ls,1)+7*u);
+        const pmax=bw-(apStr?M(apStr,aps,1)+5*u:0),pIn={},pLen=n=>{pIn.nat=n;return pIn.len=pl?Math.max(n,Math.min(pmax,bw*pl)):n;},pw=pLen(M(lab,ls,1)+7*u);
         let lx=q.x+pw+2*u,lst='';const G2='見出し：'+lab; // lst：見出しの線の描き方（''＝細い線、no＝なし、full＝下に太い罫）
         if(LK==='print'){const pw2=pLen(M(lab,ls,1)+6*u);R(q.x,q.y,pw2,ph,pc,{g:G2});X(lab,q.x+pw2/2,mid(q.y,ph,ls),ls,on(pc),{al:'c',cat:'sec',g:G2});lx=q.x+pw2+2*u;}
         else if(LK==='pop'){const dm=ph*.55,c0=q.x+dm*.6,c1=q.y+ph/2,z=ls*1.15;PG([[c0,c1-dm/2],[c0+dm/2,c1],[c0,c1+dm/2],[c0-dm/2,c1]],T.accent,{g:G2});X(lab,q.x+dm*1.3,mid(q.y,ph,z),z,pc===T.accent?T.accent:T.ink,{ff:'dela',cat:'sec',g:G2});lst='no';}
         else if(LK==='note'){const z=ls*1.15,tw2=M(lab,z,1,'hand');R(q.x,q.y+ph-1.1*u,pLen(tw2+3*u),1*u,'#5f8fc0',{r:.5*u,g:G2});X(lab,q.x+1.5*u,mid(q.y,ph,z)-.4*u,z,pc===T.accent?T.accent:T.ink,{ff:'hand',cat:'sec',g:G2});lst='no';}
         else if(LK==='news'){X(lab,q.x,mid(q.y,ph,ls)-.3*u,ls,pc===T.accent?T.accent:T.ink,{cat:'sec',g:G2});lx=q.x;lst='full';}
         else{R(q.x,q.y,pw,ph,pc,{r:ph/2,g:G2});X(lab,q.x+pw/2,mid(q.y,ph,ls),ls,on(pc),{al:'c',cat:'sec',g:G2});}
+        // hd：プレビューでつかんで長さを変えるつまみ。len＝今の長さ、nat＝文字に合わせた長さ、max＝いちばん長くできる長さ、base＝100％の長さ
+        if(LK!=='pop'&&LK!=='news')hits[hits.length-1].hd={kid:s.k,pl:{ax:'x',x:q.x+pIn.len,y:LK==='note'?q.y+ph-.6*u:q.y+ph/2,len:pIn.len,nat:pIn.nat,max:Math.max(pIn.nat,pmax),base:bw}};
         ln={i:ops.length,k:'sec:'+s.k,x:lx,y:lst==='full'?q.y+ph-.7*u:q.y+ph/2-.2*u,w:Math.max(0,q.x+bw-lx),e:q.x+bw,ll,t:lst==='full'?.7*u:.4*u,st:lst,g:G2,
           ap:apStr&&{s:apStr,y:mid(q.y,ph,aps),size:aps,w:M(apStr,aps,1)+3*u,g:'まとめ価格：'+lab}};y+=s.hh;BK=null;}
       if(ln){ln.s=s;lns.push(ln);}
@@ -1367,6 +1370,7 @@ function build(S,M,page){
     // 種別の見出しは、委託元ごとの小見出しの下の箱も含めて見る。差し込むと後ろの位置がずれるので、後ろの見出しから順に入れる
     for(let j=lns.length-1;j>=0;j--){const ln=lns[j],s=ln.s,its=s.sub?s.it:ps.filter(t=>t.k===s.k).flatMap(t=>t.it);
       if(its.some(it=>F[it.id])){const ids=new Set(its.map(it=>it.id));let r=-Infinity;hits.forEach(h=>{if(ids.has(h.key))r=Math.max(r,h.x+h.w);});if(r>-Infinity){ln.e=Math.min(W,r);ln.w=ln.e-ln.x;}}
+      if(ln.st!=='no'&&ln.w>3*u){const H2=hits.find(h=>h.key===ln.k);if(H2)(H2.hd=H2.hd||{kid:s.k}).ll={ax:'x',x:ln.x+ln.w*ln.ll,y:ln.y+ln.t/2,len:ln.w*ln.ll,nat:0,max:ln.w,base:ln.w};}
       if(ln.ll<1&&ln.st!=='no'){ln.w=Math.max(0,ln.w)*ln.ll;ln.e=ln.x+ln.w;} // 線の長さ（％）。まとめ価格も線の右端に付いてくる
       const n0=ops.length,a=ln.ap,aw=a?a.w:0;BK=ln.k;
       if(ln.st==='full')R(ln.x,ln.y,ln.w,ln.t,T.ink,{g:ln.g});
@@ -1715,6 +1719,10 @@ function draw(){
   const sh=sel&&B.hits.find(h=>h.key===sel);
   if(sh){const k=fitSc*dpr,dim=sh.hid||sh.lock;ctx.save();ctx.strokeStyle=dim?'#8a8a8a':'#0a84ff';ctx.lineWidth=2*dpr;ctx.setLineDash([6*dpr,4*dpr]);ctx.strokeRect(sh.x*k,sh.y*k,sh.w*k,sh.h*k);
     if(sh.rs&&!dim){ctx.setLineDash([]);ctx.fillStyle='#0a84ff';const q=7*dpr;for(const fx of [0,.5,1])for(const fy of [0,.5,1]){if(fx===.5&&fy===.5)continue;const hx=(sh.x+sh.w*fx)*k-q/2,hy=(sh.y+sh.h*fy)*k-q/2;ctx.fillStyle='#fff';ctx.fillRect(hx,hy,q,q);ctx.lineWidth=1.5*dpr;ctx.strokeRect(hx,hy,q,q);}}
+    // 見出しの札・線のつまみ（丸）。ドラッグ中は長さ（％）も出す
+    hdls(sh).forEach(d=>{ctx.setLineDash([]);ctx.fillStyle=drag&&drag.mode===d.f?'#0a84ff':'#fff';ctx.strokeStyle='#0a84ff';ctx.lineWidth=2*dpr;ctx.beginPath();ctx.arc(d.x*k,d.y*k,5.5*dpr,0,Math.PI*2);ctx.fill();ctx.stroke();
+      if(drag&&drag.mode===d.f&&drag.moved){const v=kv(kOf(S.design,sh.hd.kid),d.f),t=(d.f==='pl'?'札 ':'線 ')+(d.f==='pl'&&!v?'自動':Math.round(v)+'％');ctx.font='700 '+11*dpr+'px sans-serif';ctx.textAlign='left';
+        const tw=ctx.measureText(t).width+10*dpr,tx=Math.max(0,Math.min(cv.width-tw,d.x*k-tw/2)),ty=Math.max(0,d.y*k-28*dpr);ctx.fillStyle='#0a84ff';ctx.fillRect(tx,ty,tw,17*dpr);ctx.fillStyle='#fff';ctx.fillText(t,tx+5*dpr,ty+12.5*dpr);}});
     if(S.design.showProps||MOB.matches){const r1=v=>Math.round(v*10)/10,t=r1(sh.w)+' × '+r1(sh.h)+' mm';ctx.setLineDash([]);ctx.font='700 '+11*dpr+'px sans-serif';ctx.textAlign='left';
       const tw=ctx.measureText(t).width+10*dpr,ty=Math.min((sh.y+sh.h)*k+4*dpr,cv.height-18*dpr);ctx.fillStyle='#0a84ff';ctx.fillRect(sh.x*k,ty,tw,17*dpr);ctx.fillStyle='#fff';ctx.fillText(t,sh.x*k+5*dpr,ty+12.5*dpr);}
     ctx.restore();}
@@ -1802,6 +1810,13 @@ const hitAt=p=>{const inb=h=>p.x>=h.x&&p.x<=h.x+h.w&&p.y>=h.y&&p.y<=h.y+h.h,cur=
 // つかんだ位置から伸縮方向を決める（n/s/e/w とその組み合わせ。内側は移動）
 const dirAt=(h,p)=>{if(!h.rs)return'';const hs=Math.min(Math.max(2.5,9/lastSc),h.w/4,h.h/4);
   return(p.y<h.y+hs?'n':p.y>h.y+h.h-hs?'s':'')+(p.x<h.x+hs?'w':p.x>h.x+h.w-hs?'e':'');};
+// 選択中の見出しのつまみ：pl＝札の端、ll＝線の端。線が短くて札のつまみと重なるときは、線のつまみを少し離して出す
+const hdls=h=>{const H=h&&!h.hid&&!h.lock&&h.hd;if(!H)return[];const a=[];['pl','ll'].forEach(f=>{const d=H[f];if(d)a.push(Object.assign({f},d));});
+  if(a.length===2&&a[0].ax==='x')a[1].x=Math.max(a[1].x,a[0].x+16/lastSc);return a;};
+const hdlAt=(p,e)=>{const r=(e&&e.pointerType==='touch'?18:10)/lastSc;let b=null;hdls(selHit()).forEach(d=>{const q=Math.hypot(p.x-d.x,p.y-d.y);if(q<=r&&(!b||q<b.q))b={q,d};});return b&&b.d;};
+// つまみを動かした長さ len（mm）を種別の設定（％）に直す。札は、文字に合わせた長さまで縮めると 0（自動）に戻る（縦の札は、いちばん長くすると 0）
+function setHdl(kid,d,len){const k=S.design.kinds.find(x=>x.id===kid);if(!k)return;const l=Math.max(d.nat,Math.min(d.max,len)),v=Math.round(l/d.base*1e4)/100;
+  k[d.f]=d.f==='pl'&&(d.ax==='x'?l<=d.nat+.3:l>=d.max-.3)?0:clampN(v,...KSZ[d.f]);$$(`[data-kid="${kid}"]`).forEach(updKs);}
 const CUR={n:'ns-resize',s:'ns-resize',e:'ew-resize',w:'ew-resize',ne:'nesw-resize',sw:'nesw-resize',nw:'nwse-resize',se:'nwse-resize'};
 const half=v=>Math.round(v*2)/2;
 let guides=[];
@@ -1810,13 +1825,19 @@ const pageM=B=>8*Math.min(B.W,B.H)/210;
 const guideLines=key=>{const B=lastB,m=pageM(B),xs=[m,B.W/2,B.W-m],ys=[B.H/2];
   for(const h of B.hits){if(h.key===key||h.hid)continue;xs.push(h.x,h.x+h.w/2,h.x+h.w);ys.push(h.y,h.y+h.h/2,h.y+h.h);}return{xs,ys};};
 const snap1=(pts,lines)=>{let b=null;for(const p of pts)for(const l of lines){const d=l-p;if(Math.abs(d)<1.5&&(!b||Math.abs(d)<Math.abs(b.d)))b={d,l};}return b;};
-cv.addEventListener('pointerdown',e=>{if(!lastB||UI.view)return;const p=toMM(e),h=hitAt(p);sel=h?h.key:null;
+cv.addEventListener('pointerdown',e=>{if(!lastB||UI.view)return;const p=toMM(e),hd=hdlAt(p,e);
+  if(hd){drag={key:sel,mode:hd.f,hd,kid:selHit().hd.kid,p,moved:false};cv.setPointerCapture(e.pointerId);cv.focus({preventScroll:true});schedule();return;} // 見出しの札・線のつまみ
+  const h=hitAt(p);sel=h?h.key:null;
   if(h){drag={key:h.key,mode:dirAt(h,p)||'mv',p,o:{x:h.x,y:h.y,w:h.w,h:h.h},moved:false};cv.setPointerCapture(e.pointerId);}
   cv.focus({preventScroll:true});schedule();});
 cv.addEventListener('pointermove',e=>{if(!lastB||UI.view)return;const p=toMM(e);
-  if(!drag){const h=hitAt(p);cv.style.cursor=h?(CUR[dirAt(h,p)]||'move'):'default';return;}
+  if(!drag){const hd=hdlAt(p,e),h=hitAt(p);cv.style.cursor=hd?(hd.ax==='y'?'ns-resize':'ew-resize'):h?(CUR[dirAt(h,p)]||'move'):'default';return;}
   const dx=p.x-drag.p.x,dy=p.y-drag.p.y,o=drag.o;
-  if(!drag.moved&&Math.hypot(dx,dy)<1)return;drag.moved=true;let f;const G=e.altKey?{xs:[],ys:[]}:guideLines(drag.key),gl=[];
+  if(!drag.moved&&Math.hypot(dx,dy)<1)return;drag.moved=true;
+  if(drag.hd){const d=drag.hd,y=d.ax==='y',o0=y?d.y:d.x,G2=e.altKey?{xs:[],ys:[]}:guideLines(drag.key),start=o0-d.len; // start：札・線の始まりの位置
+    let to=o0+(y?dy:dx);const sn=snap1([to],y?G2.ys:G2.xs);guides=[];if(sn&&sn.l-start>=d.nat&&sn.l-start<=d.max+.01){to=sn.l;guides=[[d.ax,sn.l]];}
+    setHdl(drag.kid,d,to-start);schedule();return;}
+  let f;const G=e.altKey?{xs:[],ys:[]}:guideLines(drag.key),gl=[];
   if(drag.mode==='mv'){f={x:half(o.x+dx),y:half(o.y+dy),w:o.w,h:o.h};
     const sx=snap1([f.x,f.x+f.w/2,f.x+f.w],G.xs),sy=snap1([f.y,f.y+f.h/2,f.y+f.h],G.ys);
     if(sx){f.x+=sx.d;gl.push(['x',sx.l]);}if(sy){f.y+=sy.d;gl.push(['y',sy.l]);}}
@@ -1836,7 +1857,9 @@ const endDrag=()=>{drag=null;guides=[];schedule();};cv.addEventListener('pointer
 // click を使うので、スクロールのためのドラッグでは外れない。スクロールバーの上は対象外
 $('#stage').addEventListener('click',e=>{const st=e.currentTarget;if(e.target!==st||!sel)return;
   if(e.offsetX>=st.clientWidth||e.offsetY>=st.clientHeight)return;sel=null;schedule();});
-cv.addEventListener('dblclick',e=>{if(UI.view)return;const h=hitAt(toMM(e));if(h){delete S.design.free[h.key];schedule();}});
+cv.addEventListener('dblclick',e=>{if(UI.view)return;const hd=hdlAt(toMM(e),e);
+  if(hd){const kid=selHit().hd.kid,k=S.design.kinds.find(x=>x.id===kid);if(k){k[hd.f]=KSZ[hd.f][2];$$(`[data-kid="${kid}"]`).forEach(updKs);}schedule();return;} // つまみ：その長さだけ初期値に戻す
+  const h=hitAt(toMM(e));if(h){delete S.design.free[h.key];schedule();}});
 cv.addEventListener('keydown',e=>{if(UI.view)return;const h=selHit();if(!h)return;
   if(e.key==='Escape'){sel=null;e.preventDefault();schedule();return;} // Esc は選択を外すだけ（以前は手動配置を消していた）
   if(h.lock)return; // ロック中は動かさない
@@ -1867,13 +1890,13 @@ document.addEventListener('input',e=>{const t=e.target,f=t.dataset&&t.dataset.b,
   S.design.free[h.key]=r;if(!MOB.matches)sel=h.key;schedule();});
 // 範囲外の数値を入れたとき・空にしたときは、確定したところで実際の値に直す（大きさは描き直したあとの値）
 document.addEventListener('change',e=>{const t=e.target,D=t.dataset||{},r=t.closest&&t.closest('[data-kid]'),z=t.closest&&t.closest('.bz');
-  if(D.ks&&r)t.value=kv(S.design.kinds.find(x=>x.id===r.dataset.kid),D.ks);
+  if(D.ks&&r)t.value=Math.round(kv(S.design.kinds.find(x=>x.id===r.dataset.kid),D.ks)*10)/10;
   else if(D.k==='design.bxw'||D.k==='design.bxh')t.value=getP(D.k);
   else if(D.b&&z)requestAnimationFrame(()=>requestAnimationFrame(()=>{const h=bzHit(z);if(h&&h.rs)t.value=bzVal(h,D.b);}));});
 // 種別ごとの大きさ・長さ（[data-kid] の中の [data-ks]）。レイアウトタブとプロパティパネル（見出しを選んだとき）の両方に出す
 const ksHtml=fs=>fs.map(([f,n])=>slHtml('data-ks',f,n,KSZ[f][0],KSZ[f][1])).join('');
 const KSL=[['pl','札の長さ ％'],['ll','線の長さ ％']];
-function updKs(e){const k=S.design.kinds.find(x=>x.id===e.dataset.kid);if(k)$$('[data-ks]',e).forEach(i=>{if(document.activeElement!==i||i.type==='range')i.value=kv(k,i.dataset.ks);});}
+function updKs(e){const k=S.design.kinds.find(x=>x.id===e.dataset.kid);if(k)$$('[data-ks]',e).forEach(i=>{if(document.activeElement!==i||i.type==='range')i.value=Math.round(kv(k,i.dataset.ks)*10)/10;});}
 function renderKindSize(){$('#kindSize').innerHTML=S.design.kinds.map(k=>`<div class="ks" data-kid="${k.id}"><span class="kd k-${k.id}" style="${chipCss(k.id)}">${esc(kName(k))}</span>${ksHtml([['sz','箱の高さの比 ％']].concat(KSL))}</div>`).join('');
   $$('#kindSize .ks').forEach(updKs);}
 document.addEventListener('input',e=>{const t=e.target,f=t.dataset&&t.dataset.ks,r=f&&t.closest('[data-kid]'),k=r&&S.design.kinds.find(x=>x.id===r.dataset.kid);
