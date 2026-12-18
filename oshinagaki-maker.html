@@ -510,6 +510,10 @@ body.view #cv{touch-action:auto}
     <div id="layers"></div>
   </div>
   <div class="tab" id="t4">
+    <h2>塗り足し（印刷用）</h2>
+    <div class="chk"><label><input type="checkbox" data-k="design.bleed">塗り足しを付ける</label></div>
+    <label>塗り足しの幅 mm（上下左右それぞれ）<input type="number" min="1" max="20" step="0.5" data-k="design.bleedW" id="bleedW"></label>
+    <p class="note">印刷したあと端を裁つときに、白い縁が出ないようにする余白です（ふつうは 3mm）。背景・背景画像・ヘッダーとフッターの帯を、用紙の外まで広げて書き出します。印刷用の PNG・PDF・PSD・Illustrator に効き、「Web / SNS用」の画像と動画には付きません。プレビューは仕上がりの大きさのままです。</p>
     <h2>PNG</h2>
     <label>解像度<select id="selRes">
       <option value="350">印刷用 350dpi</option><option value="300">印刷用 300dpi</option>
@@ -520,7 +524,7 @@ body.view #cv{touch-action:auto}
     <h2>PDF（印刷用）</h2>
     <label>PDFの細かさ<select id="selPdf"><option value="350" selected>350dpi（きれい）</option><option value="300">300dpi</option><option value="200">200dpi（大判向け）</option><option value="150">150dpi（軽い）</option></select></label>
     <button type="button" id="bPdf" class="pri">PDFを書き出す</button>
-    <p class="note"><span id="resPdf"></span><br>用紙と同じ大きさ（A4 なら 210×297mm）の PDF を書き出します。2枚構成のときは、1つのファイルに2ページ入ります。<br>画面と同じ見た目になるよう、全体を1枚の画像として入れます。文字の選択・検索や、あとからの編集はできません（編集するなら下の Illustrator 用を使います）。色は RGB で、塗り足しとトンボは付きません。</p>
+    <p class="note"><span id="resPdf"></span><br>用紙と同じ大きさ（A4 なら 210×297mm）の PDF を書き出します。2枚構成のときは、1つのファイルに2ページ入ります。<br>画面と同じ見た目になるよう、全体を1枚の画像として入れます。文字の選択・検索や、あとからの編集はできません（編集するなら下の Illustrator 用を使います）。色は RGB で、トンボは付きません。塗り足しを付けると、PDF に仕上がりと裁ち落としの範囲も入ります。</p>
     <h2>動画（SNS告知用・MP4）</h2>
     <label>大きさ<select id="selVid"><option value="1080" selected>短辺1080px（SNS用）</option><option value="720">短辺720px（軽い）</option></select></label>
     <label title="動きが1周する秒数（2〜30）。動画の長さもこの秒数です">1周の秒数（動画の長さ）<input type="number" min="2" max="30" step="1" data-k="design.grad.sec"></label>
@@ -779,7 +783,8 @@ body.view #cv{touch-action:auto}
 <h3 id="h-out">書き出し</h3>
 <table>
 <tr><th>PNG</th><td>印刷用は 350dpi / 300dpi、A2 以上のポスターは 200dpi / 150dpi、SNS 用は「Web / SNS用（長辺2048px）」。2枚構成では2ファイル出ます</td></tr>
-<tr><th>PDF</th><td>用紙と同じ大きさ（A4 なら 210×297mm）の印刷用 PDF。細かさは 350 / 300 / 200 / 150dpi（A2 以上は 150〜200dpi で十分です）。2枚構成は1ファイルに2ページ入ります。全体を1枚の画像として入れるので見た目は画面と同じですが、文字の選択・検索・編集はできません。色は RGB で、塗り足し・トンボは付きません</td></tr>
+<tr><th>PDF</th><td>用紙と同じ大きさ（A4 なら 210×297mm）の印刷用 PDF。細かさは 350 / 300 / 200 / 150dpi（A2 以上は 150〜200dpi で十分です）。2枚構成は1ファイルに2ページ入ります。全体を1枚の画像として入れるので見た目は画面と同じですが、文字の選択・検索・編集はできません。色は RGB で、トンボは付きません</td></tr>
+<tr><th>塗り足し</th><td>書き出しタブの「塗り足しを付ける」をオンにすると、背景・背景画像・ヘッダーとフッターの帯を用紙の外まで広げて書き出します（幅は 1〜20mm。初期値 3mm）。たとえば A1 なら 600×847mm になります。印刷用の PNG・PDF・PSD・Illustrator に効き、「Web / SNS用」と動画には付きません。<b>端にぴったり付けた箱</b>は広がらないので、箱は端から離して置いてください。Illustrator ではアートボードは仕上がりの大きさのままで、その外側まで背景が描かれます（PDF で保存するときに「裁ち落とし」を指定します）</td></tr>
 <tr><th>動画（MP4）</th><td>背景（グラデーション・流す背景画像）が動く動画（H.264・30fps・音声なし）。大きさは短辺1080px（SNS用）か720px（軽い）。長さは「1周の秒数」（2〜30秒）で、最後と最初がつながるので繰り返し再生してもつなぎ目が出ません。「▶ 動きを確認」で先に動きを見られます。Chrome・Edge で使えます</td></tr>
 <tr><th>PSD</th><td>PNG と同じ解像度設定で、レイヤー分けした PSD を出力。「要素ごとに別レイヤーにするもの」で 文字 / 箱・図形 / 表紙画像 / 背景・帯 を選ぶと、選んだ種類は要素1つずつが別レイヤーになります（外した種類は 背景 / 装飾 / 画像 / テキスト / 最前面 にまとめる）。文字は画像化されます（移動は可、打ち直し不可）</td></tr>
 <tr><th>Illustrator用 .jsx</th><td>Illustrator の「ファイル ＞ スクリプト ＞ その他のスクリプト…」で実行 → 表紙画像のフォルダを選択 → レイヤー分けされた編集可能なドキュメントができます</td></tr>
@@ -792,7 +797,7 @@ body.view #cv{touch-action:auto}
 <li><b>書体は Illustrator 側にも必要</b>：無いと別の書体になります。確実にするには書き出しタブで PostScript 名を指定します。デザインの雰囲気の書体（Dela Gothic One・Klee One・Noto Serif JP）も PC へのインストールが必要です（Google Fonts から無料で入手可）。無いときは全体の書体で代わりに入れ、最後のメッセージで知らせます</li>
 <li>網点の柄（B 値札・POP の背景）は小さな円を数千個作るため、実行に時間がかかります（1か所で8000個を超えると柄を省いて地の色だけ）</li>
 <li>ブラウザとの違い：字幅が少し変わる（はみ出しは微調整）／重なり順は同じレイヤーの中だけ／回転した文字・図形（スタンプ・たすき・テープなど）は位置が少しずれることがある／透過素材は引き伸ばして配置／影はぼかし効果付きの半透明の四角形／背景のグラデーションは線形／動画の動きは入らない／「濃さ」は不透明度</li>
-<li>仕上げ：画像はリンク配置なので、入稿前に「ファイル ＞ パッケージ」でまとめるか画像を埋め込む。印刷所の指定があれば文字をアウトライン化。塗り足し・トンボは付かないので、必要なら印刷所のテンプレートに合わせる</li>
+<li>仕上げ：画像はリンク配置なので、入稿前に「ファイル ＞ パッケージ」でまとめるか画像を埋め込む。印刷所の指定があれば文字をアウトライン化。トンボは付かないので、必要なら印刷所のテンプレートに合わせる</li>
 <li>実機の Illustrator では未検証です（模擬実行のみ）。初回はエラーが出ないか確認してください</li>
 </ul>
 
@@ -845,7 +850,7 @@ if(D.hasImg){folder=Folder.selectDialog('表紙画像の元ファイルがある
 var doc=app.documents.add(D.cmyk?DocumentColorSpace.CMYK:DocumentColorSpace.RGB,D.W*MM,D.H*MM);
 var ab=doc.artboards[0].artboardRect,L0=ab[0],T0=ab[1];
 var OX=0;
-for(var a=1;a<D.n;a++){var ox=a*(D.W+20)*MM;doc.artboards.add([L0+ox,T0,L0+ox+D.W*MM,T0-D.H*MM]);}
+for(var a=1;a<D.n;a++){var ox=a*(D.W+D.G)*MM;doc.artboards.add([L0+ox,T0,L0+ox+D.W*MM,T0-D.H*MM]);}
 function X(x){return L0+OX+x*MM;}
 function Y(y){return T0-y*MM;}
 function col(h){
@@ -876,7 +881,7 @@ var names=['背景','装飾','画像','テキスト','最前面'],LY=[];
 for(var i=0;i<names.length;i++){var l=(i==0)?doc.layers[0]:doc.layers.add();l.name=names[i];LY.push(l);}
 var miss=[];
 for(var n=0;n<D.ops.length;n++){
-  var o=D.ops[n],ly=LY[o.L];OX=o.P*(D.W+20)*MM;
+  var o=D.ops[n],ly=LY[o.L];OX=o.P*(D.W+D.G)*MM;
   if(o.t=='rect'||o.t=='poly'){
     var p;if(o.t=='poly'){p=ly.pathItems.add();var pp=[];for(var pi2=0;pi2<o.pts.length;pi2++){pp.push([X(o.pts[pi2][0]),Y(o.pts[pi2][1])]);}p.setEntirePath(pp);p.closed=true;}
     else{p=(o.r>0)?ly.pathItems.roundedRectangle(Y(o.y),X(o.x),o.w*MM,o.h*MM,o.r*MM,o.r*MM)
@@ -1072,7 +1077,7 @@ const CATL={};CATS.forEach(c=>CATL[c[0]]=c[1]);
 const mkTs=()=>{const o={};CATS.forEach(c=>o[c[0]]={c:'',a:100});return o;};
 function blank(){return{
   info:{circle:'',space:'',pen:'',event:'',date:'',pay:'',sns:'',note:''},items:[],texts:[],
-  design:{box:{on:false,fill:'#fffaf0',line:'#d8cbb0'},ts:mkTs(),kinds:mkKinds(),bg:{img:'',name:'',alpha:100,band:100,card:100,mv:''},bs:'std',bframe:{img:'',name:'',sl:30,cm:5,a:100,fill:true},cvb:{on:false,c:'#333333',w:.5},cvs:{on:false,c:'#000000',a:35,d:1.2,b:1},bsh:{on:false,c:'#000000',a:35,d:1.5,b:1},grad:{on:false,type:'flow',n:3,c1:'#ffc8dd',c2:'#bde0fe',c3:'#fff1b0',c4:'#caf0c4',ang:45,a:100,sec:8},fs:{title:100,price:100,spec:100,desc:100,circle:100,sec:100},showProps:false,showGuides:false,snap:true,gdx:2,gdy:2,gdin:'page',imgFix:false,ph:false,free:{},lo:{g:[],i:{}},hid:{},lock:{},csHead:true,csMark:true,fit:'eq',fill:false,foot:true,cw:420,ch:594,bxw:100,bxh:100,bdz:160,look:'',webFont:false,panels:'auto',twoPage:false,pg:{new:1,semi:1,set:1,old:2,itaku:2,goods:2},paper:'A4P',cols:3,newCols:2,group:true,newBig:true,showDesc:true,frame:true,yen:'mark',theme:'wa',
+  design:{box:{on:false,fill:'#fffaf0',line:'#d8cbb0'},ts:mkTs(),kinds:mkKinds(),bg:{img:'',name:'',alpha:100,band:100,card:100,mv:''},bs:'std',bframe:{img:'',name:'',sl:30,cm:5,a:100,fill:true},cvb:{on:false,c:'#333333',w:.5},cvs:{on:false,c:'#000000',a:35,d:1.2,b:1},bsh:{on:false,c:'#000000',a:35,d:1.5,b:1},grad:{on:false,type:'flow',n:3,c1:'#ffc8dd',c2:'#bde0fe',c3:'#fff1b0',c4:'#caf0c4',ang:45,a:100,sec:8},fs:{title:100,price:100,spec:100,desc:100,circle:100,sec:100},showProps:false,showGuides:false,snap:true,gdx:2,gdy:2,gdin:'page',imgFix:false,ph:false,free:{},lo:{g:[],i:{}},hid:{},lock:{},csHead:true,csMark:true,fit:'eq',fill:false,foot:true,cw:420,ch:594,bleed:false,bleedW:3,bxw:100,bxh:100,bdz:160,look:'',webFont:false,panels:'auto',twoPage:false,pg:{new:1,semi:1,set:1,old:2,itaku:2,goods:2},paper:'A4P',cols:3,newCols:2,group:true,newBig:true,showDesc:true,frame:true,yen:'mark',theme:'wa',
     override:false,band:'#2b3a67',accent:'#b7282e',font:'gothic',customFont:'',cmyk:false,psBold:'',psReg:''}};}
 function sample(){const s=blank();
   s.info={circle:'月読書房',space:'東A-01a',pen:'つくよみ',event:'サンプル即売会 12',date:'2026.12.31（木）',pay:'現金のみ（千円札歓迎）',sns:'@your_id',note:'新刊はお一人様2冊まで。\n既刊はなくなり次第終了です。'};
@@ -1095,7 +1100,7 @@ function norm(j){const b=blank();
   if(!s.design.free||typeof s.design.free!=='object')s.design.free={};
   if(!['eq','fit','many'].includes(s.design.fit))s.design.fit='eq';
   s.design.snap=s.design.snap!==false;['gdx','gdy'].forEach(k=>{s.design[k]=Math.round(clampN(s.design[k],1,24,2));});if(!['page','margin','body'].includes(s.design.gdin))s.design.gdin='page'; // 補正（吸着）、目安線の分割数と範囲
-  s.design.bdz=clampN(s.design.bdz,100,250,160);s.design.ph=!!s.design.ph;s.design.fill=!!s.design.fill;s.design.foot=s.design.foot!==false;['bxw','bxh'].forEach(k=>{s.design[k]=clampN(s.design[k],30,100,100);}); // フッターの表示、すべての箱の幅・高さ（％）
+  s.design.bleed=!!s.design.bleed;s.design.bleedW=clampN(s.design.bleedW,1,20,3);s.design.bdz=clampN(s.design.bdz,100,250,160);s.design.ph=!!s.design.ph;s.design.fill=!!s.design.fill;s.design.foot=s.design.foot!==false;['bxw','bxh'].forEach(k=>{s.design[k]=clampN(s.design[k],30,100,100);}); // フッターの表示、すべての箱の幅・高さ（％）
   if(!LOOKID.has(s.design.look))s.design.look='';s.design.webFont=!!s.design.webFont;
   {const P2=s.design.lookPrev;if(P2&&typeof P2==='object'){if(!THEMES[P2.theme])P2.theme='wa';if(!BSID.has(P2.bs))P2.bs='std';if(!FONTS[P2.font])P2.font='gothic';}else delete s.design.lookPrev;}
   s.items.forEach(i=>{i.bs=BSID.has(i.bs)?i.bs:'';}); // 箱ごとのデザイン（空＝種別・全体と同じ）
@@ -1863,7 +1868,7 @@ function draw(){
     const ci=$('[data-kf=c]',r);if(!k.c&&document.activeElement!==ci){const v=kDef(k.id,T);if(ci.value!==v)ci.value=v;}});}
   if(arDrag)arPaint(fitSc*dpr,dpr);
   fillUI(B);arUI(B);resUI();
-  $('#stat').textContent=paperOf(S.design).n+'　頒布物 '+S.items.length+' 点';
+  $('#stat').textContent=paperOf(S.design).n+(S.design.bleed?'＋塗り足し'+S.design.bleedW+'mm':'')+'　頒布物 '+S.items.length+' 点';
   $('#warn').textContent=imgErr||B.warn;persist();checkpoint();renderLayers();
 }
 
@@ -2534,17 +2539,28 @@ $('#bCsv').addEventListener('click',()=>{const q=v=>'"'+String(v==null?'':v).rep
 function newCanvas(w,h,opt){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',opt);
   if(w*h>1.6e7){let ok=false;try{g.fillRect(w-1,h-1,1,1);ok=g.getImageData(w-1,h-1,1,1).data[3]===255;g.clearRect(w-1,h-1,1,1);}catch(e){}if(!ok){c.width=c.height=0;throw new Error('canvas');}}
   return{c,g};}
+// 塗り足しの幅 mm（付けないときは 0）。v：解像度の選択（Web / SNS用には付けない）
+const bleedOf=v=>S.design.bleed&&v!=='web'?S.design.bleedW:0;
+// 塗り足しを付けた描画命令を作る：用紙の端に接している背景・帯（箱に属さないもの）だけを b mm 外へ広げる。
+// shift：全体を b mm ずらし、用紙の大きさに塗り足しを含める（画像で書き出すとき）。Illustrator は用紙（アートボード）の外に置けるので、ずらさない
+function withBleed(B,b,shift){if(!b)return B;const e=.01,{W,H}=B,s=shift?b:0;
+  const ops=B.ops.map(o=>{const c=Object.assign({},o);
+    if(!o.k&&!o.rot&&!o.stroke&&(o.t==='rect'||o.t==='img'&&o.fit==='cover')){
+      if(o.x<=e){c.x-=b;c.w+=b;}if(o.y<=e){c.y-=b;c.h+=b;}if(o.x+o.w>=W-e)c.w+=b;if(o.y+o.h>=H-e)c.h+=b;}
+    c.x+=s;c.y+=s;if(o.pts)c.pts=o.pts.map(q=>[q[0]+s,q[1]+s]);if(o.ko)c.ko=[o.ko[0]+s,o.ko[1]+s,o.ko[2],o.ko[3]];return c;});
+  return Object.assign({},B,{W:W+2*s,H:H+2*s,ops});}
+const bleedName=b=>b?'_bleed'+b+'mm':'';
 const resSc=(v,B)=>v==='web'?2048/Math.max(B.W,B.H):(+v)/25.4; // 解像度の選択 → 1mm あたりの画素数
 // 書き出しタブに、今の設定で何画素になるかを出す
-function resUI(){const P=paperOf(S.design),B={W:P.w,H:P.h};[['#selRes','#resPng'],['#selPdf','#resPdf']].forEach(([i,o])=>{const sc=resSc($(i).value,B),w=Math.round(B.W*sc),h=Math.round(B.H*sc),
-    t='今の用紙では '+w+'×'+h+' px になります。'+(w*h>2.6e8?'大きすぎて書き出せないので、解像度を下げてください。':w*h>6e7?'大きいので、時間がかかったり、スマホでは書き出せなかったりすることがあります。':'');if($(o).textContent!==t)$(o).textContent=t;});}
+function resUI(){const P=paperOf(S.design);$('#bleedW').disabled=!S.design.bleed;[['#selRes','#resPng'],['#selPdf','#resPdf']].forEach(([i,o])=>{const b=bleedOf($(i).value),B={W:P.w+2*b,H:P.h+2*b},sc=resSc($(i).value,B),w=Math.round(B.W*sc),h=Math.round(B.H*sc),
+    t='今の用紙では '+w+'×'+h+' px になります'+(b?'（塗り足し '+b+'mm 込み）':'')+'。'+(w*h>2.6e8?'大きすぎて書き出せないので、解像度を下げてください。':w*h>6e7?'大きいので、時間がかかったり、スマホでは書き出せなかったりすることがあります。':'');if($(o).textContent!==t)$(o).textContent=t;});}
 ['#selRes','#selPdf'].forEach(i=>$(i).addEventListener('change',resUI));
 $('#bPng').addEventListener('click',async e=>{const btn=e.currentTarget,label=btn.textContent,v=$('#selRes').value,n=S.design.twoPage?2:1;btn.disabled=true;
   try{await fontsReady(); // 見本の書体を読み込み中なら待つ
     for(let p=1;p<=n;p++){btn.textContent='書き出し中…（'+p+' / '+n+'）';await tick();
-      const B=build(S,mkMeasure(S.design),p),sc=resSc(v,B),{c,g}=newCanvas(Math.round(B.W*sc),Math.round(B.H*sc));g.setTransform(c.width/(B.W*sc),0,0,c.height/(B.H*sc),0,0);render(g,B,sc,fam(S.design)); // 画素の端数で右端と下端が半透明にならないよう、端までぴったり広げる
+      const b0=bleedOf(v),B=withBleed(build(S,mkMeasure(S.design),p),b0,1),sc=resSc(v,B),{c,g}=newCanvas(Math.round(B.W*sc),Math.round(B.H*sc));g.setTransform(c.width/(B.W*sc),0,0,c.height/(B.H*sc),0,0);render(g,B,sc,fam(S.design)); // 画素の端数で右端と下端が半透明にならないよう、端までぴったり広げる
       const b=await new Promise(r=>c.toBlob(r,'image/png'));if(!b)throw new Error('canvas');
-      download(baseName()+(n>1?'_p'+p:'')+'_'+c.width+'x'+c.height+'.png',b);if(p<n)await new Promise(r=>setTimeout(r,600));}}
+      download(baseName()+(n>1?'_p'+p:'')+'_'+c.width+'x'+c.height+bleedName(b0)+'.png',b);if(p<n)await new Promise(r=>setTimeout(r,600));}}
   catch(x){setErr('PNGを書き出せませんでした（解像度を下げて試してください）');}
   btn.disabled=false;btn.textContent=label;});
 
@@ -2561,22 +2577,23 @@ async function pdfImage(c){const w=c.width,h=c.height;
       [up,cur]=[cur,up];}
     await W.write(o);}
   await W.close();return{b:await out,f:`/Filter/FlateDecode/DecodeParms<</Predictor 15/Colors 3/BitsPerComponent 8/Columns ${w}>>`};}
-// pages：[{W,H（mm）, c（描いたキャンバス）}] を返す関数の並び。キャンバスは1ページずつ作って捨てる（メモリを使いすぎないように）
+// 塗り足しがあるときは、裁ち落とし（BleedBox）と仕上がり（TrimBox）の範囲も書く
+// pages：{W,H（mm）, c（描いたキャンバス）, b（塗り足し mm。W・H に含む）} を返す関数の並び。キャンバスは1ページずつ作って捨てる（メモリを使いすぎないように）
 async function makePDF(pages,title){const parts=[],off=[];let len=0;const put=x=>{const b=x instanceof Blob?x:new TextEncoder().encode(x);parts.push(b);len+=b.size==null?b.length:b.size;},obj=(n,...x)=>{off[n]=len;put(n+' 0 obj\n');x.forEach(put);put('\nendobj\n');};
   const pt=mm=>+(mm*72/25.4).toFixed(3),hex='FEFF'+Array.from(title,c=>Array.from({length:c.length},(_,i)=>c.charCodeAt(i).toString(16).padStart(4,'0')).join('')).join('').toUpperCase();
   put('%PDF-1.4\n%');put(new Blob([new Uint8Array([226,227,207,211,10])])); // バイナリを含むファイルだと伝える印
   obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>4+i*3+' 0 R').join(' ')}]>>`);obj(3,`<</Title<${hex}>>>`);
-  for(let i=0;i<pages.length;i++){const{W,H,c}=await pages[i](),n=4+i*3,w=pt(W),h=pt(H),m=await pdfImage(c),cs=`q ${w} 0 0 ${h} 0 0 cm /Im0 Do Q`;
-    obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]/Resources<</XObject<</Im0 ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`);obj(n+1,`<</Length ${cs.length}>>stream\n${cs}\nendstream`);
+  for(let i=0;i<pages.length;i++){const{W,H,c,b}=await pages[i](),n=4+i*3,w=pt(W),h=pt(H),m=await pdfImage(c),cs=`q ${w} 0 0 ${h} 0 0 cm /Im0 Do Q`;
+    obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]${b?`/BleedBox[0 0 ${w} ${h}]/TrimBox[${pt(b)} ${pt(b)} ${pt(W-b)} ${pt(H-b)}]`:''}/Resources<</XObject<</Im0 ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`);obj(n+1,`<</Length ${cs.length}>>stream\n${cs}\nendstream`);
     obj(n+2,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8${m.f}/Length ${m.b.size}>>stream\n`,m.b,'\nendstream');c.width=c.height=0;}
   const x=len,N=off.length;put(`xref\n0 ${N}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${N}/Root 1 0 R/Info 3 0 R>>\nstartxref\n${x}\n%%EOF\n`);
   return new Blob(parts,{type:'application/pdf'});}
-$('#bPdf').addEventListener('click',async e=>{const btn=e.currentTarget,label=btn.textContent,sc=+$('#selPdf').value/25.4,n=S.design.twoPage?2:1;btn.disabled=true;
+$('#bPdf').addEventListener('click',async e=>{const btn=e.currentTarget,label=btn.textContent,sc=+$('#selPdf').value/25.4,b=bleedOf(),n=S.design.twoPage?2:1;btn.disabled=true;
   try{await fontsReady();const pages=Array.from({length:n},(_,i)=>async()=>{btn.textContent='書き出し中…（'+(i+1)+' / '+n+'）';await tick();
-      const B=build(S,mkMeasure(S.design),i+1),{c,g}=newCanvas(Math.round(B.W*sc),Math.round(B.H*sc));
+      const B=withBleed(build(S,mkMeasure(S.design),i+1),b,1),{c,g}=newCanvas(Math.round(B.W*sc),Math.round(B.H*sc));
       g.fillStyle='#ffffff';g.fillRect(0,0,c.width,c.height);
-      g.setTransform(c.width/(B.W*sc),0,0,c.height/(B.H*sc),0,0);render(g,B,sc,fam(S.design));return{W:B.W,H:B.H,c};}); // 画素の端数で右端と下端に薄い線が出ないよう、端までぴったり広げる
-    download(baseName()+'.pdf',await makePDF(pages,'お品書き'+(S.info.circle?' '+S.info.circle:'')));}
+      g.setTransform(c.width/(B.W*sc),0,0,c.height/(B.H*sc),0,0);render(g,B,sc,fam(S.design));return{W:B.W,H:B.H,c,b};}); // 画素の端数で右端と下端に薄い線が出ないよう、端までぴったり広げる
+    download(baseName()+bleedName(b)+'.pdf',await makePDF(pages,'お品書き'+(S.info.circle?' '+S.info.circle:'')));}
   catch(x){setErr('PDFを書き出せませんでした（「PDFの細かさ」を下げて試してください）');}
   btn.disabled=false;btn.textContent=label;});
 
@@ -2666,11 +2683,11 @@ $('#bVidPlay').addEventListener('click',()=>{if(!animOn())return;const B=build(S
 vidDlg.addEventListener('close',()=>{cancelAnimationFrame(vidRaf);vidRaf=0;});
 $('#bVidX').addEventListener('click',()=>vidDlg.close());
 function genJSX(){const d=S.design,F=FONTS[d.font],rd=n=>Math.round(n*1000)/1000,n=d.twoPage?2:1,ops=[];let W,H;
-  for(let p=1;p<=n;p++){const B=build(S,mkMeasure(d),p);W=B.W;H=B.H;
+  for(let p=1;p<=n;p++){const B=withBleed(build(S,mkMeasure(d),p),bleedOf());W=B.W;H=B.H;
     drawOrder(B.ops).forEach(o=>{const c={P:p-1};for(const k in o){if(k==='id'||k==='k'||k==='z')continue;c[k]=typeof o[k]==='number'?rd(o[k]):o[k];}ops.push(c);});}
   const ff={};for(const k in FAMS){const A=FAMS[k],G=A.fb?FONTS[A.fb]:null;ff[k]=[A.jb.concat(G?G.fb:[]),A.jr.concat(G?G.fr:[])];} // 文字ごとの書体の候補（無ければ代わりの系統）
   const ffp={};for(const k in FAMS)ffp[k]=FAMS[k].jb.concat(FAMS[k].jr); // 見本の書体そのもの（無いときに知らせる）
-  const D={W,H,n,cmyk:!!d.cmyk,hasImg:ops.some(o=>o.t==='img'),fb:[d.psBold.trim()].concat(F.fb),fr:[d.psReg.trim()].concat(F.fr),ff,ffp,ops};
+  const D={W,H,G:20+2*bleedOf(),n,cmyk:!!d.cmyk,hasImg:ops.some(o=>o.t==='img'),fb:[d.psBold.trim()].concat(F.fb),fr:[d.psReg.trim()].concat(F.fr),ff,ffp,ops};
   return $('#jsxT').textContent.replace('/*DATA*/',()=>JSON.stringify(D)).replace(/[\u0080-￿]/g,c=>'\\u'+('000'+c.charCodeAt(0).toString(16)).slice(-4));}
 $('#bJsx').addEventListener('click',()=>download(baseName()+'.jsx',genJSX(),'application/javascript'));
 
@@ -2767,8 +2784,8 @@ async function makePSD(B,sc,dpi,sp){
   return new Blob(out,{type:'image/vnd.adobe.photoshop'});}
 $('#bPsd').addEventListener('click',async e=>{const btn=e.target,v=$('#selRes').value,n=S.design.twoPage?2:1,label=btn.textContent;btn.disabled=true;await fontsReady();
   try{for(let p=1;p<=n;p++){btn.textContent='書き出し中…（'+p+' / '+n+'）';await tick();
-      const B=build(S,mkMeasure(S.design),p),sc=resSc(v,B);
-      download(baseName()+(n>1?'_p'+p:'')+'.psd',await makePSD(B,sc,Math.round(sc*25.4),{text:$('#psdText').checked,box:$('#psdBox').checked,img:$('#psdImg').checked,bg:$('#psdBg').checked}));await new Promise(r=>setTimeout(r,600));}}
+      const b=bleedOf(v),B=withBleed(build(S,mkMeasure(S.design),p),b,1),sc=resSc(v,B);
+      download(baseName()+(n>1?'_p'+p:'')+bleedName(b)+'.psd',await makePSD(B,sc,Math.round(sc*25.4),{text:$('#psdText').checked,box:$('#psdBox').checked,img:$('#psdImg').checked,bg:$('#psdBg').checked}));await new Promise(r=>setTimeout(r,600));}}
   catch(x){setErr('PSDを書き出せませんでした（解像度を下げて試してください）');}
   btn.disabled=false;btn.textContent=label;});
 
