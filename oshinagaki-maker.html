@@ -559,6 +559,11 @@ body.view #cv{touch-action:auto}
     <div id="layers"></div>
   </div>
   <div class="tab" id="t4">
+    <details class="sec" data-sec="outsz"><summary><h2>仕上がりの大きさ</h2></summary><div class="sb">
+    <label>用紙のサイズ（レイアウトタブの「サイズ」と同じ設定です）<select data-k="design.paper" id="selPaper2"></select></label>
+    <p class="note" id="outSz"></p>
+    <p class="note" id="outPo" hidden></p>
+    </div></details>
     <details class="sec" data-sec="bleed"><summary><h2>塗り足し（印刷用）</h2></summary><div class="sb">
     <div class="chk"><label><input type="checkbox" data-k="design.bleed">塗り足しを付ける</label></div>
     <label>塗り足しの幅 mm（上下左右それぞれ）<input type="number" min="1" max="20" step="0.5" data-k="design.bleedW" id="bleedW"></label>
@@ -585,16 +590,20 @@ body.view #cv{touch-action:auto}
     <p class="note" id="vidPo" style="color:var(--ac)" hidden>ポスターの画像を用紙いっぱいに敷いているので、背景の動きは隠れて見えません（画像に透明な部分があれば、そこだけ見えます）。</p>
     <p class="note">背景（グラデーション・背景画像）が動く動画（MP4・30fps・音声なし）を書き出します。長さは上の「1周の秒数」です。最後の絵が最初の絵につながるので、繰り返し再生してもつなぎ目が出ません。2枚構成のときは1枚ずつ書き出します。<br>Chrome・Edge で書き出せます（動画を作れないブラウザでは、その旨を表示します）。</p>
     </div></details>
-    <details class="sec" data-sec="psd"><summary><h2>PSD（Photoshop）</h2></summary><div class="sb">
-    <label style="margin-bottom:4px">要素ごとに別レイヤーにするもの</label>
+    <details class="sec" data-sec="psd"><summary><h2>PSD（入稿用・Photoshop編集用）</h2></summary><div class="sb">
+    <label>PSDの解像度<select id="selPsd"><option value="350" selected>印刷用 350dpi</option><option value="300">印刷用 300dpi</option><option value="200">大判ポスター用 200dpi</option><option value="150">大判ポスター用 150dpi（軽い）</option></select></label>
+    <p class="note" id="resPsd"></p>
+    <button type="button" id="bPsdF" class="pri">入稿用PSDを書き出す（1枚に統合）</button>
+    <p class="note">レイヤーを「背景」1枚に統合した PSD です。印刷所への入稿にはこちらを使ってください。色は RGB です。</p>
+    <label style="margin:14px 0 4px">編集用：要素ごとに別レイヤーにするもの</label>
     <div class="chk">
       <label><input type="checkbox" id="psdText" checked>文字</label>
       <label><input type="checkbox" id="psdBox" checked>箱・図形</label>
       <label><input type="checkbox" id="psdImg" checked>表紙画像</label>
       <label><input type="checkbox" id="psdBg">背景・帯</label>
     </div>
-    <button id="bPsd" class="pri">PSDを書き出す</button>
-    <p class="note">上の「解像度」の設定で、レイヤー分けした PSD を書き出します。チェックを入れた種類は<b>要素ごと</b>に1レイヤーになり、レイヤー名で見分けられます。<br><b>文字</b>：サークル名、見出し、頒布物ごとのタイトル・仕様・説明・価格・バッジ、自由テキストなど　<b>箱・図形</b>：頒布物の箱、バッジの地、見出しの飾り、スペース枠、完売の幕　<b>表紙画像</b>：表紙ごと　<b>背景・帯</b>：背景色（またはグラデーション）、背景画像、ヘッダー帯、フッター帯、ライン<br>チェックを外した種類は「背景 / 装飾 / 画像 / テキスト / 最前面」にまとめます。文字は画像化（ラスター）されるので、移動や表示切替・色調整はできますが、打ち直すことはできません。<br>A3・350dpi など大きいサイズは数十秒かかることがあります。</p>
+    <button type="button" id="bPsd">編集用PSDを書き出す（レイヤー分け）</button>
+    <p class="note">チェックを入れた種類は<b>要素ごと</b>に1レイヤーになり、レイヤー名で見分けられます。<br><b>文字</b>：サークル名、見出し、頒布物ごとのタイトル・仕様・説明・価格・バッジ、自由テキストなど　<b>箱・図形</b>：頒布物の箱、バッジの地、見出しの飾り、スペース枠、完売の幕　<b>表紙画像</b>：表紙ごと　<b>背景・帯</b>：背景色（またはグラデーション）、背景画像、ヘッダー帯、フッター帯、ライン<br>チェックを外した種類は「背景 / 装飾 / 画像 / テキスト / 最前面」にまとめます。文字は画像化（ラスター）されるので、移動や表示切替・色調整はできますが、打ち直すことはできません。<br>A3・350dpi など大きいサイズは数十秒かかることがあります。</p>
     </div></details>
     <details class="sec" data-sec="ai"><summary><h2>Illustrator（編集可能データ）</h2></summary><div class="sb">
     <div class="chk"><label><input type="checkbox" data-k="design.cmyk">CMYKドキュメントで作る（印刷向け）</label></div>
@@ -881,11 +890,12 @@ body.view #cv{touch-action:auto}
 
 <h3 id="h-out">書き出し</h3>
 <table>
+<tr><th>仕上がりの大きさ</th><td>書き出しタブの一番上で、書き出す大きさ（mm）を確かめて変えられます。<b>入稿するときは、注文したサイズと同じ用紙</b>を選んでください（A4 のままだと、A1 のポスターとしては小さすぎます）。ポスターでは、画像がその大きさで何 dpi にあたるかも出ます</td></tr>
 <tr><th>PNG</th><td>印刷用は 350dpi / 300dpi、A2 以上のポスターは 200dpi / 150dpi、SNS 用は「Web / SNS用（長辺2048px）」。2枚構成では2ファイル出ます</td></tr>
 <tr><th>PDF</th><td>用紙と同じ大きさ（A4 なら 210×297mm）の印刷用 PDF。細かさは 350 / 300 / 200 / 150dpi（A2 以上は 150〜200dpi で十分です）。2枚構成は1ファイルに2ページ入ります。全体を1枚の画像として入れるので見た目は画面と同じですが、文字の選択・検索・編集はできません。色は RGB で、トンボは付きません</td></tr>
 <tr><th>塗り足し</th><td>書き出しタブの「塗り足しを付ける」をオンにすると、背景・背景画像・ヘッダーとフッターの帯を用紙の外まで広げて書き出します（幅は 1〜20mm。初期値 3mm）。たとえば A1 なら 600×847mm になります。印刷用の PNG・PDF・PSD・Illustrator に効き、「Web / SNS用」と動画には付きません。<b>端にぴったり付けた箱</b>は広がらないので、箱は端から離して置いてください。Illustrator ではアートボードは仕上がりの大きさのままで、その外側まで背景が描かれます（PDF で保存するときに「裁ち落とし」を指定します）</td></tr>
 <tr><th>動画（MP4）</th><td>背景（グラデーション・流す背景画像）が動く動画（H.264・30fps・音声なし）。大きさは短辺1080px（SNS用）か720px（軽い）。長さは「1周の秒数」（2〜30秒）で、最後と最初がつながるので繰り返し再生してもつなぎ目が出ません。「▶ 動きを確認」で先に動きを見られます。Chrome・Edge で使えます</td></tr>
-<tr><th>PSD</th><td>PNG と同じ解像度設定で、レイヤー分けした PSD を出力。「要素ごとに別レイヤーにするもの」で 文字 / 箱・図形 / 表紙画像 / 背景・帯 を選ぶと、選んだ種類は要素1つずつが別レイヤーになります（外した種類は 背景 / 装飾 / 画像 / テキスト / 最前面 にまとめる）。文字は画像化されます（移動は可、打ち直し不可）</td></tr>
+<tr><th>PSD</th><td>解像度は 350（初期値）/ 300 / 200 / 150dpi。<b>入稿用</b>は、レイヤーを「背景」1枚に統合した PSD です。印刷所へ出すときはこちらを使います（色は RGB）。<b>編集用</b>は、レイヤー分けした PSD です。「要素ごとに別レイヤーにするもの」で 文字 / 箱・図形 / 表紙画像 / 背景・帯 を選ぶと、選んだ種類は要素1つずつが別レイヤーになります（外した種類は 背景 / 装飾 / 画像 / テキスト / 最前面 にまとめる）。文字は画像化されます（移動は可、打ち直し不可）</td></tr>
 <tr><th>Illustrator用 .jsx</th><td>Illustrator の「ファイル ＞ スクリプト ＞ その他のスクリプト…」で実行 → 表紙画像のフォルダを選択 → レイヤー分けされた編集可能なドキュメントができます</td></tr>
 </table>
 <ul>
@@ -2078,7 +2088,7 @@ function paperChanged(A){const P=paperOf(S.design),F=S.design.free,nf={},kx=P.w/
   S.design.free=nf;if(sel&&!sel.startsWith('t:'))sel=null;}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
   const t=e.target,prevPaper=S.design.paper,prevP=paperOf(S.design),lg0=lgSz(k);setP(k,t.type==='checkbox'?t.checked:t.type==='number'||t.type==='range'?Math.max(t.min===''?1:+t.min,Math.min(+t.max||9,t.value===''||isNaN(+t.value)?(t.min===''?1:+t.min):+t.value)):t.value);
-  if(['design.bxw','design.bxh','design.bdz'].includes(k))$$(`[data-k="${k}"]`).forEach(x=>{if(x!==t)x.value=getP(k);}); // バーと数値を揃える
+  if(['design.bxw','design.bxh','design.bdz','design.paper'].includes(k))$$(`[data-k="${k}"]`).forEach(x=>{if(x!==t)x.value=getP(k);}); // 同じ設定の欄を揃える
   if(k==='design.paper'&&S.design.paper!==prevPaper){if(S.design.paper==='CUS'){S.design.cw=prevP.w;S.design.ch=prevP.h;}cusUI();paperChanged(prevP);} // 自由なサイズは、選ぶ前の用紙の大きさから始める
   if(k.startsWith('design.gd')&&!S.design.showGuides){S.design.showGuides=true;$('[data-k="design.showGuides"]').checked=true;} // 分割を変えたら、線が見えるようにする
   if(lg0){const[key,v0]=lg0,f=S.design.free[key],q=lgSz(k)[1]/v0;if(f)S.design.free[key]={x:f.x+f.w*(1-q)/2,y:f.y+f.h*(1-q)/2,w:f.w*q,h:f.h*q};} // 手で動かしたロゴも、中心を保って大きさを変える
@@ -2103,7 +2113,7 @@ function needFonts(B){if(!S.design.webFont||!$('#wfCss'))return Promise.resolve(
     ps.push(document.fonts.load(key,txt).then(()=>schedule(),()=>{}));}
   const p=Promise.all(ps);fontWait.push(p);return p;}
 const fontsReady=async()=>{const n=pagesOf(S.design);for(let pg=1;pg<=n;pg++)needFonts(build(S,mkMeasure(S.design),pg));await Promise.all(fontWait.splice(0));};
-$('#selPaper').innerHTML=PGRP.map(([n,ks])=>`<optgroup label="${n}">${ks.map(k=>`<option value="${k}">${PAPERS[k].n}</option>`).join('')}</optgroup>`).join('')+'<option value="CUS">自由なサイズ（幅と高さを入力）</option>';
+$('#selPaper').innerHTML=$('#selPaper2').innerHTML=PGRP.map(([n,ks])=>`<optgroup label="${n}">${ks.map(k=>`<option value="${k}">${PAPERS[k].n}</option>`).join('')}</optgroup>`).join('')+'<option value="CUS">自由なサイズ（幅と高さを入力）</option>';
 // 自由なサイズ：入力の途中で配置が変わらないよう、確定したとき（change）に反映する
 function setCus(w,h){const d=S.design,A=paperOf(d),f=(v,o)=>Math.round(clampN(v,...CUSR,o)*10)/10;d.cw=f(w,d.cw);d.ch=f(h,d.ch);if(d.cw!==A.w||d.ch!==A.h)paperChanged(A);cusUI();schedule();}
 function cusUI(){const d=S.design;$('#cusP').hidden=d.paper!=='CUS';$('#cusW').value=d.cw;$('#cusH').value=d.ch;}
@@ -2415,7 +2425,7 @@ try{const j=JSON.parse(localStorage.getItem(UI_LS));if(j){UI.view=!!j.view;UI.pm
 const saveUI=()=>{try{localStorage.setItem(UI_LS,JSON.stringify(UI));}catch(e){}};
 const mainEl=$('main'),split=$('#split');
 // 折りたたみのまとまり：初めに開いておくもの（SEC_OPEN）。開閉は端末ごとに覚える
-const SEC_OPEN={look:1,paper:1,mode:1,poimg:1,popos:1,poln:1,circle:1,event:1,foot:1,txt:1,png:1,pdf:1},ISEC_OPEN={img:1};
+const SEC_OPEN={look:1,paper:1,mode:1,poimg:1,popos:1,poln:1,circle:1,event:1,foot:1,txt:1,outsz:1,png:1,pdf:1},ISEC_OPEN={img:1};
 $$('details.sec').forEach(dt=>{const k=dt.dataset.sec;dt.open=k in UI.sec?!!UI.sec[k]:!!SEC_OPEN[k];dt.addEventListener('toggle',()=>{UI.sec[k]=dt.open;saveUI();});});
 // 一括で閉じる・開く（表示中のタブ）。頒布物タブでは、開いている頒布物を閉じ、もう一度押すと種別ごとにたたむ
 function foldSt(){const t=$('.tab.on').id;
@@ -2657,7 +2667,7 @@ function decodePSD(buf,mx){const v=new DataView(buf),u8=new Uint8Array(buf);
 const isPSD=f=>/\.(psd|psb)$/i.test(f.name)||f.type==='image/vnd.adobe.photoshop';
 // 読み込む画像の長辺の上限 px。A3 より大きい用紙では細かく残す（画像が多いとメモリが足りなくなるので、10枚目までに限る）
 const imgPx=()=>{const P=paperOf(S.design);return Math.max(P.w,P.h)>430&&S.items.reduce((n,i)=>n+imgsOf(i).length,0)<10?4000:1800;};
-const posterPx=()=>{const P=paperOf(S.design);return MOB.matches||Math.max(P.w,P.h)<=430?4000:7000;};
+const posterPx=()=>MOB.matches?4000:7000; // ポスターの画像：あとから大きい用紙に変えても粗くならないよう、用紙によらず細かく残す（スマホはメモリが少ないので控えめ）
 const shrink=(src,w,h,type,mx)=>{const k=Math.min(1,(mx||imgPx())/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
   const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(src,0,0,c.width,c.height);return c.toDataURL(type,.9);};
 async function readImg(file,max,alpha){ // alpha：透明な部分を残す（縮めるときに PNG にする）
@@ -2776,9 +2786,15 @@ function withBleed(B,b,shift){if(!b)return B;const e=.01,{W,H}=B,s=shift?b:0;
 const bleedName=b=>b?'_bleed'+b+'mm':'';
 const resSc=(v,B)=>v==='web'?2048/Math.max(B.W,B.H):(+v)/25.4; // 解像度の選択 → 1mm あたりの画素数
 // 書き出しタブに、今の設定で何画素になるかを出す
-function resUI(){const P=paperOf(S.design);$('#bleedW').disabled=!S.design.bleed;[['#selRes','#resPng'],['#selPdf','#resPdf']].forEach(([i,o])=>{const b=bleedOf($(i).value),B={W:P.w+2*b,H:P.h+2*b},sc=resSc($(i).value,B),w=Math.round(B.W*sc),h=Math.round(B.H*sc),
-    t='今の用紙では '+w+'×'+h+' px になります'+(b?'（塗り足し '+b+'mm 込み）':'')+'。'+(w*h>2.6e8?'大きすぎて書き出せないので、解像度を下げてください。':w*h>6e7?'大きいので、時間がかかったり、スマホでは書き出せなかったりすることがあります。':'');if($(o).textContent!==t)$(o).textContent=t;});}
-['#selRes','#selPdf'].forEach(i=>$(i).addEventListener('change',resUI));
+function resUI(){const P=paperOf(S.design);$('#bleedW').disabled=!S.design.bleed;[['#selRes','#resPng'],['#selPdf','#resPdf'],['#selPsd','#resPsd']].forEach(([i,o])=>{const b=bleedOf($(i).value),B={W:P.w+2*b,H:P.h+2*b},sc=resSc($(i).value,B),w=Math.round(B.W*sc),h=Math.round(B.H*sc),
+    t='今の用紙では '+w+'×'+h+' px になります'+(b?'（塗り足し '+b+'mm 込み）':'')+'。'+(w*h>2.6e8?'大きすぎて書き出せないので、解像度を下げてください。':w*h>6e7?'大きいので、時間がかかったり、スマホでは書き出せなかったりすることがあります。':'');if($(o).textContent!==t)$(o).textContent=t;});
+  const b=bleedOf(),T=(i,t)=>{if($(i).textContent!==t)$(i).textContent=t;};
+  T('#outSz','PDF・PSD・印刷用の PNG は、'+P.w+'×'+P.h+'mm'+(b?'（塗り足し込みで '+(P.w+2*b)+'×'+(P.h+2*b)+'mm）':'')+' で書き出します。入稿するときは、注文したサイズと同じものを選んでください。'+(S.design.paper==='CUS'?'幅と高さは、レイアウトタブで変えられます。':''));
+  const r=poDpi(b);$('#outPo').hidden=!r;if(r)T('#outPo','ポスターの画像は '+r.w+'×'+r.h+' px で、この大きさでは約 '+r.dpi+'dpi 相当です。'+(r.dpi<(Math.max(P.w,P.h)>430?150:300)?'書き出しの解像度を上げても、絵の細かさはこれ以上になりません。'+(Math.max(r.w,r.h)===4000?'元の画像がもっと大きいときは、基本情報タブの「画像を選ぶ」で選び直すと、細かいまま入ります。':'もっと大きい画像があれば、差し替えるときれいに出ます。'):''));}
+// ポスターの画像が、用紙の上で何 dpi にあたるか（b：塗り足し mm）。お品書きや、画像がないときは null
+function poDpi(b){const d=S.design,c=IMG.get('poster'),im=c&&c.im;if(!isPo(d)||!d.po.img||!im||!im.naturalWidth)return null;
+  const P=paperOf(d),w=im.naturalWidth,h=im.naturalHeight,cv=d.po.fit==='cover',k=cv?Math.max((P.w+2*b)/w,(P.h+2*b)/h):Math.min(P.w/w,P.h/h);return{w,h,dpi:Math.round(25.4/k)};}
+['#selRes','#selPdf','#selPsd'].forEach(i=>$(i).addEventListener('change',resUI));
 $('#bPng').addEventListener('click',async e=>{const btn=e.currentTarget,label=btn.textContent,v=$('#selRes').value,n=pagesOf(S.design);btn.disabled=true;
   try{await fontsReady(); // 見本の書体を読み込み中なら待つ
     for(let p=1;p<=n;p++){btn.textContent='書き出し中…（'+p+' / '+n+'）';await tick();
@@ -2948,20 +2964,25 @@ function boxesOverlap(B){const hs=B.hits.filter(h=>!h.hid),e=1.5*Math.min(B.W,B.
   for(let i=0;i<hs.length;i++)for(let j=i+1;j<hs.length;j++){const a=hs[i],b=hs[j];
     if(a.x<b.x+b.w+e&&b.x<a.x+a.w+e&&a.y<b.y+b.h+e&&b.y<a.y+a.h+e&&!(a.key.startsWith('sec:')&&b.key.startsWith('sec:')))return true;}
   return false;}
-// 1チャンネル分を PackBits（RLE）で圧縮。d は RGBA の並び、off がチャンネル位置
-function packPlane(d,off,W,H){const out=new Uint8Array(H*(W+Math.ceil(W/128)+2)),cnt=new Uint8Array(H*2);let o=0;
+// 1チャンネル分を PackBits（RLE）で圧縮。d は RGBA の並び、off がチャンネル位置。cnt に y0 行目から各行の長さを書く。
+// 同じ値が3つ以上続くときだけまとめる（2つでもまとめると、ざらついた絵で元より大きくなり、out からあふれてファイルが壊れる）
+function packPlane(d,off,W,H,cnt,y0){const out=new Uint8Array(H*(W+Math.ceil(W/128)+2));let o=0;
   for(let y=0;y<H;y++){const s0=o,base=off+y*W*4;let i=0;
     while(i<W){const v=d[base+i*4];let j=i+1;while(j<W&&j-i<128&&d[base+j*4]===v)j++;
-      if(j-i>=2){out[o++]=257-(j-i);out[o++]=v;i=j;}
-      else{const st=i;j=i+1;while(j<W&&j-st<128&&!(j+1<W&&d[base+j*4]===d[base+(j+1)*4]))j++;
+      if(j-i>=3){out[o++]=257-(j-i);out[o++]=v;i=j;}
+      else{const st=i;j=i+1;while(j<W&&j-st<128&&!(j+2<W&&d[base+j*4]===d[base+(j+1)*4]&&d[base+j*4]===d[base+(j+2)*4]))j++;
         out[o++]=j-st-1;for(let k=st;k<j;k++)out[o++]=d[base+k*4];i=j;}}
-    const n=o-s0;cnt[y*2]=n>>8;cnt[y*2+1]=n&255;}
-  return{cnt,data:out.slice(0,o)};}
+    const n=o-s0,q=(y0+y)*2;cnt[q]=n>>8;cnt[q+1]=n&255;}
+  return out.slice(0,o);}
+// キャンバスの絵を、チャンネル（chs：0=赤 1=緑 2=青 3=不透明度）ごとに圧縮する。大きい絵でもメモリが足りるよう、256行ずつ読む
+async function packCanvas(g,W,H,chs){const r=chs.map(()=>({cnt:new Uint8Array(H*2),data:[],n:0}));
+  for(let y=0;y<H;y+=256){const h=Math.min(256,H-y),d=g.getImageData(0,y,W,h).data;chs.forEach((c,i)=>{const q=packPlane(d,c,W,h,r[i].cnt,y);r[i].data.push(q);r[i].n+=q.length;});if(y%2048===0)await tick();}
+  return r;}
 const BW=()=>{const a=[];return{a,u8(v){a.push(v&255);},u16(v){a.push(v>>8&255,v&255);},u32(v){a.push(v>>>24&255,v>>>16&255,v>>>8&255,v&255);},str(t){for(const c of t)a.push(c.charCodeAt(0));},arr(){return new Uint8Array(a);}};};
 const tick=()=>new Promise(r=>setTimeout(r,0));
-// sp={bg,box,img,text}：オンにした種類は要素ごと（同じ名前のまとまり）に1レイヤー、オフは「背景 / 装飾 / 画像 / テキスト / 最前面」にまとめる
+// sp={bg,box,img,text}：オンにした種類は要素ごと（同じ名前のまとまり）に1レイヤー、オフは「背景 / 装飾 / 画像 / テキスト / 最前面」にまとめる。sp が null なら、レイヤーを作らず1枚に統合する（Photoshop では「背景」だけになる。入稿用）
 async function makePSD(B,sc,dpi,sp){
-  const PW=Math.round(B.W*sc),PH=Math.round(B.H*sc),{c,g}=newCanvas(PW,PH,{willReadFrequently:true});
+  const PW=Math.round(B.W*sc),PH=Math.round(B.H*sc),{c,g}=newCanvas(PW,PH,{willReadFrequently:true}),kx=PW/(B.W*sc),ky=PH/(B.H*sc); // kx・ky：画素の端数で右端と下端に白が混ざらないよう、端までぴったり広げる（PNG・PDF と同じ）
   const f=fam(S.design),layers=[];
   const sm=document.createElement('canvas'),sg=sm.getContext('2d',{willReadFrequently:true});
   const cls=o=>o.t==='text'?'text':o.L===0?'bg':o.t==='img'?'img':'box';
@@ -2972,29 +2993,29 @@ async function makePSD(B,sc,dpi,sp){
     if(o.rot){const cx=(o.x+o.w/2)*sc,cy=(o.y+o.h/2)*sc,r=Math.hypot(o.w,o.h)/2*sc+e;return[cx-r,cy-r,cx+r,cy+r];}
     return[o.x*sc-e,o.y*sc-e,(o.x+o.w)*sc+e,(o.y+o.h)*sc+e];};
   // レイヤーは中身のある範囲だけの大きさで作る
-  const add=(name,ops)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  const add=async(name,ops)=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
     for(const o of ops){const q=bbox(o);x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[2]);y1=Math.max(y1,q[3]);}
     x0=Math.max(0,Math.floor(x0));y0=Math.max(0,Math.floor(y0));x1=Math.min(PW,Math.ceil(x1));y1=Math.min(PH,Math.ceil(y1));const w=x1-x0,h=y1-y0;if(w<1||h<1)return;
-    sm.width=w;sm.height=h;sg.setTransform(1,0,0,1,-x0,-y0);render(sg,{ops},sc,f);sg.setTransform(1,0,0,1,0,0);
-    const d=sg.getImageData(0,0,w,h).data;layers.push({name,x:x0,y:y0,w,h,chs:[3,0,1,2].map(ch=>packPlane(d,ch,w,h))});};
+    sm.width=w;sm.height=h;sg.setTransform(kx,0,0,ky,-x0,-y0);render(sg,{ops},sc,f);sg.setTransform(1,0,0,1,0,0);
+    layers.push({name,x:x0,y:y0,w,h,chs:await packCanvas(sg,w,h,[3,0,1,2])});};
   // 重なり順を保つため、描く順に並んだ同じまとまりを1レイヤーにしていく。
   // 箱が重なっていなければ、従来どおり「背景 / 装飾 / 画像 / テキスト / 最前面」ごとにまとめる（見た目は同じで、レイヤー数が少なくて済む）。
   // 重なっている箱があれば、画面と同じ重なりになるよう、箱の重なり順のとおりに並べる
-  const ov=boxesOverlap(B),seq=ov?[drawOrder(B.ops)]:[0,1,2,3,4].map(L=>B.ops.filter(o=>o.L===L));let n=0;
+  const ov=sp&&boxesOverlap(B),seq=!sp?[]:ov?[drawOrder(B.ops)]:[0,1,2,3,4].map(L=>B.ops.filter(o=>o.L===L));let n=0;
   for(const list of seq){let run=null;
     for(const o of list){const split=sp[cls(o)],key=split?cls(o)+'|'+(o.g||''):'*'+o.L;
-      if(!run||run.key!==key){if(run){add(run.name,run.ops);if(++n%6===0)await tick();}run={key,name:split?(o.g||LNAMES[o.L]):LNAMES[o.L],ops:[]};}
+      if(!run||run.key!==key){if(run){await add(run.name,run.ops);if(++n%6===0)await tick();}run={key,name:split?(o.g||LNAMES[o.L]):LNAMES[o.L],ops:[]};}
       run.ops.push(o);}
-    if(run)add(run.name,run.ops);await tick();}
-  g.clearRect(0,0,PW,PH);g.fillStyle='#ffffff';g.fillRect(0,0,PW,PH);render(g,B,sc,f);
-  const cd=g.getImageData(0,0,PW,PH).data,comp=[0,1,2].map(ch=>packPlane(cd,ch,PW,PH));await tick();
+    if(run)await add(run.name,run.ops);await tick();}
+  g.clearRect(0,0,PW,PH);g.fillStyle='#ffffff';g.fillRect(0,0,PW,PH);g.setTransform(kx,0,0,ky,0,0);render(g,B,sc,f);
+  const comp=await packCanvas(g,PW,PH,[0,1,2]);c.width=c.height=sm.width=sm.height=0;
   const head=BW();head.str('8BPS');head.u16(1);for(let i=0;i<6;i++)head.u8(0);head.u16(3);head.u32(PH);head.u32(PW);head.u16(8);head.u16(3);
   head.u32(0);                                             // カラーモードデータなし
   head.u32(28);head.str('8BIM');head.u16(1005);head.u16(0);head.u32(16); // 解像度情報
   head.u16(dpi);head.u16(0);head.u16(1);head.u16(1);head.u16(dpi);head.u16(0);head.u16(1);head.u16(1);
   const rec=BW(),parts=[];let dataLen=0;rec.u16(layers.length);
   layers.forEach((ly,i)=>{rec.u32(ly.y);rec.u32(ly.x);rec.u32(ly.y+ly.h);rec.u32(ly.x+ly.w);rec.u16(4);
-    ly.chs.forEach((p,k)=>{rec.u16(k===0?0xFFFF:k-1);const n=2+p.cnt.length+p.data.length;rec.u32(n);dataLen+=n;parts.push(new Uint8Array([0,1]),p.cnt,p.data);});
+    ly.chs.forEach((p,k)=>{rec.u16(k===0?0xFFFF:k-1);const n=2+p.cnt.length+p.n;rec.u32(n);dataLen+=n;parts.push(new Uint8Array([0,1]),p.cnt,...p.data);});
     rec.str('8BIM');rec.str('norm');rec.u8(255);rec.u8(0);rec.u8(0);rec.u8(0);
     const ex=BW();ex.u32(0);ex.u32(40);for(let q=0;q<10;q++){ex.u8(0);ex.u8(0);ex.u8(255);ex.u8(255);} // マスクなし / ブレンド範囲は全域
     const an='Layer '+(i+1);ex.u8(an.length);ex.str(an);while(ex.a.length%4)ex.u8(0);               // 英数のレイヤー名
@@ -3002,16 +3023,19 @@ async function makePSD(B,sc,dpi,sp){
     for(let q=0;q<nm.length;q++)ex.u16(nm.charCodeAt(q));for(let q=4+nm.length*2;q<ul;q++)ex.u8(0); // UTF-16 の単位で書く（for…of だと絵文字が1文字分になり長さがずれる）
     rec.u32(ex.a.length);rec.a.push(...ex.a);});
   let infoLen=rec.a.length+dataLen;const pad=infoLen%2;infoLen+=pad;
-  const sec=BW();sec.u32(4+infoLen+4);sec.u32(infoLen);
-  const tail=BW();if(pad)tail.u8(0);tail.u32(0);tail.u16(1);
-  const out=[head.arr(),sec.arr(),rec.arr(),...parts,tail.arr()];comp.forEach(p=>out.push(p.cnt));comp.forEach(p=>out.push(p.data));
+  const sec=BW(),tail=BW();if(layers.length){sec.u32(4+infoLen+4);sec.u32(infoLen);if(pad)tail.u8(0);tail.u32(0);}else sec.u32(0); // レイヤーがなければ、この区画は空（長さ 0）
+  tail.u16(1);
+  const out=[head.arr(),sec.arr(),...(layers.length?[rec.arr(),...parts]:[]),tail.arr()];comp.forEach(p=>out.push(p.cnt));comp.forEach(p=>out.push(...p.data));
   return new Blob(out,{type:'image/vnd.adobe.photoshop'});}
-$('#bPsd').addEventListener('click',async e=>{const btn=e.target,v=$('#selRes').value,n=pagesOf(S.design),label=btn.textContent;btn.disabled=true;await fontsReady();
-  try{for(let p=1;p<=n;p++){btn.textContent='書き出し中…（'+p+' / '+n+'）';await tick();
-      const b=bleedOf(v),B=withBleed(build(S,mkMeasure(S.design),p),b,1),sc=resSc(v,B);
-      download(baseName()+(n>1?'_p'+p:'')+bleedName(b)+'.psd',await makePSD(B,sc,Math.round(sc*25.4),{text:$('#psdText').checked,box:$('#psdBox').checked,img:$('#psdImg').checked,bg:$('#psdBg').checked}));await new Promise(r=>setTimeout(r,600));}}
-  catch(x){setErr('PSDを書き出せませんでした（解像度を下げて試してください）');}
-  btn.disabled=false;btn.textContent=label;});
+// flat：1枚に統合する（入稿用）
+async function savePSD(btn,flat){const v=$('#selPsd').value,n=pagesOf(S.design),label=btn.textContent,bs=[$('#bPsdF'),$('#bPsd')];bs.forEach(x=>{x.disabled=true;});
+  try{await fontsReady();for(let p=1;p<=n;p++){btn.textContent='書き出し中…（'+p+' / '+n+'）';await tick();
+      const b=bleedOf(),B=withBleed(build(S,mkMeasure(S.design),p),b,1);
+      download(baseName()+(n>1?'_p'+p:'')+'_'+v+'dpi'+bleedName(b)+(flat?'_入稿用':'')+'.psd',await makePSD(B,v/25.4,+v,flat?null:{text:$('#psdText').checked,box:$('#psdBox').checked,img:$('#psdImg').checked,bg:$('#psdBg').checked}));await new Promise(r=>setTimeout(r,600));}}
+  catch(x){setErr('PSDを書き出せませんでした（「PSDの解像度」を下げて試してください）');}
+  bs.forEach(x=>{x.disabled=false;});btn.textContent=label;}
+$('#bPsdF').addEventListener('click',e=>savePSD(e.currentTarget,true));
+$('#bPsd').addEventListener('click',e=>savePSD(e.currentTarget,false));
 
 /* ---------- レイヤー一覧（配置している箱の一覧：選択・強調・重なり順・非表示・ロック） ---------- */
 // 並びは描く順の逆（上にあるほど前面）。まとまり（自由テキスト・種別ごと）は build が返す groups（前面→背面）をそのまま使う。
