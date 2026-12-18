@@ -160,7 +160,7 @@ label.bk{display:flex;align-items:center;gap:8px;margin:-2px 0 10px}label.bk sel
 .omr{align-items:flex-start}.omr .ims{margin:0;flex:none}.imrow{align-items:flex-end}
 .ims .imall{align-self:center;font-size:12px;padding:6px 10px}
 .imgrow img{width:44px;height:60px;object-fit:contain;background:#f1eee9;border:1px solid var(--ln);border-radius:4px}
-#poP .fbtn{margin:0}
+#poP .fbtn,.lgr .fbtn{margin:0}
 .imgrow .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub)}
 .acts{display:flex;gap:6px;justify-content:flex-end}
 .acts button{padding:3px 9px;font-size:12px}
@@ -289,7 +289,7 @@ body.view #cv{touch-action:auto}
     <div class="poG" id="poG" role="group" aria-label="文字を置く場所"><button type="button" data-pos="tl">↖ 左上</button><button type="button" data-pos="tc">↑ 上中央</button><button type="button" data-pos="tr">↗ 右上</button><button type="button" data-pos="bl">↙ 左下</button><button type="button" data-pos="bc">↓ 下中央</button><button type="button" data-pos="br">↘ 右下</button></div>
     <p class="note">選んだ場所に文字がまとまって並びます。そこから<b>プレビューでドラッグ</b>すると、1つずつ好きな位置に動かせます。場所のボタンを押すと、動かした文字も並べ直します。</p>
     <h3 class="sh">のせる文字</h3>
-    <div class="pls"><div class="pl"><label><input type="checkbox" data-k="design.po.ln.event.on">イベント名・日付</label><label title="この文字の大きさ">大きさ ％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.event.sz" aria-label="イベント名・日付の大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.circle.on">サークル名</label><label title="この文字の大きさ">大きさ ％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.circle.sz" aria-label="サークル名の大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.pen.on">ペンネーム</label><label title="この文字の大きさ">大きさ ％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.pen.sz" aria-label="ペンネームの大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.space.on">スペース番号</label><label title="この文字の大きさ">大きさ ％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.space.sz" aria-label="スペース番号の大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.items.on">頒布物（タイトルと価格）</label><label title="この文字の大きさ">大きさ ％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.items.sz" aria-label="頒布物（タイトルと価格）の大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.sns.on">SNS / 連絡先</label><label title="この文字の大きさ">大きさ ％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.sns.sz" aria-label="SNS / 連絡先の大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.note.on">お知らせ</label><label title="この文字の大きさ">大きさ ％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.note.sz" aria-label="お知らせの大きさ ％"></label></div></div>
+    <div class="pls"><div class="pl"><label><input type="checkbox" data-k="design.po.ln.logo.on">サークルロゴ</label><label title="ロゴの大きさ">大きさ ％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.logo.sz" aria-label="サークルロゴの大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.event.on">イベント名・日付</label><label title="この文字の大きさ">大きさ ％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.event.sz" aria-label="イベント名・日付の大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.circle.on">サークル名</label><label title="この文字の大きさ">大きさ ％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.circle.sz" aria-label="サークル名の大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.pen.on">ペンネーム</label><label title="この文字の大きさ">大きさ ％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.pen.sz" aria-label="ペンネームの大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.space.on">スペース番号</label><label title="この文字の大きさ">大きさ ％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.space.sz" aria-label="スペース番号の大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.items.on">頒布物（タイトルと価格）</label><label title="この文字の大きさ">大きさ ％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.items.sz" aria-label="頒布物（タイトルと価格）の大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.sns.on">SNS / 連絡先</label><label title="この文字の大きさ">大きさ ％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.sns.sz" aria-label="SNS / 連絡先の大きさ ％"></label></div><div class="pl"><label><input type="checkbox" data-k="design.po.ln.note.on">お知らせ</label><label title="この文字の大きさ">大きさ ％<input type="number" min="30" max="400" step="10" data-k="design.po.ln.note.sz" aria-label="お知らせの大きさ ％"></label></div></div>
     <label>のせる頒布物<select data-k="design.po.it"><option value="new">新刊だけ</option><option value="all">すべて</option></select></label>
     <p class="note">文字の内容は、下の入力欄と頒布物タブのものを使います。ほかの文字は、文字タブの「自由テキスト」で足せます。</p>
     <h3 class="sh">文字の見た目</h3>
@@ -301,6 +301,14 @@ body.view #cv{touch-action:auto}
     </div>
     <h2>サークル</h2>
     <label>サークル名<input data-k="info.circle"></label>
+    <div class="imgrow lgr"><span class="nm" id="lgName">サークルロゴなし</span>
+      <label class="fbtn">ロゴ画像を選ぶ<input type="file" id="fLogo" accept="image/*,.psd,.psb"></label><button type="button" id="bLogoX">外す</button></div>
+    <div id="lgP" hidden>
+    <div class="row" id="lgM"><label>ロゴの置き場所<select data-k="design.logo.at"><option value="l">サークル名の左</option><option value="n">サークル名の代わり</option><option value="f">好きな場所（ドラッグで動かす）</option></select></label>
+    <label>ロゴの大きさ ％<input type="number" min="30" max="300" step="5" data-k="design.logo.sz"></label></div>
+    <div class="row"><div class="chk"><label><input type="checkbox" data-k="design.logo.bk">ロゴの後ろに下地を敷く</label></div><label>下地の色<input type="color" data-k="design.logo.bc"></label></div>
+    <p class="note" id="lgN"></p>
+    </div>
     <div class="row">
       <label>スペース番号<input data-k="info.space" placeholder="東A-01a"></label>
       <label>ペンネーム<input data-k="info.pen"></label>
@@ -638,7 +646,7 @@ body.view #cv{touch-action:auto}
 <dialog id="help" aria-labelledby="helpT">
 <div class="hh"><h2 id="helpT">お品書きメーカーの使い方</h2><button type="button" id="bHelpX">閉じる</button></div>
 <div class="hb">
-<div class="hn"><a href="#h-flow">基本の流れ</a><a href="#h-po">ポスター</a><a href="#h-item">頒布物</a><a href="#h-box">箱の調整</a><a href="#h-layer">レイヤー</a><a href="#h-undo">元に戻す</a><a href="#h-text">文字</a><a href="#h-bg">背景</a><a href="#h-page">2枚に分ける</a><a href="#h-layout">デザイン・レイアウト</a><a href="#h-bulk">まとめて登録</a><a href="#h-out">書き出し</a><a href="#h-save">保存</a><a href="#h-view">確認と調整・スマホ</a><a href="#h-faq">困ったとき</a><a href="#h-lic">利用規約</a></div>
+<div class="hn"><a href="#h-flow">基本の流れ</a><a href="#h-logo">ロゴ</a><a href="#h-po">ポスター</a><a href="#h-item">頒布物</a><a href="#h-box">箱の調整</a><a href="#h-layer">レイヤー</a><a href="#h-undo">元に戻す</a><a href="#h-text">文字</a><a href="#h-bg">背景</a><a href="#h-page">2枚に分ける</a><a href="#h-layout">デザイン・レイアウト</a><a href="#h-bulk">まとめて登録</a><a href="#h-out">書き出し</a><a href="#h-save">保存</a><a href="#h-view">確認と調整・スマホ</a><a href="#h-faq">困ったとき</a><a href="#h-lic">利用規約</a></div>
 
 <h3 id="h-flow">基本の流れ</h3>
 <ol>
@@ -650,6 +658,18 @@ body.view #cv{touch-action:auto}
 <li><b>書き出し</b>タブで PNG / PDF / PSD / Illustrator 用スクリプトを出力</li>
 </ol>
 <p>変更はすべてプレビュー（PC では右、スマホでは上）にすぐ反映されます。</p>
+
+<h3 id="h-logo">サークルロゴを入れる</h3>
+<ol>
+<li>基本情報タブの「サークル」にある<b>ロゴ画像を選ぶ</b>を押して、画像を選ぶ（背景が透明なロゴは PNG で）</li>
+<li>「ロゴの置き場所」で、<b>サークル名の左</b>・<b>サークル名の代わり</b>・<b>好きな場所</b>から選ぶ</li>
+<li>必要なら、プレビューでドラッグして動かす。辺や角をつかむと、縦横の比を保ったまま大きさが変わります</li>
+</ol>
+<ul>
+<li>ロゴの色が帯の色に埋もれるときは「ロゴの後ろに下地を敷く」をオンにします</li>
+<li>ポスターでは、ほかの文字と一緒に並びます。出すかどうかと大きさは「のせる文字」で選びます（位置はお品書きと別々に覚えます）</li>
+<li>重なり順は、レイヤータブの「ロゴ」で変えられます</li>
+</ul>
 
 <h3 id="h-po">ポスターを作る</h3>
 <ol>
@@ -1119,12 +1139,15 @@ const CATS=[['circle','サークル名'],['event','イベント名・日付'],['
 const CATL={};CATS.forEach(c=>CATL[c[0]]=c[1]);
 const mkTs=()=>{const o={};CATS.forEach(c=>o[c[0]]={c:'',a:100});return o;};
 // ポスター：全面の画像（img・fit・見せる位置 fx/fy ％）、文字を置く場所（pos）、のせる文字（ln：on＝出すか、sz＝大きさ ％）、見た目（sz：全体の大きさ、ol/oc/ow：縁取り、bk/bc/ba：下地）
-const PON={event:'イベント名・日付',circle:'サークル名',pen:'ペンネーム',space:'スペース番号',items:'頒布物（タイトルと価格）',sns:'SNS / 連絡先',note:'お知らせ'},POPOS=['tl','tc','tr','bl','bc','br'];
+const PON={logo:'サークルロゴ',event:'イベント名・日付',circle:'サークル名',pen:'ペンネーム',space:'スペース番号',items:'頒布物（タイトルと価格）',sns:'SNS / 連絡先',note:'お知らせ'},POPOS=['tl','tc','tr','bl','bc','br'];
+// サークルロゴ（お品書き・ポスター共通）：at＝お品書きでの置き場所（l：サークル名の左／n：サークル名の代わり／f：好きな場所）、sz：お品書きでの大きさ ％、bk・bc：下地。ポスターでの大きさは po.ln.logo.sz
+// 箱のキーは、お品書きが LGK（自由テキストと同じ扱い）、ポスターが LGP。配置は別々に覚える
+const LGK='t:logo',LGP='po:logo',isLg=k=>k===LGK||k===LGP,mkLogo=()=>({img:'',name:'',at:'l',sz:100,bk:false,bc:'#ffffff'});
 const mkPo=()=>({img:'',name:'',fit:'cover',fx:50,fy:50,pos:'bl',ln:Object.fromEntries(Object.keys(PON).map(k=>[k,{on:k!=='pen'&&k!=='note',sz:100}])),it:'new',sz:100,c:'#ffffff',ol:true,oc:'#1c1c1c',ow:.8,bk:false,bc:'#1c1c1c',ba:55});
 const isPo=d=>d.mode==='poster',pagesOf=d=>d.twoPage&&!isPo(d)?2:1; // ポスターはいつも1枚
 function blank(){return{
   info:{circle:'',space:'',pen:'',event:'',date:'',pay:'',sns:'',note:''},items:[],texts:[],
-  design:{mode:'menu',po:mkPo(),box:{on:false,fill:'#fffaf0',line:'#d8cbb0'},ts:mkTs(),kinds:mkKinds(),bg:{img:'',name:'',alpha:100,band:100,card:100,mv:''},bs:'std',bframe:{img:'',name:'',sl:30,cm:5,a:100,fill:true},cvb:{on:false,c:'#333333',w:.5},cvs:{on:false,c:'#000000',a:35,d:1.2,b:1},bsh:{on:false,c:'#000000',a:35,d:1.5,b:1},grad:{on:false,type:'flow',n:3,c1:'#ffc8dd',c2:'#bde0fe',c3:'#fff1b0',c4:'#caf0c4',ang:45,a:100,sec:8},fs:{title:100,price:100,spec:100,desc:100,circle:100,sec:100},showProps:false,showGuides:false,snap:true,gdx:2,gdy:2,gdin:'page',imgFix:false,ph:false,free:{},lo:{g:[],i:{}},hid:{},lock:{},csHead:true,csMark:true,fit:'eq',fill:false,foot:true,cw:420,ch:594,bleed:false,bleedW:3,bxw:100,bxh:100,bdz:160,look:'',webFont:false,panels:'auto',twoPage:false,pg:{new:1,semi:1,set:1,old:2,itaku:2,goods:2},paper:'A4P',cols:3,newCols:2,group:true,newBig:true,showDesc:true,frame:true,yen:'mark',theme:'wa',
+  design:{mode:'menu',po:mkPo(),logo:mkLogo(),box:{on:false,fill:'#fffaf0',line:'#d8cbb0'},ts:mkTs(),kinds:mkKinds(),bg:{img:'',name:'',alpha:100,band:100,card:100,mv:''},bs:'std',bframe:{img:'',name:'',sl:30,cm:5,a:100,fill:true},cvb:{on:false,c:'#333333',w:.5},cvs:{on:false,c:'#000000',a:35,d:1.2,b:1},bsh:{on:false,c:'#000000',a:35,d:1.5,b:1},grad:{on:false,type:'flow',n:3,c1:'#ffc8dd',c2:'#bde0fe',c3:'#fff1b0',c4:'#caf0c4',ang:45,a:100,sec:8},fs:{title:100,price:100,spec:100,desc:100,circle:100,sec:100},showProps:false,showGuides:false,snap:true,gdx:2,gdy:2,gdin:'page',imgFix:false,ph:false,free:{},lo:{g:[],i:{}},hid:{},lock:{},csHead:true,csMark:true,fit:'eq',fill:false,foot:true,cw:420,ch:594,bleed:false,bleedW:3,bxw:100,bxh:100,bdz:160,look:'',webFont:false,panels:'auto',twoPage:false,pg:{new:1,semi:1,set:1,old:2,itaku:2,goods:2},paper:'A4P',cols:3,newCols:2,group:true,newBig:true,showDesc:true,frame:true,yen:'mark',theme:'wa',
     override:false,band:'#2b3a67',accent:'#b7282e',font:'gothic',customFont:'',cmyk:false,psBold:'',psReg:''}};}
 function sample(){const s=blank();
   s.info={circle:'月読書房',space:'東A-01a',pen:'つくよみ',event:'サンプル即売会 12',date:'2026.12.31（木）',pay:'現金のみ（千円札歓迎）',sns:'@your_id',note:'新刊はお一人様2冊まで。\n既刊はなくなり次第終了です。'};
@@ -1148,6 +1171,7 @@ function norm(j){const b=blank();
   if(!['eq','fit','many'].includes(s.design.fit))s.design.fit='eq';
   s.design.snap=s.design.snap!==false;['gdx','gdy'].forEach(k=>{s.design[k]=Math.round(clampN(s.design[k],1,24,2));});if(!['page','margin','body'].includes(s.design.gdin))s.design.gdin='page'; // 補正（吸着）、目安線の分割数と範囲
   s.design.mode=isPo(s.design)?'poster':'menu';
+  {const D=mkLogo(),o=s.design.logo=Object.assign({},D,j.design&&j.design.logo);['img','name'].forEach(k=>{o[k]=String(o[k]||'');});if(!['l','n','f'].includes(o.at))o.at='l';o.sz=clampN(o.sz,30,300,100);o.bk=!!o.bk;if(!/^#[0-9a-f]{6}$/i.test(o.bc))o.bc=D.bc;}
   {const D=mkPo(),J=(j.design&&j.design.po)||{},o=s.design.po=Object.assign({},D,J),hx=(v,x)=>/^#[0-9a-f]{6}$/i.test(v)?v:x,N=(k,a,b)=>{o[k]=clampN(o[k],a,b,D[k]);};
     o.img=String(o.img||'');o.name=String(o.name||'');if(o.fit!=='contain')o.fit='cover';if(!POPOS.includes(o.pos))o.pos='bl';if(o.it!=='all')o.it='new';['ol','bk'].forEach(k=>{o[k]=!!o[k];});['c','oc','bc'].forEach(k=>{o[k]=hx(o[k],D[k]);});
     N('fx',0,100);N('fy',0,100);N('sz',30,300);N('ow',.1,5);N('ba',0,100);const L=J.ln||{};o.ln={};for(const k in PON){const q=L[k]||{};o.ln[k]={on:typeof q.on==='boolean'?q.on:D.ln[k].on,sz:clampN(q.sz,30,400,100)};}}
@@ -1197,7 +1221,7 @@ IDB.open=()=>IDB.p||(IDB.p=new Promise(res=>{try{const rq=indexedDB.open('oshina
 const idbReq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
 // 状態 st の中の画像の入る場所ごとに f(持ち主, 項目名) を呼ぶ
 const eachImg=(st,f)=>{if(!st)return;(st.items||[]).forEach(i=>{f(i,'img');f(i,'omImg');f(i,'frImg');(i.more||[]).forEach(m=>f(m,'img'));});
-  const d=st.design;if(d){if(d.bg)f(d.bg,'img');if(d.bframe)f(d.bframe,'img');if(d.po)f(d.po,'img');}};
+  const d=st.design;if(d){if(d.bg)f(d.bg,'img');if(d.bframe)f(d.bframe,'img');if(d.po)f(d.po,'img');if(d.logo)f(d.logo,'img');}};
 let saveSeq=0,wroteSeq=0;
 function saveNow(){clearTimeout(saveT);saveT=0;const seq=++saveSeq,db=IDB.db,put=[],used=new Set();
   // 前回の保存に無かった画像は書き直す（元に戻すで戻った画像が、別のタブの片付けで消えていても失わないように）
@@ -1282,6 +1306,14 @@ function build(S,M,page){
     return out;};
 
   const m=8*u,hH=Math.min(36*u,H*.22);
+  // サークルロゴ：LA＝縦横の比（読み込み中は 1）。logoBox は箱を置いて画像（と下地）を描く
+  const LG=d.logo||{},LA=LG.img?imgAsp('logo')||1:0;
+  const logoBox=(key,x,y,w,h)=>{BK=key;const q=place(key,x,y,w,h,1),b=1.5*u;if(LG.bk)R(q.x-b,q.y-b,q.w+2*b,q.h+2*b,LG.bc,{r:1.2*u,L:2,g:'ロゴの下地'});
+    put({t:'img',x:q.x,y:q.y,w:q.w,h:q.h,id:'logo',name:LG.name||'',fit:'contain',a:1,L:3,g:'サークルロゴ'});BK=null;};
+  // お品書きのヘッダーのロゴ。x：左端、lw：使える幅、cy・z：縦の中心と基準の高さ。サークル名をずらす幅を返す（ロゴをヘッダーの外へ動かしたら 0＝名前を左へ戻す）
+  const headLogo=(x,lw,cy,z,max)=>{if(!LA||LG.at!=='l')return 0;let h=z*LG.sz/100,w=h*LA;const k=Math.min(1,lw*max/w);w*=k;h*=k;logoBox(LGK,x,Math.max(0,cy-h/2),w,h);const f=F[LGK];return f&&(f.y>=hH||f.y+f.h<=0)?0:w+4*u;};
+  // サークル名の代わりに置くロゴ。x：左端（al=c なら中心）、top・zh：使える縦の範囲
+  const nameLogo=LA&&LG.at==='n'?(x,lw,top,zh,al)=>{let h=zh*.94*LG.sz/100,w=h*LA;const k=Math.min(1,lw/w);w*=k;h*=k;logoBox(LGK,al==='c'?x-w/2:x,Math.max(0,top+(zh-h)/2),w,h);}:null;
   // 背景画像（任意）：用紙全体に敷き、帯と箱の濃さを下げると透けて見える
   // 背景のグラデーション（任意）：背景色の四角に gr を付けて描く（render が描き分け、動画では gr の部分だけ動かす）。帯と箱の濃さは背景画像と同じく効かせる
   const B0=d.bg||{},bgOn=!!B0.img,GR=d.grad||{},grOn=!!GR.on,fade=bgOn||grOn,bandA=fade?alp(B0.band):1,cardA=fade?alp(B0.card):1;
@@ -1300,12 +1332,13 @@ function build(S,M,page){
     X('SPACE',bx+bw/2,by+bh*.27,3.4*u,T.sub,{al:'c',cat:'space'});
     const ss=fit(I.space,bw-6*u,bh*.44,1);X(I.space,bx+bw/2,mid(by+bh*.3,bh*.64,ss),ss,T.ink,{al:'c',cat:'space'});
     lw-=bw+4*u;}
+  const ls=headLogo(m,lw,hH/2,hH*.74,.6),lx=m+ls;lw-=ls; // ロゴの分だけ、文字を右へ
   const ev=[I.event,I.date].filter(Boolean).join('　');
   const cs=fit(I.circle||' ',lw,(ev||I.pen?14:18)*u*FS.circle,1);
-  if(ev){const es=fit(ev,lw,4.8*u,1);X(ev,m,mid(hH*.08,hH*.24,es),es,T.bandInk,{cat:'event'});}
+  if(ev){const es=fit(ev,lw,4.8*u,1);X(ev,lx,mid(hH*.08,hH*.24,es),es,T.bandInk,{cat:'event'});}
   const ct=ev?hH*.3:hH*.1,cb=I.pen?hH*.74:hH*.92;
-  X(I.circle,m,mid(ct,cb-ct,cs),cs,T.bandInk,{cat:'circle'});
-  if(I.pen)X(I.pen,m,mid(hH*.72,hH*.2,4.2*u),4.2*u,T.bandInk,{b:0,cat:'pen'});
+  if(nameLogo)nameLogo(lx,lw,ct,cb-ct);else X(I.circle,lx,mid(ct,cb-ct,cs),cs,T.bandInk,{cat:'circle'});
+  if(I.pen)X(I.pen,lx,mid(hH*.72,hH*.2,4.2*u),4.2*u,T.bandInk,{b:0,cat:'pen'});
   // フッター
   if(hasF){R(0,H-fH,W,fH,T.band,{L:0,a:bandA,g:'フッター帯'});let flw=W-2*m;
     if(I.sns){const s5=fit(I.sns,W*.4,5*u,1);X(I.sns,W-m,mid(H-fH,fH,s5),s5,T.bandInk,{al:'r',cat:'sns'});flw-=M(I.sns,s5,1)+6*u;}
@@ -1340,14 +1373,16 @@ function build(S,M,page){
     if(LK==='news'){HB(m,m*.4,W-2*m,1.6*u,ink,{g:'題字の罫'});HB(m,hH*.7,W-2*m,.25*u,ink,{g:'題字の罫'});HB(m,hH-1.6*u,W-2*m,.25*u,ink,{g:'題字の罫'});HB(m,hH-.9*u,W-2*m,.25*u,ink,{g:'題字の罫'});
       cx=W/2;cal='c';cy0=hH*.12;cy1=hH*.68;lw=W-2*m;
       const mz=3.6*u,my=hH*.7+(hH*.3-2*u)/2+mz*.36;if(ev)X(ev,m,my,fit(ev,(W-2*m)*.6,mz,0,'serif'),ink,{b:0,ff:'serif',cat:'event'});if(I.space)X(I.space,W-m,my,fit(I.space,(W-2*m)*.35,mz*1.15,1),ink,{al:'r',cat:'space'});}
+    // ロゴ（サークル名の左）。新聞は題字を中央に置くので、左右を同じだけ空ける
+    const x0=LK==='retro'?m+2*u:m,ls=LK==='news'?headLogo(m,lw,hH*.41,hH*.48,.3):headLogo(x0,lw,hH*.5,hH*(LK==='retro'?.62:.72),.6),lx=LK==='news'?m:x0+ls;lw-=LK==='news'?2*ls:ls;
     // イベント名・日付
     if(ev&&LK!=='news'){const es=fit(ev,lw,4.2*u,1,ff);
-      if(LK==='pop'){const tw2=M(ev,es,1)+3*u,yy=hH*.14;HB(m,yy,tw2,es*1.5,ink,{rot:-2,g:'イベント名の札'});X(ev,m+tw2/2,yy+es*1.08,es,T.bg,{al:'c',rot:-2,cat:'event'});}
-      else X(ev,LK==='retro'?m+2*u:m,mid(hH*.1,hH*.22,es),es,ink,{b:0,ff,cat:'event'});}
+      if(LK==='pop'){const tw2=M(ev,es,1)+3*u,yy=hH*.14;HB(lx,yy,tw2,es*1.5,ink,{rot:-2,g:'イベント名の札'});X(ev,lx+tw2/2,yy+es*1.08,es,T.bg,{al:'c',rot:-2,cat:'event'});}
+      else X(ev,lx,mid(hH*.1,hH*.22,es),es,ink,{b:0,ff,cat:'event'});}
     // サークル名（ノートは蛍光ペンの下線）
-    const ccx=LK==='retro'?m+2*u:cx,cs=fit(I.circle||' ',lw-(LK==='retro'?4*u:0),(ev||I.pen?(LK==='news'?15:13):17)*u*FS.circle,1,cf),cyy=I.pen&&LK!=='news'?cy1-hH*.18:cy1,base=mid(cy0,cyy-cy0,cs);
-    if(LK==='note'&&I.circle){const tw2=M(I.circle,cs,1,'hand');HB(ccx-1*u,base-cs*.32,tw2+2*u,cs*.32,'#ffe27a',{g:'サークル名の下線'});}
-    X(I.circle,ccx,base,cs,ink,{al:cal,ff:cf,cat:'circle'});
+    const ccx=LK==='news'?cx:lx,cs=fit(I.circle||' ',lw-(LK==='retro'?4*u:0),(ev||I.pen?(LK==='news'?15:13):17)*u*FS.circle,1,cf),cyy=I.pen&&LK!=='news'?cy1-hH*.18:cy1,base=mid(cy0,cyy-cy0,cs);
+    if(LK==='note'&&I.circle&&!nameLogo){const tw2=M(I.circle,cs,1,'hand');HB(ccx-1*u,base-cs*.32,tw2+2*u,cs*.32,'#ffe27a',{g:'サークル名の下線'});}
+    if(nameLogo)nameLogo(ccx,lw-(LK==='retro'?4*u:0),cy0,cyy-cy0,cal);else X(I.circle,ccx,base,cs,ink,{al:cal,ff:cf,cat:'circle'});
     if(I.pen&&LK!=='news')X(I.pen,ccx,mid(cyy,hH*.16,3.8*u),3.8*u,T.sub,{b:0,ff,cat:'pen'});
     // フッター
     if(hasF){const y0=H-fH,band=LK==='pop',fc=band?T.bandInk:ink,fx=m+(band?3*u:0);let flw=W-2*m-(band?6*u:0);
@@ -1743,6 +1778,7 @@ function build(S,M,page){
   return finish({x:m,y:by,w:W-2*m,h:bh});
   // 仕上げ：自由テキストを描き、重なり順・非表示・ロックを反映する。body：頒布物（ポスターでは文字）を置く場所（目安線の分割にも使う）
   function finish(body){
+  if(LA&&LG.at==='f'&&!isPo(d)){let h=26*u*LG.sz/100,w=h*LA;const k=Math.min(1,body.w/w,body.h/h);w*=k;h*=k;logoBox(LGK,body.x+(body.w-w)/2,body.y+(body.h-h)/2,w,h);}
   // 自由テキスト：好きな場所に置ける文字（位置はドラッグで決める）
   (S.texts||[]).forEach((t,i)=>{if(!!t.po!==isPo(d)||(pagesOf(d)>1?(+t.pg||1):1)!==(page||1)||!String(t.s||'').trim())return;
     const{size,b,lines,lh,w,h}=tBox(t,M);BK='t:'+t.id;
@@ -1762,12 +1798,12 @@ function build(S,M,page){
     else warn='ポスターの画像がまだありません。基本情報タブの「ポスターの画像」で選んでください';
     const one=t=>String(t||'').replace(/\s*\n\s*/g,' ').trim(),its=S.items.filter(i=>(P.it==='all'||i.kind==='new')&&one(i.title)).map(i=>[one(i.title),priceStr(i.price,d),i.sold?'（完売）':''].filter(Boolean).join('　'));
     // [項目, 行の並び, 基準の大きさ, 太字]
-    const src=[['event',[[I.event,I.date].filter(Boolean).join('　')],6.5,1],['circle',[I.circle],20,1],['pen',[I.pen],7.5,0],['space',[I.space],17,1],['items',its,8.5,1],['sns',[I.sns],6.5,1],['note',String(I.note||'').split('\n'),5,0]]
+    const src=[['logo',[LA?'ロゴ':''],30,1],['event',[[I.event,I.date].filter(Boolean).join('　')],6.5,1],['circle',[I.circle],20,1],['pen',[I.pen],7.5,0],['space',[I.space],17,1],['items',its,8.5,1],['sns',[I.sns],6.5,1],['note',String(I.note||'').split('\n'),5,0]]
       .filter(([k,ls])=>P.ln[k].on&&ls.some(one)).map(([k,ls,z,b])=>[k,ls.map(one).filter(Boolean),z*u*P.sz/100*P.ln[k].sz/100,b]);
-    const gap=2.2*u,lay=f=>src.map(([k,ls,z,b])=>{const a=ls.map(l=>({l,z:fit(l,mw,z*f,b,ff)}));let h=0;a.forEach(q=>{q.y=h;h+=q.z*1.25;});return{k,b,a,w:Math.min(mw,Math.max(...a.map(q=>M(q.l,q.z,b,ff)))),h};});
+    const gap=2.2*u,lay=f=>src.map(([k,ls,z,b])=>{if(k==='logo'){const h=z*f,q=Math.min(1,mw/(h*LA));return{k,w:h*LA*q,h:h*q};}const a=ls.map(l=>({l,z:fit(l,mw,z*f,b,ff)}));let h=0;a.forEach(q=>{q.y=h;h+=q.z*1.25;});return{k,b,a,w:Math.min(mw,Math.max(...a.map(q=>M(q.l,q.z,b,ff)))),h};});
     const tot=B=>B.reduce((t,q)=>t+q.h+gap,-gap);let B=lay(1);for(let f=1,i=0;i<40&&tot(B)>H-2*mg;i++){f*=.93;B=lay(f);} // 用紙に入りきらなければ全体を縮める
     let y=top?mg:H-mg-tot(B);
-    B.forEach(({k,b,a,w,h})=>{const key='po:'+k,g=PON[k];BK=key;const q=place(key,al==='l'?mg:al==='r'?W-mg-w:(W-w)/2,y,w,h,0),ax=al==='l'?q.x:al==='r'?q.x+w:q.x+w/2;y+=h+gap;
+    B.forEach(({k,b,a,w,h})=>{const key='po:'+k,g=PON[k];if(k==='logo'){logoBox(key,al==='l'?mg:al==='r'?W-mg-w:(W-w)/2,y,w,h);y+=h+gap;return;}BK=key;const q=place(key,al==='l'?mg:al==='r'?W-mg-w:(W-w)/2,y,w,h,0),ax=al==='l'?q.x:al==='r'?q.x+w:q.x+w/2;y+=h+gap;
       if(P.bk)R(q.x-2*u,q.y-.6*u,w+4*u,h+1.2*u,P.bc,{a:P.ba/100,L:2,g:'文字の下地：'+g});
       a.forEach(t=>X(t.l,ax,q.y+t.y+t.z*.98,t.z,P.c,Object.assign({al,b,ff,g},P.ol?{ol:P.oc,olw:Math.min(P.ow*u,t.z*.12)}:null)));BK=null;});
     return finish({x:mg,y:mg,w:W-2*mg,h:H-2*mg});}
@@ -1794,7 +1830,7 @@ const dropImg=c=>{if(c&&c.bm&&c.bm.close)c.bm.close();};
 function clearImgs(){IMG.forEach(dropImg);IMG.clear();}
 // 読み込み済みの画像の縦横比（幅÷高さ）。まだなら 0
 function imgAsp(id){const c=IMG.get(id),im=c&&c.im;return im&&im.complete&&im.naturalWidth?im.naturalWidth/im.naturalHeight:0;}
-function syncImgs(){const want=new Map();S.items.forEach(i=>{imgsOf(i).forEach((m,k)=>want.set(imgId(i,k),m.img));if(i.omImg)want.set(imgId(i,'om'),i.omImg);if(i.frImg)want.set(imgId(i,'fr'),i.frImg);});want.set('bg',S.design.bg.img);want.set('frame',S.design.bframe.img);want.set('poster',S.design.po.img);
+function syncImgs(){const want=new Map();S.items.forEach(i=>{imgsOf(i).forEach((m,k)=>want.set(imgId(i,k),m.img));if(i.omImg)want.set(imgId(i,'om'),i.omImg);if(i.frImg)want.set(imgId(i,'fr'),i.frImg);});want.set('bg',S.design.bg.img);want.set('frame',S.design.bframe.img);want.set('poster',S.design.po.img);want.set('logo',S.design.logo.img);
   for(const [id,c] of IMG)if(!want.get(id)){dropImg(c);IMG.delete(id);} // 削除した頒布物の画像も手放す
   want.forEach((data,id)=>{if(!data||isRef(data))return;const c=IMG.get(id);if(c&&c.data===data)return;dropImg(c);
     const im=new Image(),e={im,data,bm:null};IMG.set(id,e);
@@ -1953,8 +1989,15 @@ function fillForm(){$$('[data-k]').forEach(e=>{const v=getP(e.dataset.k);if(e.ty
   $('#bgName').textContent=S.design.bg.img?(S.design.bg.name||'背景画像あり'):'背景画像なし';$('#bBgX').hidden=!S.design.bg.img;
   $('#frName').textContent=S.design.bframe.img?(S.design.bframe.name||'透過素材あり'):'透過素材なし';$('#bFrX').hidden=!S.design.bframe.img;
   gradUI();}
+// サークルロゴを選ぶ・外す
+$('#fLogo').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const L=S.design.logo,img=await readImg(f,Math.max(paperOf(S.design).w,paperOf(S.design).h)>430?4000:2000,true);L.img=img;L.name=f.name;[LGK,LGP].forEach(forgetBox);}catch(x){setErr((x&&x.message)||'画像を読めませんでした');}fillForm();schedule();});
+const logoOff=()=>{S.design.logo.img='';S.design.logo.name='';[LGK,LGP].forEach(forgetBox);fillForm();schedule();};
+$('#bLogoX').addEventListener('click',logoOff);
 // ポスター：設定欄の表示と、選んでいる場所
-function poUI(){const d=S.design,P=d.po,on=isPo(d);$('#vidPo').hidden=!(on&&P.img&&P.fit==='cover'&&animOn());$('#poP').hidden=!on;if(!on)return;$('#poName').textContent=P.img?(P.name||'画像あり'):'画像なし';$('#bPoX').hidden=!P.img;$('#poF').hidden=P.fit!=='cover';
+function poUI(){const d=S.design,P=d.po,on=isPo(d);
+  {const L=d.logo;$('#lgName').textContent=L.img?(L.name||'サークルロゴあり'):'サークルロゴなし';$('#bLogoX').hidden=!L.img;$('#lgP').hidden=!L.img;$('#lgM').hidden=on;$('[data-k="design.logo.bc"]').disabled=!L.bk;$('[data-k="design.po.ln.logo.on"]').disabled=$('[data-k="design.po.ln.logo.sz"]').disabled=!L.img;
+    const t=on?'ポスターに出すかどうかと大きさは、上の「のせる文字」で変えられます。':'プレビューで<b>ドラッグ</b>して動かしたり、辺や角をつかんで大きさを変えたりできます（縦横の比は保たれます）。2枚に分けるときは、両方に同じ位置で出ます。';if($('#lgN').dataset.t!==String(on)){$('#lgN').dataset.t=on;$('#lgN').innerHTML=t+'背景が透明なロゴは PNG で用意してください。';}}$('#vidPo').hidden=!(on&&P.img&&P.fit==='cover'&&animOn());$('#poP').hidden=!on;if(!on)return;$('#poName').textContent=P.img?(P.name||'画像あり'):'画像なし';$('#bPoX').hidden=!P.img;$('#poF').hidden=P.fit!=='cover';
   $$('#poG button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pos===P.pos));
   $$('[data-k="design.po.oc"],[data-k="design.po.ow"]').forEach(e=>{e.disabled=!P.ol;});$$('[data-k="design.po.bc"],[data-k="design.po.ba"]').forEach(e=>{e.disabled=!P.bk;});}
 $('#poG').addEventListener('click',e=>{const p=e.target.dataset.pos;if(!p)return;const d=S.design;d.po.pos=p;Object.keys(d.free).forEach(k=>{if(k.startsWith('po:')&&!(d.lock||{})[k])delete d.free[k];});schedule();}); // 場所を選んだら、動かした文字も並べ直す（ロックした文字は除く）
@@ -1971,17 +2014,22 @@ function fillUI(B){const on=S.design.fill,n=on?fillKeys(B).length:0,m=$('#fillMs
   m.hidden=!n;const t='手で動かした箱・見出しが '+n+' 個あります。これらはその位置のままなので、空きや重なりが残ることがあります。';if(n&&$('span',m).textContent!==t)$('span',m).textContent=t;}
 $('#bFill').addEventListener('click',()=>{fillKeys(lastB).forEach(k=>{delete S.design.free[k];});schedule();});
 // 用紙を変えたとき（A：前の用紙の大きさ）：縦横の比率が同じ用紙（A4 → A1 など）なら、動かした箱と自由テキストを配置ごと拡大・縮小する。比率が違うときは、箱の手動配置はリセットする。自由テキストは、用紙の中での相対位置（左寄り・中央・右寄り、上・下など）を保ったまま新しい用紙へ移す
+// ロゴの大きさの設定：[箱のキー, 今の値]（ロゴに関係のない設定なら null）
+const lgSz=k=>{const d=S.design;return k==='design.logo.sz'?[LGK,d.logo.sz]:k==='design.po.ln.logo.sz'?[LGP,d.po.ln.logo.sz]:k==='design.po.sz'?[LGP,d.po.sz]:null;};
 function paperChanged(A){const P=paperOf(S.design),F=S.design.free,nf={},kx=P.w/A.w,ky=P.h/A.h;arLast=null;
   if(Math.abs(ky/kx-1)<.006){for(const k in F){const f=F[k];nf[k]={x:f.x*kx,y:f.y*ky,w:f.w*kx,h:f.h*ky};}
     S.texts.forEach(t=>{t.size=Math.round(Math.max(1,Math.min(400,(+t.size||8)*kx))*10)/10;});S.design.free=nf;if(S.texts.length)renderTexts();return;}
   if(A&&P){const M=mkMeasure(S.design),mv=(v,size,from,to)=>(from-size>0?Math.max(0,Math.min(1,v/(from-size))):.5)*(to-size);
     S.texts.forEach(t=>{const key='t:'+t.id,f=F[key];if(!f)return;const b=tBox(t,M);nf[key]={x:mv(f.x,b.w,A.w,P.w),y:mv(f.y,b.h,A.h,P.h),w:b.w,h:b.h};});}
+  if(S.design.logo.at==='f'&&F[LGK]){const f=F[LGK],k=Math.min(P.w,P.h)/Math.min(A.w,A.h),w=f.w*k,h=f.h*k,mv=(v,a,b,from,to)=>(from-a>0?Math.max(0,Math.min(1,v/(from-a))):.5)*(to-b);nf[LGK]={x:mv(f.x,f.w,w,A.w,P.w),y:mv(f.y,f.h,h,A.h,P.h),w,h};}
   S.design.free=nf;if(sel&&!sel.startsWith('t:'))sel=null;}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
-  const t=e.target,prevPaper=S.design.paper,prevP=paperOf(S.design);setP(k,t.type==='checkbox'?t.checked:t.type==='number'||t.type==='range'?Math.max(t.min===''?1:+t.min,Math.min(+t.max||9,t.value===''||isNaN(+t.value)?(t.min===''?1:+t.min):+t.value)):t.value);
+  const t=e.target,prevPaper=S.design.paper,prevP=paperOf(S.design),lg0=lgSz(k);setP(k,t.type==='checkbox'?t.checked:t.type==='number'||t.type==='range'?Math.max(t.min===''?1:+t.min,Math.min(+t.max||9,t.value===''||isNaN(+t.value)?(t.min===''?1:+t.min):+t.value)):t.value);
   if(['design.bxw','design.bxh','design.bdz'].includes(k))$$(`[data-k="${k}"]`).forEach(x=>{if(x!==t)x.value=getP(k);}); // バーと数値を揃える
   if(k==='design.paper'&&S.design.paper!==prevPaper){if(S.design.paper==='CUS'){S.design.cw=prevP.w;S.design.ch=prevP.h;}cusUI();paperChanged(prevP);} // 自由なサイズは、選ぶ前の用紙の大きさから始める
   if(k.startsWith('design.gd')&&!S.design.showGuides){S.design.showGuides=true;$('[data-k="design.showGuides"]').checked=true;} // 分割を変えたら、線が見えるようにする
+  if(lg0){const[key,v0]=lg0,f=S.design.free[key],q=lgSz(k)[1]/v0;if(f)S.design.free[key]={x:f.x+f.w*(1-q)/2,y:f.y+f.h*(1-q)/2,w:f.w*q,h:f.h*q};} // 手で動かしたロゴも、中心を保って大きさを変える
+  if(k==='design.logo.at'){delete S.design.free[LGK];poUI();} // 置き場所を選んだら、手で動かした位置は外す
   if(k==='design.look')applyLook();if(k==='design.webFont'||k==='design.look')webFonts();
   if(k==='design.mode'){sel=null;drag=null;if(arMode)arSet(false);renderTexts();} // お品書き ⇔ ポスター（配置は別々に覚えている）
   if(k==='design.yen'||k==='design.group')renderList();if(k.startsWith('design.grad.')||k==='design.bg.mv')gradUI();schedule();});
@@ -2087,7 +2135,9 @@ cv.addEventListener('pointermove',e=>{if(!lastB||UI.view)return;if(arMode){arMov
     if(sy){if(Sd){b+=sy.d;if(c)t-=sy.d;}else{t+=sy.d;if(c)b-=sy.d;}gl.push(['y',sy.l]);}
     const w=Math.max(15,r-l),hh=Math.max(8,b-t);
     f={w,h:hh,x:c?cx2/2-w/2:Wd?o.x+o.w-w:o.x,y:c?cy2/2-hh/2:N?o.y+o.h-hh:o.y};
-    if(c)gl.push(['x',cx2/2],['y',cy2/2]);}
+    if(c)gl.push(['x',cx2/2],['y',cy2/2]);
+    if(isLg(drag.key)){const z=(E||Wd)&&(N||Sd)?Math.max(f.w/o.w,f.h/o.h):E||Wd?f.w/o.w:f.h/o.h,w=o.w*z,h=o.h*z; // ロゴは縦横の比を保つ
+      f={w,h,x:c||!(E||Wd)?o.x+(o.w-w)/2:Wd?o.x+o.w-w:o.x,y:c||!(N||Sd)?o.y+(o.h-h)/2:N?o.y+o.h-h:o.y};if((E||Wd)&&(N||Sd)||!sx&&!sy)gl.length=0;}}
   guides=gl;S.design.free[drag.key]=f;schedule();});
 const endDrag=e=>{if(arMode){arUp(e);return;}drag=null;guides=[];schedule();};cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
 // 用紙の外（プレビューの灰色の部分）をタップ・クリックしたら箱の選択を外す。
@@ -2214,7 +2264,7 @@ function updProps(h){$$('.bz[data-id]',list).forEach(updBz); // 頒布物タブ�
   props.hidden=MOB.matches?!h:!S.design.showProps;if(props.hidden)return; // スマホは設定に関係なく、箱を選んでいるときだけシートを出す。PC は設定で表示
   const it=h&&S.items.find(i=>i.id===h.key);
   {const z=$('#pBz'),q=$('#pKs'),kid=h&&h.key.startsWith('sec:')?h.key.slice(4):'';z.hidden=!(h&&h.rs);if(!z.hidden)updBz(z);q.hidden=!kid;q.dataset.kid=kid;if(kid)updKs(q);}
-  $('#pName').textContent=!h?'箱を選択してください':it?kName(kOf(S.design,it.kind))+'：'+(it.title||'（無題）'):h.key.startsWith('t:')?'文字：'+String((S.texts.find(t=>'t:'+t.id===h.key)||{}).s||'').split('\n')[0]:h.key.startsWith('po:')?'ポスターの文字：'+PON[h.key.slice(3)]:'見出し：'+kName(kOf(S.design,h.key.slice(4)));
+  $('#pName').textContent=!h?'箱を選択してください':it?kName(kOf(S.design,it.kind))+'：'+(it.title||'（無題）'):isLg(h.key)?'サークルロゴ':h.key.startsWith('t:')?'文字：'+String((S.texts.find(t=>'t:'+t.id===h.key)||{}).s||'').split('\n')[0]:h.key.startsWith('po:')?'ポスターの文字：'+PON[h.key.slice(3)]:'見出し：'+kName(kOf(S.design,h.key.slice(4)));
   $('#pMode').textContent=!h?'':(h.hid?'非表示・':'')+(h.lock?'ロック中・':'')+(S.design.free[h.key]?'手動配置':'自動配置');
   const th=getTheme(S.design),ink=th.ink,fi=$('[data-i=fs]',props),ci=$('[data-i=tcol]',props),ai=$('[data-i=ta]',props);
   {const bi=$('[data-i=bcol]',props);bi.disabled=!it;bi.value=it&&it.bcol||th.card;}
@@ -2251,6 +2301,7 @@ $('#pClose').addEventListener('click',()=>{if(MOB.matches){sel=null;schedule();r
 $('#pReset').addEventListener('click',()=>{if(sel&&!(S.design.lock||{})[sel]){delete S.design.free[sel];schedule();}});
 $('#pDel').addEventListener('click',()=>{const it=sel&&S.items.find(i=>i.id===sel),t=sel&&S.texts.find(x=>'t:'+x.id===sel);
   if(it){if(!okDel(it))return;S.items.splice(S.items.indexOf(it),1);forgetBox(it.id);renderList();schedule();}
+  else if(sel===LGK){if(confirm('サークルロゴを外しますか？\n間違えたときは「戻す」（Ctrl+Z）で元に戻せます。'))logoOff();}
   else if(t){if(!okDelT(t))return;S.texts.splice(S.texts.indexOf(t),1);forgetBox('t:'+t.id);renderTexts();schedule();}});
 $('#bFree').addEventListener('click',()=>{const L=S.design.lock||{},nf={};Object.keys(S.design.free).forEach(k=>{if(L[k])nf[k]=S.design.free[k];});S.design.free=nf;sel=null;schedule();}); // ロックした箱はそのまま
 $('#pgs').addEventListener('click',e=>{const p=e.target.dataset.p;if(p){curPg=+p;schedule();}});
@@ -2343,7 +2394,7 @@ const blurField=()=>{const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA|SE
 function restore(snap){
   restoring=true;try{restoreNow(snap);}finally{restoring=false;}}
 function restoreNow(snap){S=clone(snap);drag=null;guides=[];
-  if(sel&&!S.items.some(i=>i.id===sel)&&!S.texts.some(t=>'t:'+t.id===sel)&&!sel.startsWith('sec:')&&!(sel.startsWith('po:')&&isPo(S.design)))sel=null;
+  if(sel&&!S.items.some(i=>i.id===sel)&&!S.texts.some(t=>'t:'+t.id===sel)&&!(sel===LGK&&S.design.logo.img)&&!sel.startsWith('sec:')&&!(sel.startsWith('po:')&&isPo(S.design)))sel=null;
   renderKinds();kindViews();fillForm();renderList();renderTexts();
   base=snap;baseSig=sigOf(S);lastKey=curKey=null;updHist();schedule();}
 function undo(){if(drag)return;blurField();checkpoint();if(!undoS.length)return;redoS.push(base);restore(undoS.pop());}
@@ -2518,12 +2569,12 @@ const imgPx=()=>{const P=paperOf(S.design);return Math.max(P.w,P.h)>430&&S.items
 const posterPx=()=>{const P=paperOf(S.design);return MOB.matches||Math.max(P.w,P.h)<=430?4000:7000;};
 const shrink=(src,w,h,type,mx)=>{const k=Math.min(1,(mx||imgPx())/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
   const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(src,0,0,c.width,c.height);return c.toDataURL(type,.9);};
-async function readImg(file,max){
+async function readImg(file,max,alpha){ // alpha：透明な部分を残す（縮めるときに PNG にする）
   if(isPSD(file)){const c=decodePSD(await file.arrayBuffer(),max);return shrink(c,c.width,c.height,'image/jpeg',max);}
   return new Promise((res,rej)=>{const fr=new FileReader(),bad=()=>rej(new Error('画像を読めませんでした（PNG / JPG / PSD を使ってください）'));
     fr.onload=()=>{const im=new Image();im.onload=()=>{
       const mx=max||imgPx();if(Math.max(im.width,im.height)<=mx&&file.size<(max?3e7:mx>1800?8e6:1.5e6))return res(fr.result);
-      res(shrink(im,im.width,im.height,file.type==='image/png'?'image/png':'image/jpeg',max));};
+      res(shrink(im,im.width,im.height,file.type==='image/png'||(alpha&&file.type!=='image/jpeg')?'image/png':'image/jpeg',max));};
      im.onerror=bad;im.src=fr.result;};fr.onerror=bad;fr.readAsDataURL(file);});}
 // 「＋ 追加」と「画像からまとめて追加」で登録する種別（初期は新刊。種別を増減・改名したら選択肢を作り直す）
 let bulkKind='';
@@ -2884,10 +2935,10 @@ const IC={eye:SVG('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><
 function layerModel(){const B=lastB,d=S.design;if(!B||!B.groups)return null;
   const hm={};B.hits.forEach(h=>{hm[h.key]=h;});
   const row=k=>{const h=hm[k],it=S.items.find(i=>i.id===k),t=k.startsWith('t:')&&S.texts.find(x=>'t:'+x.id===k);
-    const name=it?(String(it.title||'').trim().split('\n')[0]||'（無題）'):t?(String(t.s||'').trim().split('\n')[0]||'（文字）'):k.startsWith('sub:')?'委託：'+k.split(':').slice(2).join(':'):k.startsWith('po:')?PON[k.slice(3)]:'';
+    const name=it?(String(it.title||'').trim().split('\n')[0]||'（無題）'):t?(String(t.s||'').trim().split('\n')[0]||'（文字）'):k===LGK?'サークルロゴ':k.startsWith('sub:')?'委託：'+k.split(':').slice(2).join(':'):k.startsWith('po:')?PON[k.slice(3)]:'';
     return{key:k,name,man:!!d.free[k],sold:!!(it&&it.sold),kind:it?kOf(d,it.kind):null,hid:!!(h&&h.hid),lock:!!(h&&h.lock),w:h?Math.round(h.w):0,h:h?Math.round(h.h):0};};
   const groups=B.groups.map(g=>{const K=g.id.startsWith('sec:')?kOf(d,g.id.slice(4)):null;
-    return{id:g.id,head:g.head?row(g.head):null,kind:K,label:g.id==='texts'?'自由テキスト':g.id==='poster'?'ポスターの文字':K?kName(K):'頒布物',rows:g.keys.map(row)};});
+    return{id:g.id,head:g.head?row(g.head):null,kind:K,label:g.id==='texts'?(!g.keys.includes(LGK)?'自由テキスト':g.keys.length>1?'ロゴ・自由テキスト':'ロゴ'):g.id==='poster'?'ポスターの文字'+(g.keys.includes(LGP)?'・ロゴ':''):K?kName(K):'頒布物',rows:g.keys.map(row)};});
   const fixed=isPo(d)?['ポスターの画像']:['ヘッダー'];if(B.ops.some(o=>o.g==='フッター帯'))fixed.push('フッター');fixed.push(B.ops.some(o=>o.g==='背景画像')?'背景（画像）':'背景');
   return{groups,fixed};}
 // まとまりの全員（見出し＋中身）
