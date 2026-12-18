@@ -252,7 +252,7 @@ body.view #cv{touch-action:auto}
 </head>
 <body>
 <header>
-  <h1>お品書きメーカー<small>入力 → 自動レイアウト → PNG / PSD / Illustrator</small></h1>
+  <h1>お品書きメーカー<small>入力 → 自動レイアウト → PNG / PDF / PSD / Illustrator</small></h1>
   <button id="bView" title="入力パネルを隠してプレビューを最大にします">確認</button>
   <button id="bSave"><span class="pc">プロジェクト</span>保存</button>
   <label class="fbtn">開く<input type="file" id="fOpen" accept=".json,application/json"></label>
@@ -379,7 +379,7 @@ body.view #cv{touch-action:auto}
       <label title="下げると背景色と混ざって淡くなります">濃さ ％<input type="number" min="0" max="100" step="5" data-k="design.grad.a"></label>
       <span></span>
     </div>
-    <p class="note">プレビュー・PNG・PSD は動き始めの絵（静止画）になります。動きは書き出しタブの「▶ 動きを確認」で見られ、「MP4を書き出す」で動画にできます（1周の秒数も書き出しタブで決めます）。<br><b>流れる</b>：色が向きに沿って流れる　<b>ゆらめく</b>：色のかたまりがゆっくり円を描く　<b>回る</b>：グラデーションの向きが1周する<br>グラデーションは帯と箱の後ろにあります。もっと見せたいときは、下の「背景画像」の<b>帯の濃さ・箱の濃さ</b>を下げます（背景画像がなくても効きます）。</p>
+    <p class="note">プレビュー・PNG・PDF・PSD は動き始めの絵（静止画）になります。動きは書き出しタブの「▶ 動きを確認」で見られ、「MP4を書き出す」で動画にできます（1周の秒数も書き出しタブで決めます）。<br><b>流れる</b>：色が向きに沿って流れる　<b>ゆらめく</b>：色のかたまりがゆっくり円を描く　<b>回る</b>：グラデーションの向きが1周する<br>グラデーションは帯と箱の後ろにあります。もっと見せたいときは、下の「背景画像」の<b>帯の濃さ・箱の濃さ</b>を下げます（背景画像がなくても効きます）。</p>
     <h3 class="sh">背景画像</h3>
     <div class="imgrow"><span class="nm" id="bgName">背景画像なし</span>
       <label class="fbtn">画像を選ぶ<input type="file" id="fBg" accept="image/*,.psd,.psb"></label><button type="button" id="bBgX">外す</button></div>
@@ -513,6 +513,10 @@ body.view #cv{touch-action:auto}
       <option value="350">印刷用 350dpi</option><option value="300">印刷用 300dpi</option>
       <option value="web" selected>Web / SNS用（長辺2048px）</option></select></label>
     <button id="bPng" class="pri">PNGを書き出す</button>
+    <h2>PDF（印刷用）</h2>
+    <label>PDFの細かさ<select id="selPdf"><option value="350" selected>350dpi（きれい）</option><option value="300">300dpi</option><option value="200">200dpi（軽い）</option></select></label>
+    <button type="button" id="bPdf" class="pri">PDFを書き出す</button>
+    <p class="note">用紙と同じ大きさ（A4 なら 210×297mm）の PDF を書き出します。2枚構成のときは、1つのファイルに2ページ入ります。<br>画面と同じ見た目になるよう、全体を1枚の画像として入れます。文字の選択・検索や、あとからの編集はできません（編集するなら下の Illustrator 用を使います）。色は RGB で、塗り足しとトンボは付きません。</p>
     <h2>動画（SNS告知用・MP4）</h2>
     <label>大きさ<select id="selVid"><option value="1080" selected>短辺1080px（SNS用）</option><option value="720">短辺720px（軽い）</option></select></label>
     <label title="動きが1周する秒数（2〜30）。動画の長さもこの秒数です">1周の秒数（動画の長さ）<input type="number" min="2" max="30" step="1" data-k="design.grad.sec"></label>
@@ -608,7 +612,7 @@ body.view #cv{touch-action:auto}
 <li><b>デザイン</b>タブで雰囲気・テーマ・フォントを、<b>レイアウト</b>タブで用紙・並べ方を選ぶ</li>
 <li>プレビュー上で箱の位置や大きさを微調整</li>
 <li><b>文字</b>タブで文字の大きさ・色・濃さを調整し、必要なら自由テキストを追加</li>
-<li><b>書き出し</b>タブで PNG / PSD / Illustrator 用スクリプトを出力</li>
+<li><b>書き出し</b>タブで PNG / PDF / PSD / Illustrator 用スクリプトを出力</li>
 </ol>
 <p>変更はすべてプレビュー（PC では右、スマホでは上）にすぐ反映されます。</p>
 
@@ -708,7 +712,7 @@ body.view #cv{touch-action:auto}
 <h3 id="h-bg">背景（グラデーション・画像）</h3>
 <ul>
 <li>デザインタブ「背景のグラデーション」の「背景をグラデーションにする」で、背景を 2〜4 色のグラデーションにできます。<b>動き方</b>（流れる / ゆらめく / 回る）・<b>向き</b>・<b>色</b>・<b>濃さ</b>（下げると背景色と混ざる）を選べます。動きの速さ（1周の秒数）は書き出しタブで決めます</li>
-<li>プレビュー・PNG・PSD は動き始めの絵になります。動きは書き出しタブの「▶ 動きを確認」で見られ、「MP4を書き出す」で SNS 告知用の動画にできます</li>
+<li>プレビュー・PNG・PDF・PSD は動き始めの絵になります。動きは書き出しタブの「▶ 動きを確認」で見られ、「MP4を書き出す」で SNS 告知用の動画にできます</li>
 <li>グラデーションは帯と箱の後ろにあります。もっと見せたいときは、下の<b>帯の濃さ・箱の濃さ</b>を下げます（背景画像がなくても効きます）</li>
 </ul>
 <ul>
@@ -770,6 +774,7 @@ body.view #cv{touch-action:auto}
 <h3 id="h-out">書き出し</h3>
 <table>
 <tr><th>PNG</th><td>印刷用は 350dpi / 300dpi、SNS 用は「Web / SNS用（長辺2048px）」。2枚構成では2ファイル出ます</td></tr>
+<tr><th>PDF</th><td>用紙と同じ大きさ（A4 なら 210×297mm）の印刷用 PDF。細かさは 350 / 300 / 200dpi。2枚構成は1ファイルに2ページ入ります。全体を1枚の画像として入れるので見た目は画面と同じですが、文字の選択・検索・編集はできません。色は RGB で、塗り足し・トンボは付きません</td></tr>
 <tr><th>動画（MP4）</th><td>背景（グラデーション・流す背景画像）が動く動画（H.264・30fps・音声なし）。大きさは短辺1080px（SNS用）か720px（軽い）。長さは「1周の秒数」（2〜30秒）で、最後と最初がつながるので繰り返し再生してもつなぎ目が出ません。「▶ 動きを確認」で先に動きを見られます。Chrome・Edge で使えます</td></tr>
 <tr><th>PSD</th><td>PNG と同じ解像度設定で、レイヤー分けした PSD を出力。「要素ごとに別レイヤーにするもの」で 文字 / 箱・図形 / 表紙画像 / 背景・帯 を選ぶと、選んだ種類は要素1つずつが別レイヤーになります（外した種類は 背景 / 装飾 / 画像 / テキスト / 最前面 にまとめる）。文字は画像化されます（移動は可、打ち直し不可）</td></tr>
 <tr><th>Illustrator用 .jsx</th><td>Illustrator の「ファイル ＞ スクリプト ＞ その他のスクリプト…」で実行 → 表紙画像のフォルダを選択 → レイヤー分けされた編集可能なドキュメントができます</td></tr>
@@ -2509,6 +2514,38 @@ $('#bPng').addEventListener('click',async()=>{await fontsReady(); // 見本の�
   for(let p=1;p<=n;p++){const B=build(S,mkMeasure(S.design),p),sc=v==='web'?2048/Math.max(B.W,B.H):(+v)/25.4,c=document.createElement('canvas');
     c.width=Math.round(B.W*sc);c.height=Math.round(B.H*sc);render(c.getContext('2d'),B,sc,fam(S.design));
     c.toBlob(b=>setTimeout(()=>download(baseName()+(n>1?'_p'+p:'')+'_'+c.width+'x'+c.height+'.png',b),(p-1)*600),'image/png');}});
+
+/* ---------- PDF ---------- */
+// 用紙と同じ大きさのページに、描いた絵を1枚の画像として貼る（書体の埋め込みが要らず、画面と同じ見た目になる）。
+// 画像は劣化しない圧縮（Flate）で入れる。1行ごとに、左か上の画素との差のうち小さくなるほうを使って縮める（PNG と同じ方式）。圧縮の機能がない古いブラウザでは JPEG にする
+async function pdfImage(c){const w=c.width,h=c.height;
+  if(!window.CompressionStream){const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.95));if(!b)throw new Error('canvas');return{b,f:'/Filter/DCTDecode'};}
+  const g=c.getContext('2d'),z=new CompressionStream('deflate'),out=new Response(z.readable).blob(),W=z.writable.getWriter(),n=w*3;let up=new Uint8Array(n),cur=new Uint8Array(n);
+  for(let y0=0;y0<h;y0+=256){const r=Math.min(256,h-y0),px=g.getImageData(0,y0,w,r).data,o=new Uint8Array(r*(n+1));
+    for(let y=0;y<r;y++){for(let i=0,k=y*w*4;i<n;i+=3,k+=4){cur[i]=px[k];cur[i+1]=px[k+1];cur[i+2]=px[k+2];}
+      let a=0,b=0;for(let i=0;i<n;i++){const v=(cur[i]-(i>2?cur[i-3]:0))&255,t=(cur[i]-up[i])&255;a+=v<128?v:256-v;b+=t<128?t:256-t;}
+      const q=y*(n+1);if(b<=a){o[q]=2;for(let i=0;i<n;i++)o[q+1+i]=cur[i]-up[i];}else{o[q]=1;for(let i=0;i<n;i++)o[q+1+i]=cur[i]-(i>2?cur[i-3]:0);}
+      [up,cur]=[cur,up];}
+    await W.write(o);}
+  await W.close();return{b:await out,f:`/Filter/FlateDecode/DecodeParms<</Predictor 15/Colors 3/BitsPerComponent 8/Columns ${w}>>`};}
+// pages：[{W,H（mm）, c（描いたキャンバス）}] を返す関数の並び。キャンバスは1ページずつ作って捨てる（メモリを使いすぎないように）
+async function makePDF(pages,title){const parts=[],off=[];let len=0;const put=x=>{const b=x instanceof Blob?x:new TextEncoder().encode(x);parts.push(b);len+=b.size==null?b.length:b.size;},obj=(n,...x)=>{off[n]=len;put(n+' 0 obj\n');x.forEach(put);put('\nendobj\n');};
+  const pt=mm=>+(mm*72/25.4).toFixed(3),hex='FEFF'+Array.from(title,c=>Array.from({length:c.length},(_,i)=>c.charCodeAt(i).toString(16).padStart(4,'0')).join('')).join('').toUpperCase();
+  put('%PDF-1.4\n%');put(new Blob([new Uint8Array([226,227,207,211,10])])); // バイナリを含むファイルだと伝える印
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>4+i*3+' 0 R').join(' ')}]>>`);obj(3,`<</Title<${hex}>>>`);
+  for(let i=0;i<pages.length;i++){const{W,H,c}=await pages[i](),n=4+i*3,w=pt(W),h=pt(H),m=await pdfImage(c),cs=`q ${w} 0 0 ${h} 0 0 cm /Im0 Do Q`;
+    obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${w} ${h}]/Resources<</XObject<</Im0 ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`);obj(n+1,`<</Length ${cs.length}>>stream\n${cs}\nendstream`);
+    obj(n+2,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8${m.f}/Length ${m.b.size}>>stream\n`,m.b,'\nendstream');c.width=c.height=0;}
+  const x=len,N=off.length;put(`xref\n0 ${N}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${N}/Root 1 0 R/Info 3 0 R>>\nstartxref\n${x}\n%%EOF\n`);
+  return new Blob(parts,{type:'application/pdf'});}
+$('#bPdf').addEventListener('click',async e=>{const btn=e.currentTarget,label=btn.textContent,sc=+$('#selPdf').value/25.4,n=S.design.twoPage?2:1;btn.disabled=true;
+  try{await fontsReady();const pages=Array.from({length:n},(_,i)=>async()=>{btn.textContent='書き出し中…（'+(i+1)+' / '+n+'）';await tick();
+      const B=build(S,mkMeasure(S.design),i+1),c=document.createElement('canvas');c.width=Math.round(B.W*sc);c.height=Math.round(B.H*sc);
+      const g=c.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,c.width,c.height);
+      g.setTransform(c.width/(B.W*sc),0,0,c.height/(B.H*sc),0,0);render(g,B,sc,fam(S.design));return{W:B.W,H:B.H,c};}); // 画素の端数で右端と下端に薄い線が出ないよう、端までぴったり広げる
+    download(baseName()+'.pdf',await makePDF(pages,'お品書き'+(S.info.circle?' '+S.info.circle:'')));}
+  catch(x){setErr('PDFを書き出せませんでした（「PDFの細かさ」を下げて試してください）');}
+  btn.disabled=false;btn.textContent=label;});
 
 /* ---------- 動画（背景のグラデーションが動く MP4） ---------- */
 // 1コマの描き方：背景のグラデーションだけ毎回描き、ほか（帯・箱・文字・画像）は最初に1回だけ透明なキャンバスに描いて重ねる。
