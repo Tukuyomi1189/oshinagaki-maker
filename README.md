@@ -650,6 +650,24 @@ PNG、PDF、動画（MP4）、PSD、または Illustrator 用スクリプトを�
 | `README.md` | このファイル |
 | `LICENSE` | 利用規約（ライセンス） |
 
+## 入稿先・お問い合わせ
+
+### ポスターの入稿先
+
+作ったポスターは、次のような印刷サービスに入稿できます。書き出しタブの「入稿用PSD」か印刷用の PNG を使い、受け付けるデータ形式・サイズ・解像度は各社のサイトで確かめてください。
+
+| 入稿先 | 主な注文方法 |
+| --- | --- |
+| [アクセア](https://www.accea.co.jp/) | 店頭・Web注文 |
+| [キンコーズ](https://www.kinkos.co.jp/) | 店頭・オンライン |
+| [印刷の通販グラフィック](https://www.graphic.jp/) | ネット印刷 |
+
+### お問い合わせ
+
+- X：[@Tukuyomi1189](https://x.com/Tukuyomi1189)
+- メール：[tukuyominokani@gmail.com](mailto:tukuyominokani@gmail.com)
+- 不具合の報告や機能の要望は [Issue](https://github.com/Tukuyomi1189/oshinagaki-maker/issues) でも受け付けています
+
 ## 利用規約（ライセンス）
 
 お品書きメーカーは、**使うのは自由、改変したものの公開と販売・有料化は禁止**という独自の利用規約で公開しています。正式な内容は [LICENSE](LICENSE) を読んでください。

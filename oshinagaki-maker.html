@@ -621,6 +621,7 @@ body.view #cv{touch-action:auto}
     <p class="note" id="resPsd"></p>
     <button type="button" id="bPsdF" class="pri">入稿用PSDを書き出す（1枚に統合）</button>
     <p class="note">レイヤーを「背景」1枚に統合した PSD です。印刷所への入稿にはこちらを使ってください。色は RGB です。</p>
+    <p class="note">ポスターの入稿先の例：<a href="https://www.accea.co.jp/" target="_blank" rel="noopener">アクセア</a>・<a href="https://www.kinkos.co.jp/" target="_blank" rel="noopener">キンコーズ</a>・<a href="https://www.graphic.jp/" target="_blank" rel="noopener">グラフィック</a>（受け付けるデータ形式やサイズは、各社のサイトで確かめてください）</p>
     <label style="margin:14px 0 4px">編集用：要素ごとに別レイヤーにするもの</label>
     <div class="chk">
       <label><input type="checkbox" id="psdText" checked>文字</label>
@@ -704,7 +705,7 @@ body.view #cv{touch-action:auto}
 <dialog id="help" aria-labelledby="helpT">
 <div class="hh"><h2 id="helpT">お品書きメーカーの使い方</h2><button type="button" id="bHelpX">閉じる</button></div>
 <div class="hb">
-<div class="hn"><a href="#h-flow">基本の流れ</a><a href="#h-logo">ロゴ</a><a href="#h-po">ポスター</a><a href="#h-item">頒布物</a><a href="#h-box">箱の調整</a><a href="#h-multi">複数選択</a><a href="#h-layer">レイヤー</a><a href="#h-undo">元に戻す</a><a href="#h-text">文字</a><a href="#h-bg">背景</a><a href="#h-page">2枚に分ける</a><a href="#h-layout">デザイン・レイアウト</a><a href="#h-bulk">まとめて登録</a><a href="#h-out">書き出し</a><a href="#h-save">保存</a><a href="#h-view">確認と調整・スマホ</a><a href="#h-faq">困ったとき</a><a href="#h-lic">利用規約</a></div>
+<div class="hn"><a href="#h-flow">基本の流れ</a><a href="#h-logo">ロゴ</a><a href="#h-po">ポスター</a><a href="#h-item">頒布物</a><a href="#h-box">箱の調整</a><a href="#h-multi">複数選択</a><a href="#h-layer">レイヤー</a><a href="#h-undo">元に戻す</a><a href="#h-text">文字</a><a href="#h-bg">背景</a><a href="#h-page">2枚に分ける</a><a href="#h-layout">デザイン・レイアウト</a><a href="#h-bulk">まとめて登録</a><a href="#h-out">書き出し</a><a href="#h-save">保存</a><a href="#h-view">確認と調整・スマホ</a><a href="#h-faq">困ったとき</a><a href="#h-contact">入稿先・お問い合わせ</a><a href="#h-lic">利用規約</a></div>
 
 <h3 id="h-flow">基本の流れ</h3>
 <ol>
@@ -967,6 +968,12 @@ body.view #cv{touch-action:auto}
 <tr><th>PSDが読めない・真っ白</th><td>PSD は統合画像を読みます。Photoshop の「互換性を優先」をオンにして保存し直してください。対応は 8bit / 16bit の RGB・CMYK・グレースケールです（32bit、Lab などは不可）。CMYK は簡易変換のため色が少し変わります</td></tr>
 <tr><th>その他の画像が読めない</th><td>PNG / JPG に書き出してから読み込む（CLIP、AI などは不可）</td></tr>
 <tr><th>PNGが1枚しか保存されない</th><td>ブラウザの「複数ファイルのダウンロード」を許可する</td></tr>
+</table>
+
+<h3 id="h-contact">入稿先・お問い合わせ</h3>
+<table>
+<tr><th>ポスターの入稿先</th><td><a href="https://www.accea.co.jp/" target="_blank" rel="noopener">アクセア</a>（店頭・Web注文）、<a href="https://www.kinkos.co.jp/" target="_blank" rel="noopener">キンコーズ</a>（店頭・オンライン）、<a href="https://www.graphic.jp/" target="_blank" rel="noopener">印刷の通販グラフィック</a>（ネット印刷）など。書き出しタブの「入稿用PSD」か印刷用の PNG を使い、受け付けるデータ形式・サイズ・解像度は各社のサイトで確かめてください</td></tr>
+<tr><th>お問い合わせ</th><td>X：<a href="https://x.com/Tukuyomi1189" target="_blank" rel="noopener">@Tukuyomi1189</a><br>メール：<a href="mailto:tukuyominokani@gmail.com">tukuyominokani@gmail.com</a><br>不具合の報告や機能の要望は <a href="https://github.com/Tukuyomi1189/oshinagaki-maker/issues" target="_blank" rel="noopener">GitHub の Issue</a> でも受け付けています</td></tr>
 </table>
 
 <h3 id="h-lic">利用規約</h3>
